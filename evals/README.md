@@ -11,6 +11,7 @@ Thư mục `evals/` không nằm trong `skills/`, nên lệnh cài không chép 
 | [careful-engineering.md](careful-engineering.md) | quy trình chung |
 | [project-scope.md](project-scope.md) | khảo sát, SCOPE, đổi phạm vi (người không chuyên) |
 | [scope-check.test.js](scope-check.test.js) | bộ kiểm của `scope-check.js` — `node evals/scope-check.test.js`, không cần agent |
+| [floor-guard.test.js](floor-guard.test.js) | bộ kiểm của `templates/floor-guard.js` (5 kiểu hạ chuẩn, mỗi kiểu có ca dương + ca âm; mã thoát 2 không thành 0; file chưa track, tiếng Việt, CRLF) — `node evals/floor-guard.test.js`, cần git, không cần agent |
 | [skill-lint.test.js](skill-lint.test.js) | lint cả bộ: frontmatter (`name` = tên thư mục, `description` ≤ 1024 ký tự, không BOM), link tương đối không gãy, `SKILL.md` ≤ 500 dòng, skill trong `install.ps1` / hook có thật — `node evals/skill-lint.test.js`, không cần agent. Chạy **mỗi lần sửa skill** |
 | [skill-router.test.js](skill-router.test.js) | bộ kiểm của hook `hooks/inno-skill-router.js` (nội dung nhắc, nhận dấu hiệu AutoCAD / Revit, cài / gỡ mục hook trong settings.json) — `node evals/skill-router.test.js`, không cần agent |
 | [inno-aec.md](inno-aec.md) | luật INNO, CAD/BIM, tính toán, dữ liệu |

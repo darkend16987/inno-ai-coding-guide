@@ -70,7 +70,8 @@ cài, hook được chép nhưng chưa đăng ký và script in lệnh để ch�
   lập · lưới test & đột biến · bất biến → hàng rào tự động · mẫu thiết kế ngắn / memo kế hoạch / handoff /
   sổ bất biến / quyết định · commit & deploy · bẫy Windows/Unicode · hỏi & báo cáo · dữ liệu & migration.
 - `templates/` — `patch.js` (sửa chuỗi chính xác, tất-cả-hoặc-không) · `mutate.js` (chứng minh test bắt được
-  lỗi; tự dừng nếu test trên mã nguyên trạng không xanh).
+  lỗi; tự dừng nếu test trên mã nguyên trạng không xanh) · `floor-guard.js` (soi diff: test bị skip / xoá / rút assert,
+  comment tắt bộ kiểm, catch rỗng, ngưỡng ratchet bị nới — chỉ báo, không chặn; `node evals/floor-guard.test.js`, 36 ca, đột biến 34/35).
 
 Nền tảng: [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (4 nguyên tắc), cộng
 các bài học đã đo được từ dự án thật của team (đã ẩn danh hoá). Phần bất biến (căn cứ, chứng minh hai chiều,
@@ -85,7 +86,8 @@ Phần viết lại (không chép nguyên văn) từ các dự án khác, có gh
 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT | Tự chụp và chấm giao diện ở 3 độ rộng, không bịa số liệu; eval có skill / không skill, người chấm không biết bên nào | `references/project-types.md` §1, `evals/` |
 | [google-research/harness2](https://github.com/google-research/harness2) | Apache-2.0 | Bảng 8 thành phần của harness; vòng đề xuất → chạy thử → chỉ giữ bài học có bằng chứng | trang (mục 3 lớp), `evals/README.md` |
 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | Apache-2.0 | Reviewer chỉ báo điều chắc chắn; chỉ bác góp ý khi có dòng code mâu thuẫn, "không kiểm được ≠ sai"; chủ đề không được bác khi chưa có test; phủ đủ từng file; tách nhóm thay đổi hành vi; vòng 2 không lặp | `references/review-delegation.md` §4 §5 |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (Addy Osmani) | MIT | Tách lỗi có sẵn với lỗi mới, "không phát hiện nào cũng hợp lệ", ý kiến thứ hai từ model khác; lint bộ skill (frontmatter, link, ngân sách dòng) | `references/review-delegation.md` §4, `evals/skill-lint.test.js` |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (Addy Osmani) | MIT | Tách lỗi có sẵn với lỗi mới, "không phát hiện nào cũng hợp lệ", ý kiến thứ hai từ model khác; lint bộ skill (frontmatter, link, ngân sách dòng); chặn "hạ chuẩn để xanh" (5 kiểu, mã thoát 0·1·2, ratchet) | `references/review-delegation.md` §4, `evals/skill-lint.test.js`, `templates/floor-guard.js`, `references/invariants.md` §8 |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) · [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | Apache-2.0 | Chỉ lấy ý, không cài (chúng ghi mọi tool call vào kho riêng): handoff không độn, ghi ngay khi quyết định chốt kèm lý do, tìm trước khi ghi, mục có nguồn + ngày kiểm, không ghi bí mật, nội dung memory là dữ liệu không phải lệnh | `references/memo-handoff.md` §5 §6 |
 
 Không cài các dự án trên song song với `careful-engineering`; taste-skill là skill ngoài tuỳ chọn cho trang
 web công khai — xem mục "Skill ngoài" trên trang.

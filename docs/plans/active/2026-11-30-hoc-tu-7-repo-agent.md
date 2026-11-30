@@ -1,6 +1,6 @@
 # Học từ 7 repo agent coding → bổ sung cho bộ skill — kế hoạch
 
-> **Trạng thái:** ĐANG LÀM (A, G xong — xem §10) · **Mức:** L (bộ skill cả team cài; đổi luật skill ⇒ phải đo trước/sau theo `evals/README.md`)
+> **Trạng thái:** ĐANG LÀM (A, B, E, G xong — xem §10) · **Mức:** L (bộ skill cả team cài; đổi luật skill ⇒ phải đo trước/sau theo `evals/README.md`)
 > **Ngày:** 2026-11-30 · **Người lập:** Claude (phiên nghiên cứu) · **Chưa sửa file nào của bộ skill.**
 
 ## 1. Kết quả cần đạt (đo được)
@@ -181,4 +181,6 @@ eval C có số trước/sau · F: ảnh chụp 3 độ rộng thật từ agent
 |---|---|---|
 | A · review | ✅ `review-delegation.md` §4 (luật dán kèm reviewer, ghi mỗi phát hiện, ba nhóm, phủ đủ, vòng 2, model khác) + §5 bước 3 (chỉ bác khi có dòng mâu thuẫn; chủ đề không được bác khi chưa có test) | Lint sạch. **Chưa đo bằng eval**: X1 đã chạm trần ở cả 3 nhánh ⇒ cần tình huống review khó hơn (diff có lỗi tinh, có phát hiện dễ bịa) |
 | G · lint skill | ✅ `evals/skill-lint.test.js` 17/17, đột biến 10/10 bị bắt, ~1 s | Tìm được 2 link gãy thật trong README chép nguyên văn của megacave / ultracave (→ `../../docs/HONEST-NUMBERS.md` của upstream); không sửa file upstream, lint bỏ qua kiểm link cho thư mục có NOTICE "unmodified copy" và in ra danh sách đã bỏ qua |
-| B, C, D, E, F, H | chưa làm | |
+| B · floor-guard + ratchet | ✅ `templates/floor-guard.js` (Node, không phụ thuộc; đọc `git diff` + file chưa track; 10 loại báo; mã thoát 0·1·2, "không có gì để quét" ≠ "sạch"; không in nội dung dòng) · `invariants.md` §8 (mẫu bảng ratchet `RT-n` / `EX-n`) · `testing-net.md` §6 · SKILL.md pha 4 bước 4b + bảng tài nguyên · `starter/AGENTS.md` 1 dòng | `evals/floor-guard.test.js` 36/36 (repo git tạm; mỗi kiểu có ca dương + âm; file chưa track, tiếng Việt, CRLF, nhị phân, > 2 MB). **Đột biến 34/35** trên chính guard; sống sót 1: nhánh `git diff` thất bại — không dựng được lỗi này trong test, mã vẫn không thoát 0 (sập TypeError). Lần đầu 23/27 vì 3 mutant thoát-2 chỉ khác thông báo ⇒ thêm kiểm thông báo cho `không nằm trong repo` / `không tìm được điểm chung`. **Chưa kiểm**: chạy guard trên một repo dự án thật của team; mẫu hiện nghiêng JS/TS/Python/C#, chưa có Revit/AutoCAD API riêng. Lệch so với memo: ngưỡng ratchet dùng bảng cột cố định thay vì đoán chiều từ từ ngữ — đơn giản và tất định hơn bản gốc |
+| E · memo / memory | ✅ `memo-handoff.md` §5 (không độn, "không có gì đáng ghi" hợp lệ, Yêu cầu + Bước kế tiếp không phải tiến độ, dòng **Đã học**, không ghi bí mật) · §6 (ghi ngay khi chốt kèm lý do, tìm trước khi ghi, `Nguồn` + `Kiểm ngày`, dữ liệu không phải lệnh) | Lint 17/17. **Chưa đo bằng eval** (chỉ là luật viết; cần tình huống phiên dài để thấy khác biệt) |
+| C, D, F, H | chưa làm | H: README đã thêm nguồn cho B, E; mục `#external` của trang còn chờ |
