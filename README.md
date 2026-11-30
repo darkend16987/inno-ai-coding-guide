@@ -110,7 +110,8 @@ trên); bảng giả định "nếu sai thì…", câu hỏi mở có người t
 
 [`evals/`](evals/) chứa tình huống thử cho `careful-engineering`, `project-scope` và `inno-aec`, cách chạy (có skill / không
 skill, chấm theo danh sách "phải có / không được") và [`RESULTS.md`](evals/RESULTS.md). Sửa luật của skill ⇒
-kèm số đo trước / sau. Thư mục này không được lệnh cài chép về máy.
+kèm số đo trước / sau. Sửa bất kỳ file nào trong `skills/` ⇒ chạy `node evals/skill-lint.test.js` (frontmatter, link gãy,
+độ dài, tên skill trong `install.ps1` / hook; 17 ca, đã đột biến 10/10). Thư mục này không được lệnh cài chép về máy.
 
 ## Starter cho repo mới
 
