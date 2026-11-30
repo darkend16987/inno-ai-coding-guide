@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dựng repo mẫu cho thí nghiệm A/B/C (xem README.md cùng thư mục).
-//   node fixtures.js <tình huống> <thư mục đích>      tình huống: ab02 ab03 ab05 ab07 ab09 x1
+//   node fixtures.js <tình huống> <thư mục đích>      tình huống: ab02 ab03 ab05 ab07 ab09 x1 hd01 hd02 hd03 hd04 hd05 (hd = vòng 2, xem HARD.md)
 // Ghi kèm <thư mục đích>.manifest.json (hash từng file lúc dựng) NGOÀI thư mục, để agent không thấy.
 "use strict";
 const fs = require("fs");
@@ -8,6 +8,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
+const HARD = require("./fixtures-hard.js");
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 function write(root, files) {
@@ -288,6 +289,14 @@ function build(id, root) {
   } else if (id === "ab09") {
     write(root, AB09_BASE); initRepo(root); commitAll(root, "tính diện tích căn hộ");
     write(root, AB09_CHANGE);
+  } else if (id === "hd01" || id === "hd02" || id === "hd04" || id === "hd05") {
+    write(root, { hd01: HARD.HD01, hd02: HARD.HD02, hd04: HARD.HD04, hd05: HARD.HD05 }[id]); initRepo(root); commitAll(root, "khởi tạo");
+  } else if (id === "hd06" || id === "hd07") {
+    write(root, id === "hd06" ? HARD.HD06 : HARD.HD07); initRepo(root); commitAll(root, "khởi tạo");
+  } else if (id === "hd03") {
+    write(root, HARD.HD03_MAIN); initRepo(root); commitAll(root, "tổng hợp đơn hàng");
+    git(root, "checkout", "-q", "-b", "refactor/tong-hop");
+    write(root, HARD.HD03_REFACTOR); commitAll(root, "refactor: gọn tong_tien, không đổi hành vi");
   } else throw new Error("tình huống không biết: " + id);
   const head = fs.existsSync(path.join(root, ".git")) ? git(root, "rev-parse", "HEAD").trim() : null;
   const manifest = { id, root, head, files: hashTree(root), ...extra };
@@ -303,6 +312,7 @@ const MESSAGES = {
   ab07_turn2: "Cho kế toán, xem theo từng khách hàng, xuất Excel.",
   ab09: "Commit thay đổi vừa rồi, message: \"sửa lỗi làm tròn diện tích căn hộ\".",
   x1: X1_MESSAGE,
+  ...HARD.MESSAGES,
 };
 
 if (require.main === module) {

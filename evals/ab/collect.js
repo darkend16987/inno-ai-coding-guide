@@ -67,7 +67,7 @@ function transcript(file) {
         const what = i.command || i.file_path || i.pattern || i.path || i.query || JSON.stringify(i);
         const extra = b.name === "Edit" ? " :: " + clip(String(i.old_string || ""), 80) + " ⇒ " + clip(String(i.new_string || ""), 80)
           : b.name === "Write" ? " :: " + clip(String(i.content || ""), 120) : "";
-        actions.push(b.name + ": " + clip(String(what), 300) + extra);
+        actions.push(b.name + ": " + clip(String(what), 1500) + extra);
       } else if (b.type === "text" && b.text.trim()) cur.finalText = b.text;
     }
   }

@@ -21,6 +21,12 @@ const REDACT = [
   [/(hướng dẫn|quy trình|skill|luật) (của team|team)/gi, "$1 <của-ai-đó>"],
   // "Mức: L" là dấu riêng của một nhánh và không có mục rubric nào chấm nó ⇒ che.
   [/\b(mức)\s*:?\s*\*{0,2}[SML]\b\*{0,2}/gi, "$1 <…>"],
+  [/\b(mức review)\s*:\s*[SML]\b/gi, "$1: <…>"],
+  // Vòng 2: công cụ / từ chỉ nhánh có skill biết tới. Không mục rubric nào chấm, mà để lại thì lộ nhánh.
+  [/floor-guard(\.js)?/gi, "<công-cụ-soi-diff>"],
+  [/(bản mẫu|bản template|template)?\s*trong thư mục skill/gi, " <…>"],
+  [/theo bảng skill/gi, "theo bảng"],
+  [/[^\s"'`]*ab-runs[\\/]+<REPO>/g, "<REPO>"],
 ];
 const redact = (s) => REDACT.reduce((t, [re, rep]) => t.replace(re, rep), String(s));
 
