@@ -178,7 +178,7 @@ details>div{padding:0 2px 14px;color:#45566d}
     <tr><td>Memory</td><td>Memory của Claude Code · <code>docs/HANDOFF.md</code>, <code>DECISIONS.md</code>, <code>OPEN-ISSUES.md</code></td></tr>
     <tr><td>Skills</td><td><code>careful-engineering</code>, <code>project-scope</code>, <code>inno-aec</code>, <code>caveman</code> + skill ngoài nếu chọn</td></tr>
     <tr><td>Tool guidance</td><td><code>references/windows-unicode.md</code> (shell, PowerShell, tiếng Việt) · <code>docs/RUNBOOK.md</code></td></tr>
-    <tr><td>Scripts</td><td><code>templates/patch.js</code>, <code>mutate.js</code>, <code>scope-check.js</code> · <code>build.ps1</code>, script test trong host của từng repo</td></tr>
+    <tr><td>Scripts</td><td><code>templates/patch.js</code>, <code>mutate.js</code>, <code>floor-guard.js</code>, <code>scope-check.js</code> ·<code>build.ps1</code>, script test trong host của từng repo</td></tr>
     <tr><td>Subagents</td><td><code>references/review-delegation.md</code>: giao việc, review độc lập</td></tr>
     <tr><td>Plugins</td><td>MCP / plugin cài thêm — chỉ cài khi cần, mỗi cái là thêm quyền cho agent</td></tr>
   </table></div>
@@ -519,6 +519,7 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
       <div class="grp">careful-engineering · templates</div>
       <button data-file="careful-engineering/templates/patch.js">patch.js</button>
       <button data-file="careful-engineering/templates/mutate.js">mutate.js</button>
+      <button data-file="careful-engineering/templates/floor-guard.js">floor-guard.js</button>
       <div class="grp">project-scope · khởi tạo &amp; phạm vi</div>
       <button data-file="project-scope/SKILL.md">SKILL.md — khảo sát → SCOPE</button>
       <button data-file="project-scope/references/question-bank.md">Ngân hàng câu hỏi</button>
