@@ -100,3 +100,31 @@ Mỗi mức chỉ chứng minh chính nó. Báo **riêng từng mức**, mức n
 Repo đã có test canh cấu trúc (trùng tên toàn cục, hợp đồng IPC, "mọi chỗ ghi phải qua undo"…) mà
 code mới làm đỏ ⇒ **sửa code theo luật, không nới luật**. Luật thật sự sai ⇒ đổi căn cứ trước (QĐ
 mới, được duyệt), rồi mới sửa check. Thêm một phụ thuộc lúc nạp module ⇒ thêm luật tương ứng vào test.
+
+## 8. Chưa có con số mục tiêu: ratchet — ghi số hôm nay, cấm tệ đi
+
+Đặt "độ phủ ≥ 80%" lên repo đang ở 62% thì build đỏ mãi, rồi cả team học cách bỏ qua đỏ. Cách khác không cần
+ai quyết con số: **ghi giá trị đo hôm nay + chiều, chỉ cấm tệ đi**. Số tốt lên ⇒ cập nhật lên; số xấu đi ⇒ đó là
+phát hiện, không phải chuyện sửa con số cho khớp.
+
+Ghi vào `docs/REGRESSION-GUARD.md` (hoặc `docs/CONSTRAINTS.md`), bảng có **cột đúng thứ tự** để
+[floor-guard.js](../templates/floor-guard.js) đọc được:
+
+```markdown
+| ID | Đại lượng | Hôm nay | Chiều | Đo bằng | Ngày đo |
+|---|---|---|---|---|---|
+| RT-1 | độ phủ dòng đổi | 62% | ≥ | `npm run cov` | 2026-11-30 |
+| RT-2 | số cảnh báo linter | 14 | ≤ | `npm run lint` | 2026-11-30 |
+| EX-1 | ngoại lệ: bỏ kiểm X ở module Y | — | | lý do + người duyệt | hết hạn 2027-01-31 |
+```
+`≥` = không được thấp hơn, `≤` = không được cao hơn. Hàng `EX-n` là ngoại lệ có hạn và có người duyệt; hàng mới
+thêm vào luôn bị guard báo để người review nhìn thấy.
+
+Guard chỉ **báo**, không sửa, không chặn commit. Nó bắt thay đổi làm chuẩn *thấp đi* — số bị nới, hàng bị xoá hay
+đổi chiều, test bị `skip` / xoá / rút assert, comment tắt bộ kiểm, catch rỗng / `NotImplemented` / `TODO`, ngoại lệ
+mới — và im lặng khi chuẩn cao lên. Số liệu người khác dùng để ra quyết định (diện tích, khối lượng, tiền) mà
+ngưỡng sai số bị nới thì cũng đi qua cổng này: ghi nó thành hàng `RT-` ngay khi chốt.
+Cách chạy và cách đọc kết quả: [testing-net.md](testing-net.md) §6.
+
+*Hợp đồng của guard (đầu vào là diff + file chưa track, mã thoát 0 / 1 / 2, ratchet) viết lại từ
+`constraint-driven-development` của [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT).*

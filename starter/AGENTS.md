@@ -44,6 +44,8 @@ Tối thiểu bắt buộc, kể cả khi không có skill:
 <lệnh cài đặt>
 <lệnh chạy toàn bộ test>      # xanh = <câu chữ runner in ra khi đạt>
 ```
+Trước khi báo xong / commit: `<node scripts/floor-guard.js>` — soi diff xem có hạ chuẩn để xanh (skip / xoá test,
+tắt bộ kiểm, nới ngưỡng) không; chưa chép guard vào repo thì xoá dòng này.
 Chạy app, biết app đã sẵn sàng, dữ liệu thử, lấy log, dọn dẹp: `docs/RUNBOOK.md`.
 
 ## Sổ ghi — mỗi loại thông tin một nơi

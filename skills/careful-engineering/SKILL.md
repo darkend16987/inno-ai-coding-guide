@@ -132,6 +132,8 @@ những pha mức đó yêu cầu.
    (file đã lưu, bản ghi DB, response) — kèm **baseline trên mã cũ** và **đối chứng dương**.
    Khởi động / dữ liệu thử / log / dọn dẹp theo `docs/RUNBOOK.md`; chưa có thì ghi lại cái đã chạy được.
 4. Chạy lại các probe cũ của vùng lân cận (chống hồi quy chéo).
+4b. **Chạy `floor-guard`** (diff có `skip` test, xoá test, rút assert, tắt bộ kiểm, nới ngưỡng không?) và ghi đúng dòng
+   nó in vào báo cáo. `2` / "chưa quét gì" ≠ sạch. → [references/testing-net.md](references/testing-net.md) §6
 5. Mức L / trước merge: **review độc lập** bằng một agent mới — đúng yêu cầu chưa, rồi chất lượng.
    Báo cáo của subagent là lời khai: tự xem diff, tự chạy lại. → [references/review-delegation.md](references/review-delegation.md)
 - Đỏ ⇒ dừng, tìm nguyên nhân ([references/debugging.md](references/debugging.md)); **không** sửa test cho
@@ -207,6 +209,7 @@ phần **chưa** kiểm, việc ngoài phạm vi phát hiện được, rồi **
 | [references/data-migration.md](references/data-migration.md) | dữ liệu nghiệp vụ, ETL Excel/CSV, schema, migration, CSDL production |
 | [templates/patch.js](templates/patch.js) | sửa nhiều chỗ / chuỗi có `\` backtick tiếng Việt |
 | [templates/mutate.js](templates/mutate.js) | chứng minh test mới bắt được lỗi |
+| [templates/floor-guard.js](templates/floor-guard.js) | trước khi báo xong / commit: soi diff xem có hạ chuẩn để cho xanh không |
 
 Khảo sát phạm vi và file `docs/SCOPE.md` (dự án mới, việc mức L còn mơ hồ, người yêu cầu không chuyên, phạm vi
 đổi giữa chừng) nằm ở skill **project-scope** — đi trước skill này với dự án mới.

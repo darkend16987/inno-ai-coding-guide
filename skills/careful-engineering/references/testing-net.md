@@ -77,3 +77,24 @@ Mỗi lỗi đã sửa / luật mới ⇒ một mục `BI-<n>` trong sổ bất 
 + một dòng ma trận "đụng gì → test gì". Biến luật thành check tự động, chứng minh hai chiều, báo mức
 bảo vệ (máy / hook / CI / chặn merge), và xử lý khi check cấu trúc có sẵn đỏ: [invariants.md](invariants.md).
 Sửa một hàm có `BI-xx` trong chú thích ⇒ đọc mục đó TRƯỚC khi sửa.
+
+## 6. Chặn "hạ chuẩn để cho xanh" (floor-guard)
+
+Gặp đỏ, đường rẻ nhất tới xanh là hạ chuẩn: `skip` test, xoá test, rút assert, thêm `eslint-disable` / `# noqa`,
+nuốt lỗi bằng `catch {}`, nới ngưỡng. Chạy trước khi báo "xong" / trước commit — một lệnh, đọc `git diff` + file chưa track:
+
+```
+node scripts/floor-guard.js               # so với HEAD: việc chưa commit
+node scripts/floor-guard.js --base main   # trước merge / review: cả nhánh
+```
+Chép [templates/floor-guard.js](../templates/floor-guard.js) vào `scripts/` của repo. Mã thoát: `0` không thấy vi
+phạm · `1` có vi phạm · `2` **không chạy được** (không có git, base sai…) — `2` không bao giờ được báo là sạch.
+Guard không in nội dung dòng, chỉ `file:dòng` + tên luật.
+
+- Có vi phạm ⇒ **sửa mã cho đạt chuẩn**, không sửa guard. Cố ý (ví dụ test đã lỗi thời) ⇒ nói rõ trong báo cáo, ghi
+  ngoại lệ `EX-n` có hạn + người duyệt vào sổ ratchet ([invariants.md](invariants.md) §8). Chỉ báo nhầm thật sự
+  (vendor, file sinh tự động) mới dùng `--ignore <chuỗi đường dẫn>`.
+- Báo cáo cuối ghi đúng dòng guard in ra (`floor-guard: sạch so với HEAD: 3 file, +40 / -5 dòng`), kể cả khi
+  nó nói "không có thay đổi nào để quét — chưa quét gì": đó không phải "sạch".
+- Guard cố ý nông (regex): bắt đường tắt hay gặp, không bắt người cố giấu; danh sách mẫu nằm ở đầu file để sửa theo stack.
+- Test của guard: `node evals/floor-guard.test.js` trong repo bộ skill này.
