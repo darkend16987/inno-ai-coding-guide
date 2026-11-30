@@ -13,6 +13,7 @@ Thư mục `evals/` không nằm trong `skills/`, nên lệnh cài không chép 
 | [scope-check.test.js](scope-check.test.js) | bộ kiểm của `scope-check.js` — `node evals/scope-check.test.js`, không cần agent |
 | [skill-router.test.js](skill-router.test.js) | bộ kiểm của hook `hooks/inno-skill-router.js` (nội dung nhắc, nhận dấu hiệu AutoCAD / Revit, cài / gỡ mục hook trong settings.json) — `node evals/skill-router.test.js`, không cần agent |
 | [inno-aec.md](inno-aec.md) | luật INNO, CAD/BIM, tính toán, dữ liệu |
+| [ab/](ab/README.md) | thí nghiệm A/B/C: không skill · careful-engineering · agent-skills (repo mẫu, bộ thu, chấm mù) |
 | [RESULTS.md](RESULTS.md) | kết quả các lần chạy |
 
 ## Cách chạy một tình huống
