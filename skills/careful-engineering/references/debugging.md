@@ -18,7 +18,7 @@ Luật: **chưa có nguyên nhân gốc thì chưa đề xuất cách sửa.** V
    (AutoCAD / Revit / Node / Python). "Hôm qua còn chạy" ⇒ `git bisect` giữa bản chạy và bản hỏng.
 4. **Hệ nhiều tầng ⇒ đo ở từng ranh giới trước khi đoán tầng nào hỏng.** CI → build → ký số; giao diện →
    API → DB; script `.scr` → accoreconsole → plugin → file log. Ở mỗi ranh giới ghi: dữ liệu vào, dữ liệu ra,
-   biến môi trường / cấu hình có tới nơi không (in **có/không** hoặc độ dài, không in giá trị secret).
+   biến môi trường / cấu hình có tới nơi không (in **có/không** hoặc độ dài, không in giá trị secret; đo ở nơi chạy, **không mở file `.env`** để xem — xem luật vàng trong SKILL.md).
    Chạy **một lần** để thấy hỏng ở ranh giới nào, rồi mới đào vào tầng đó.
 5. **Truy ngược dòng dữ liệu.** Lỗi hiện ra sâu trong call stack ⇒ hỏi "giá trị sai này do ai truyền vào?",
    lần lên từng cấp tới **nơi sinh ra** giá trị sai. Sửa ở nguồn, không ở chỗ nó nổ. (Ví dụ kiểu hay gặp:
