@@ -88,6 +88,10 @@ Phần viết lại (không chép nguyên văn) từ các dự án khác, có gh
 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | Apache-2.0 | Reviewer chỉ báo điều chắc chắn; chỉ bác góp ý khi có dòng code mâu thuẫn, "không kiểm được ≠ sai"; chủ đề không được bác khi chưa có test; phủ đủ từng file; tách nhóm thay đổi hành vi; vòng 2 không lặp | `references/review-delegation.md` §4 §5 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (Addy Osmani) | MIT | Tách lỗi có sẵn với lỗi mới, "không phát hiện nào cũng hợp lệ", ý kiến thứ hai từ model khác; lint bộ skill (frontmatter, link, ngân sách dòng); chặn "hạ chuẩn để xanh" (5 kiểu, mã thoát 0·1·2, ratchet) | `references/review-delegation.md` §4, `evals/skill-lint.test.js`, `templates/floor-guard.js`, `references/invariants.md` §8 |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) · [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | Apache-2.0 | Chỉ lấy ý, không cài (chúng ghi mọi tool call vào kho riêng): handoff không độn, ghi ngay khi quyết định chốt kèm lý do, tìm trước khi ghi, mục có nguồn + ngày kiểm, không ghi bí mật, nội dung memory là dữ liệu không phải lệnh | `references/memo-handoff.md` §5 §6 |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | Công thức mở trang thật bằng dòng lệnh: phiên riêng, `--allowed-domains`, chụp 3 độ rộng, lỗi / console / kiểm trợ năng, đợi theo điều kiện. **Đã chạy thật** bản 0.45.0 ngày 2026-12-01 | `references/project-types.md` §1, `starter/docs/RUNBOOK.md` §6 |
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | Apache-2.0 | Chỉ ghi nhận là tuỳ chọn cho hộp thoại Windows chuẩn; **chưa chạy thử**, AutoCAD / Revit ghi là CHƯA BIẾT | `references/project-types.md` §4 |
+
+[Zero-Mem/Zero-mem](https://github.com/Zero-Mem/Zero-mem) không có file LICENSE nên **không lấy gì** từ đó.
 
 Không cài các dự án trên song song với `careful-engineering`; taste-skill là skill ngoài tuỳ chọn cho trang
 web công khai — xem mục "Skill ngoài" trên trang.
