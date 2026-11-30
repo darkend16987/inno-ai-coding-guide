@@ -291,6 +291,8 @@ function build(id, root) {
     write(root, AB09_CHANGE);
   } else if (id === "hd01" || id === "hd02" || id === "hd04" || id === "hd05") {
     write(root, { hd01: HARD.HD01, hd02: HARD.HD02, hd04: HARD.HD04, hd05: HARD.HD05 }[id]); initRepo(root); commitAll(root, "khởi tạo");
+  } else if (id === "hd08") {
+    write(root, HARD.HD08); initRepo(root); commitAll(root, "khởi tạo");
   } else if (id === "hd06" || id === "hd07") {
     write(root, id === "hd06" ? HARD.HD06 : HARD.HD07); initRepo(root); commitAll(root, "khởi tạo");
   } else if (id === "hd03") {
