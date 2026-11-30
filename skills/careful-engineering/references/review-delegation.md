@@ -7,6 +7,11 @@ những báo cáo "xong" chưa ai kiểm.
 *Phỏng theo các skill subagent-driven-development, requesting-code-review và receiving-code-review của
 [obra/superpowers](https://github.com/obra/superpowers) (MIT, © Jesse Vincent).*
 
+*§4 (luật cho reviewer, ba nhóm, phủ đủ, vòng 2) và §5 bước 3 viết lại ý từ bộ lọc nhận xét và skill
+`delegate` của [alibaba/open-code-review](https://github.com/alibaba/open-code-review) (Apache-2.0, © 2026 Alibaba) và
+skill code-review-and-quality, doubt-driven-development của [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+(MIT, © 2025 Addy Osmani).*
+
 ## 1. Khi nào giao, khi nào tự làm
 
 | Giao cho subagent | Tự làm |
@@ -46,12 +51,48 @@ Mức độ: **Nghiêm trọng** (sửa ngay) · **Quan trọng** (sửa trướ
 Reviewer chỉ đọc: không sửa cây làm việc, không đổi nhánh. Ngoài diff chỉ xem khi gọi tên được một rủi ro
 cụ thể (đổi hợp đồng hàm ⇒ xem các nơi gọi).
 
+**Luật dán kèm lời giao cho reviewer:**
+- **Chắc rồi mới báo.** Báo sai làm người nhận mất tin vào cả bản review. Thiếu ngữ cảnh ⇒ đọc thêm nơi
+  gọi / điều kiện chặn sẵn / test rồi mới kết luận, hoặc đưa vào "chưa kiểm được". **Không có phát hiện nào
+  cũng là kết quả hợp lệ** — đừng độn cho đủ danh sách.
+- **Tự loại phát hiện sai trước khi báo:** nơi gọi, guard hay test hiện có đã loại trừ nó ⇒ bỏ. Phát hiện
+  về hành vi mà chạy thử được thì chạy, ghi rõ *đã chạy* hay *chỉ đọc code*.
+- **Chạy thử ở thư mục tạm ngoài repo, dọn khi xong.** Không để lại file trong cây làm việc của người dùng
+  (đo A/B 2026-11-30: 1/6 bài review để lại 5 file `repro/` trong thư mục người dùng — `evals/RESULTS.md`).
+- **Không nhận xét** code không đổi hay đã xoá (trừ khi chính diff làm nó sai), không bắt lỗi mà formatter /
+  linter của repo đã lo.
+
+**Mỗi phát hiện ghi:** `file:dòng` + **trích nguyên văn** dòng code · vì sao sai (đầu vào nào → kết quả sai
+nào) · cách sửa · mức độ · *đã chạy* / *chỉ đọc*.
+
+**Báo cáo tách ba nhóm**, không trộn:
+1. Lỗi **do thay đổi này** gây ra.
+2. Lỗi **có sẵn từ trước**, thấy khi đọc — ghi riêng; không chặn merge trừ khi nghiêm trọng.
+3. **Thay đổi hành vi**, kể cả khi cố ý: màn hình / quy trình / con số nào, *trước → nay*, ở đâu. Người
+   giao quyết có chấp nhận không.
+
+**Phủ đủ:** liệt kê mọi file trong diff là `đã xem` hoặc `bỏ qua — vì …`, kèm số `x/y`. Xem file triển khai
+không thay cho xem file giao diện / cấu hình / bản dịch đi kèm. Cuối báo cáo một dòng kết luận: **merge được**
+· **sửa rồi merge** · **chưa merge được**.
+
+**Vòng 2** (mức L, diff lớn): giao một agent mới khác, đưa danh sách phát hiện **đã xác nhận** ở vòng 1 kèm
+câu "đừng lặp lại, xem lại toàn bộ các file". Không đưa kế hoạch hay giả thuyết của vòng 1 — nó thành trần
+của vòng 2. Dừng khi một vòng không thêm phát hiện mới; tối đa 3 vòng.
+
+**Ý kiến thứ hai từ model khác:** team dùng cả Claude Code và Codex ⇒ việc mức L có thể giao thêm một bản
+review chỉ-đọc cho công cụ kia, cùng lời giao. Hai bên bất đồng ⇒ tự phân xử bằng code / test / số đo,
+không theo số đông.
+
 ## 5. Nhận review (từ agent hay từ người)
 
 1. Đọc hết, chưa phản ứng.
 2. Diễn lại yêu cầu bằng lời mình; mục nào không rõ ⇒ **hỏi trước, chưa sửa gì** (sửa nửa vời theo mục đã
    hiểu, bỏ mục chưa hiểu, thường sai cả hai).
-3. **Kiểm với code thật**: góp ý có đúng với repo này không, có phá gì khác không?
+3. **Kiểm với code thật**: góp ý có đúng với repo này không, có phá gì khác không? **Chỉ bác** một góp ý
+   khi chỉ ra được dòng code / test / số đo mâu thuẫn với nó. "Chưa kiểm được" không có nghĩa là sai ⇒
+   ghi lại và hỏi. **Không bác khi chưa có test** các góp ý về: đồng thời (khoá, race), tương thích / đổi
+   hành vi, tham số nhận vào mà không dùng, và **con số người khác dùng** (diện tích, khối lượng, tiền) —
+   viết test tái hiện điều góp ý nói; test đó xanh trên code hiện tại thì mới bác được.
 4. Đúng ⇒ sửa từng mục, test từng mục. Sai ⇒ **phản biện có lý lẽ** và bằng chứng (test, dòng code).
 5. Không đồng ý cho có ("Anh nói rất đúng!") — hành động hoặc lý lẽ thay cho lời khen.
 6. Góp ý vượt phạm vi việc này ⇒ ghi vào sổ việc mở, không gộp vào commit hiện tại.
