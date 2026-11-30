@@ -32,7 +32,9 @@ tài khoản thử, thư mục tạm. Ghi rõ cái gì TUYỆT ĐỐI không đ�
 
 ## 6. Cách thao tác
 <Gọi API nào, bấm gì trên giao diện, lệnh CLI nào để đi đúng đường người dùng đi. Có công cụ tự động
-(Playwright, CDP, script probe) thì ghi đường dẫn.>
+(Playwright, CDP, agent-browser, script probe) thì ghi đường dẫn **và bản đã chạy được**. Web: công thức
+mở trang thật / 3 độ rộng / lỗi / trợ năng nằm ở `careful-engineering/references/project-types.md` §1; ghi lại ở
+đây đúng lệnh bạn đã thấy chạy trên repo này, đừng chép lệnh chưa chạy.>
 
 ## 7. Lấy bằng chứng
 | Bằng chứng | Lấy bằng | Ghi chú |
