@@ -1,5 +1,6 @@
 # Install the team's Claude Code skills: careful-engineering (any project), project-scope (project
-# kickoff survey + living SCOPE.md), inno-aec (INNO / CAD-BIM rules) + caveman (caveman, ultracave, megacave).
+# kickoff survey + living SCOPE.md), inno-aec (INNO / CAD-BIM rules), contribute-lessons (turn your own project notes
+# into anonymized lessons for this repo) + caveman (caveman, ultracave, megacave).
 # ASCII only on purpose: Windows PowerShell 5.1 reads a BOM-less script as ANSI, and any
 # non-ASCII character would break it.
 #
@@ -30,7 +31,7 @@ param(
   [switch]$GlobalMemory,
   [switch]$NoHook,
   [string]$Source = "",
-  [string[]]$Skill = @("careful-engineering", "project-scope", "inno-aec", "caveman", "ultracave", "megacave"),
+  [string[]]$Skill = @("careful-engineering", "project-scope", "inno-aec", "contribute-lessons", "caveman", "ultracave", "megacave"),
   [string]$Repo = "darkend16987/inno-ai-coding-guide",
   [string]$Branch = "main"
 )
@@ -125,7 +126,7 @@ try {
     }
     if (-not (Test-Path $mem)) { throw "install failed: $mem missing" }
   }
-  Write-Host "Open a NEW Claude Code session, then type /careful-engineering, /project-scope, /inno-aec or /caveman, or ask: 'Which skills are available?'"
+  Write-Host "Open a NEW Claude Code session, then type /careful-engineering, /project-scope, /inno-aec, /contribute-lessons or /caveman, or ask: 'Which skills are available?'"
 }
 finally {
   Remove-Item -Recurse -Force -Path $tmp -ErrorAction SilentlyContinue

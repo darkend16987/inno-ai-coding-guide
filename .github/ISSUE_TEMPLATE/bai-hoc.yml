@@ -1,0 +1,35 @@
+name: Bài học từ dự án thật
+description: Gửi một bài học đã ẩn danh để cải tiến bộ skill (không cần biết Git)
+title: "Bài học: "
+labels: ["bai-hoc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Trước khi đăng — đọc kỹ
+        **Issue này công khai** và được máy tìm kiếm lập chỉ mục. Xoá sau khi đăng không thu hồi được hoàn toàn.
+
+        Chỉ dán **bài học đã viết lại và đã ẩn danh** (làm bằng skill `contribute-lessons`, hoặc theo
+        [mẫu bài học](https://github.com/darkend16987/inno-ai-coding-guide/blob/main/skills/contribute-lessons/templates/lesson.md)).
+        **Không** dán nguyên văn memo / handoff, không đính ảnh chụp màn hình hay file bản vẽ.
+
+        Không có: tên khách hàng / chủ đầu tư / dự án / người · số tiền · đường dẫn máy chủ · tên file bản vẽ thật · khoá, mật khẩu.
+  - type: textarea
+    id: lesson
+    attributes:
+      label: Nội dung bài học (Markdown, theo mẫu — gồm cả khối --- ở đầu)
+      description: Dán toàn bộ file bài học đã chạy `lesson-check.js` và không còn LỖI.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Xác nhận
+      options:
+        - label: Tôi đã đọc lại từng dòng và không có thông tin khách hàng, dự án, người, tiền, đường dẫn máy chủ, khoá / mật khẩu.
+          required: true
+        - label: Tôi tự viết lại nội dung (không dán nguyên văn từ tài liệu nội bộ) và có quyền chia sẻ nó công khai.
+          required: true
+        - label: Tôi đồng ý để bài được dùng, sửa và ghi công trong bộ skill.
+          required: true

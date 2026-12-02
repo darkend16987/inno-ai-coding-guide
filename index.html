@@ -118,7 +118,7 @@ details>div{padding:0 2px 14px;color:#45566d}
 <body>
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
 <nav class="topnav" aria-label="Mục lục trang"><div class="in"><b>AI Coding Guide</b>
-<div class="links"><a href="#start">Bắt đầu</a><a href="#layers">3 lớp</a><a href="#install">Cài skill</a><a href="#workflow">Quy trình</a><a href="#scope">Khởi tạo</a><a href="#types">Loại dự án</a><a href="#inno">INNO · CAD/BIM</a><a href="#external">Skill ngoài</a><a href="#caveman">Caveman</a><a href="#prompts">Prompt mẫu</a><a href="#newproject">Dự án mới</a><a href="#skill">Đọc skill</a><a href="#faq">Hỏi đáp</a></div>
+<div class="links"><a href="#start">Bắt đầu</a><a href="#layers">3 lớp</a><a href="#install">Cài skill</a><a href="#workflow">Quy trình</a><a href="#scope">Khởi tạo</a><a href="#types">Loại dự án</a><a href="#inno">INNO · CAD/BIM</a><a href="#external">Skill ngoài</a><a href="#caveman">Caveman</a><a href="#prompts">Prompt mẫu</a><a href="#newproject">Dự án mới</a><a href="#contribute">Đóng góp</a><a href="#skill">Đọc skill</a><a href="#faq">Hỏi đáp</a></div>
 </div></nav>
 <div class="wrap"><main id="main">
 
@@ -127,6 +127,7 @@ details>div{padding:0 2px 14px;color:#45566d}
   <h1>Làm phần mềm & tool mới với AI —<br>đúng, chắc, không hồi quy</h1>
   <p>Hai thứ mỗi thành viên cần: <strong>(1)</strong> biết dùng GitHub + GitHub Desktop + Claude Code / Codex, và <strong>(2)</strong> cài bộ skill để AI agent làm việc theo một quy trình có kế hoạch, có test, có memo bàn giao — rút ra từ những lỗi đã gặp thật khi làm các dự án của chúng ta.</p>
   <p><code style="background:#ffffff22;color:#fff">careful-engineering</code> là quy trình chung cho <strong>mọi loại dự án</strong> (web, bot, ứng dụng LLM, dữ liệu, game…). <code style="background:#ffffff22;color:#fff">project-scope</code> dẫn khảo sát khi bắt đầu từ ý tưởng, ra file phạm vi <code style="background:#ffffff22;color:#fff">docs/SCOPE.md</code> dùng suốt dự án. <code style="background:#ffffff22;color:#fff">inno-aec</code> thêm luật riêng của INNO cho plugin AutoCAD / Revit, tool tính diện tích – khối lượng và dữ liệu dự án – hợp đồng. <code style="background:#ffffff22;color:#fff">caveman</code> (bật khi cần) để AI trả lời gọn.</p>
+  <p style="margin-top:14px"><strong>Đã làm xong một dự án bằng bộ skill này?</strong> <a href="#contribute" style="color:#fff;text-decoration:underline;font-weight:700">Góp bài học từ note / handoff của bạn →</a> (AI giúp ẩn danh dữ liệu khách hàng; bạn chỉ chọn và duyệt).</p>
   <div class="tagbar"><span class="tag">Windows 10/11</span><span class="tag">Claude Code</span><span class="tag">OpenAI Codex</span><span class="tag">GitHub Desktop</span><span class="tag">AutoCAD · Revit</span><span class="tag">Tiếng Việt</span></div>
 </header>
 
@@ -137,6 +138,7 @@ details>div{padding:0 2px 14px;color:#45566d}
     <div class="card"><div class="num">BƯỚC 2 · MỘT LẦN</div><h3>Cài bộ skill</h3><p>Một lệnh PowerShell. Sau đó mọi phiên Claude Code trên máy bạn đều có quy trình 8 pha của <code>careful-engineering</code> (đọc → hiểu → kế hoạch → làm → kiểm chứng → ghi sổ → commit → deploy) và lệnh <code>/caveman</code> khi muốn AI trả lời gọn.</p><a class="btn primary" href="#install">Cài ngay →</a></div>
     <div class="card"><div class="num">MỖI DỰ ÁN MỚI</div><h3>Có ý tưởng, chưa có gì?</h3><p>Người không rành kỹ thuật cũng làm được: AI hỏi theo vòng bằng lời thường (không hỏi công nghệ), rồi ghi file phạm vi <code>docs/SCOPE.md</code> để hai bên cùng duyệt — và còn dùng được khi yêu cầu đổi.</p><a class="btn primary" href="#scope">Xem cách khảo sát →</a></div>
     <div class="card"><div class="num">HẰNG NGÀY</div><h3>Giao việc cho AI đúng cách</h3><p>Dùng prompt mẫu: bắt AI viết lại yêu cầu + kế hoạch có bước kiểm chứng trước khi sửa, tái hiện lỗi trước khi sửa lỗi, báo cáo bằng số đo.</p><a class="btn primary" href="#prompts">Xem prompt mẫu →</a></div>
+    <div class="card"><div class="num">SAU MỖI DỰ ÁN</div><h3>Góp bài học cho team</h3><p>Đã build xong một tool và còn note / handoff? AI giúp bạn rút bài học, <strong>ẩn danh dữ liệu khách hàng</strong>, rồi gửi lên GitHub để cả team không dẫm lại lỗi cũ.</p><a class="btn primary" href="#contribute">Cách đóng góp →</a></div>
   </div>
   <div class="tip"><strong>Nhớ một câu:</strong> AI sửa file trên máy bạn — <strong>bạn</strong> là người review diff, chạy thử, rồi mới Commit → Push. Skill giúp AI tự kiểm chứng kỹ hơn, nhưng không thay được bước review của bạn.</div>
 </section>
@@ -186,7 +188,7 @@ details>div{padding:0 2px 14px;color:#45566d}
 
 <section class="section" id="install">
   <h2>Cài bộ skill</h2>
-  <p>Bộ skill gồm <code>careful-engineering</code> (quy trình, mọi dự án), <code>project-scope</code> (khảo sát để ra phạm vi dự án — <a href="#scope">xem mục Khởi tạo</a>), <code>inno-aec</code> (luật INNO, CAD/BIM, tính toán, dữ liệu hợp đồng) và nhóm caveman: <code>caveman</code>, <code>ultracave</code>, <code>megacave</code> (giọng trả lời gọn — <a href="#caveman">xem mục Caveman</a>). Lệnh cài mặc định chép cả sáu <strong>và đăng ký một hook nhắc skill</strong> (xem ngay dưới các tab), để mọi phiên ở mọi dự án tự được nhắc dùng đúng skill. <code>inno-aec</code> chỉ được nhắc khi việc thuộc lĩnh vực của nó, nên cài cho máy cũng không làm phiền các dự án khác.</p>
+  <p>Bộ skill gồm <code>careful-engineering</code> (quy trình, mọi dự án), <code>project-scope</code> (khảo sát để ra phạm vi dự án — <a href="#scope">xem mục Khởi tạo</a>), <code>inno-aec</code> (luật INNO, CAD/BIM, tính toán, dữ liệu hợp đồng), <code>contribute-lessons</code> (biến ghi chú dự án của bạn thành bài học ẩn danh gửi lên repo — <a href="#contribute">xem mục Đóng góp</a>) và nhóm caveman: <code>caveman</code>, <code>ultracave</code>, <code>megacave</code> (giọng trả lời gọn — <a href="#caveman">xem mục Caveman</a>). Lệnh cài mặc định chép cả bảy <strong>và đăng ký một hook nhắc skill</strong> (xem ngay dưới các tab), để mọi phiên ở mọi dự án tự được nhắc dùng đúng skill. <code>inno-aec</code> chỉ được nhắc khi việc thuộc lĩnh vực của nó, nên cài cho máy cũng không làm phiền các dự án khác.</p>
   <div class="tabs" role="tablist" aria-label="Cách cài">
     <button role="tab" aria-selected="true" data-tab="user">Claude Code — cho cả máy (khuyến nghị)</button>
     <button role="tab" aria-selected="false" data-tab="project">Claude Code — cho một repo</button>
@@ -201,7 +203,7 @@ details>div{padding:0 2px 14px;color:#45566d}
     <div class="copyline"><button class="btn copy" data-copy-target="inst-one">Sao chép</button><pre tabindex="0"><code id="inst-one">&amp; ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -Skill careful-engineering,caveman</code></pre></div>
     <p>Thêm hướng dẫn chung cá nhân (lớp 1) cùng lúc: thêm <code>-GlobalMemory</code>. Script chỉ tạo <code>%USERPROFILE%\.claude\CLAUDE.md</code> khi file đó <strong>chưa có</strong>; đã có thì để nguyên và lưu mẫu cạnh nó thành <code>CLAUDE.inno-guide.md</code> để bạn tự gộp.</p>
     <div class="copyline"><button class="btn copy" data-copy-target="inst-global">Sao chép</button><pre tabindex="0"><code id="inst-global">&amp; ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -GlobalMemory</code></pre></div>
-    <p><strong>Kiểm tra:</strong> mở một phiên Claude Code <em>mới</em>, gõ <code>/careful-engineering</code>, <code>/project-scope</code>, <code>/inno-aec</code> hoặc <code>/caveman</code>, hoặc hỏi <em>"Which skills are available?"</em> — phải thấy các skill vừa cài.</p>
+    <p><strong>Kiểm tra:</strong> mở một phiên Claude Code <em>mới</em>, gõ <code>/careful-engineering</code>, <code>/project-scope</code>, <code>/inno-aec</code>, <code>/contribute-lessons</code> hoặc <code>/caveman</code>, hoặc hỏi <em>"Which skills are available?"</em> — phải thấy các skill vừa cài.</p>
   </div>
   <div class="tabpanel" data-panel="project" hidden>
     <p>Dùng khi muốn skill <strong>đi theo repo</strong> (ai clone repo cũng có). Mở PowerShell <strong>tại thư mục gốc của repo</strong> rồi chạy:</p>
@@ -219,7 +221,7 @@ details>div{padding:0 2px 14px;color:#45566d}
   <div class="tabpanel" data-panel="manual" hidden>
     <ol>
       <li>Tải <a href="https://github.com/darkend16987/inno-ai-coding-guide/archive/refs/heads/main.zip">bản ZIP của repo</a> và giải nén.</li>
-      <li>Chép các thư mục trong <code>skills\</code> (<code>careful-engineering</code>, <code>project-scope</code>, <code>inno-aec</code>, <code>caveman</code>, <code>ultracave</code>, <code>megacave</code>) vào <code>%USERPROFILE%\.claude\skills\</code> (tạo thư mục nếu chưa có).</li>
+      <li>Chép các thư mục trong <code>skills\</code> (<code>careful-engineering</code>, <code>project-scope</code>, <code>inno-aec</code>, <code>contribute-lessons</code>, <code>caveman</code>, <code>ultracave</code>, <code>megacave</code>) vào <code>%USERPROFILE%\.claude\skills\</code> (tạo thư mục nếu chưa có).</li>
       <li>Kết quả phải là <code>%USERPROFILE%\.claude\skills\careful-engineering\SKILL.md</code>, <code>…\caveman\SKILL.md</code>, v.v.</li>
     </ol>
   </div>
@@ -505,6 +507,47 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
   </div>
 </section>
 
+<section class="section" id="contribute">
+  <h2>Đóng góp bài học từ dự án bạn đã làm</h2>
+  <p>Bộ skill này được rút ra từ lỗi thật. Nếu bạn đã build một tool (plugin / add-in AutoCAD, Revit, SketchUp, tool tính toán, web…) và còn note, memo, handoff trên máy, trong đó gần như chắc chắn có vài điều người khác sẽ mất vài giờ mới tự tìm ra. Biến chúng thành <strong>bài học ẩn danh</strong> để cả team — và AI của cả team — khỏi dẫm lại: <strong>AI của bạn làm phần nặng, bạn chỉ chọn và duyệt.</strong></p>
+  <div class="warning"><strong>Ưu tiên số một: không để lộ dữ liệu khách hàng.</strong> Repo này <strong>công khai</strong>. Ghi chú gốc <strong>không rời máy bạn</strong>; chỉ bài học đã viết lại mới được gửi. Không có tên khách hàng / chủ đầu tư / dự án / người, số tiền, đường dẫn máy chủ, tên file bản vẽ thật, khoá hay mật khẩu — và <strong>không đính ảnh chụp màn hình hay file bản vẽ</strong> (khung tên và thanh tiêu đề lộ tên dự án). Chưa chắc công ty của bạn cho phép chia sẻ kinh nghiệm kỹ thuật ra công khai ⇒ hỏi người có thẩm quyền <em>trước</em>.</div>
+  <h3>Năm bước</h3>
+  <div class="pipe">
+    <div><b>1 · CÀI</b>Cài lại bộ skill mới nhất (có <code>contribute-lessons</code>) — <a href="#install">xem mục Cài skill</a></div><div class="ar">→</div>
+    <div><b>2 · PHẠM VI</b>Mở Claude Code trong thư mục dự án, dán prompt bên dưới, chỉ ra file được đọc</div><div class="ar">→</div>
+    <div><b>3 · CHỌN</b>AI đưa <em>bảng ứng viên</em> trong chat (chưa ghi file nào); bạn chọn bài đáng góp</div><div class="ar">→</div>
+    <div><b>4 · DUYỆT</b>AI viết lại ẩn danh, chạy <code>lesson-check.js</code>; <strong>bạn đọc từng bài</strong> rồi mới tích xác nhận</div><div class="ar">→</div>
+    <div><b>5 · GỬI</b>Issue (chỉ cần trình duyệt) hoặc Pull Request</div>
+  </div>
+  <div class="prompt"><h4>18. Đóng góp bài học từ ghi chú dự án của tôi</h4><p id="p18">Dùng skill contribute-lessons. Tôi muốn góp bài học từ dự án này cho bộ skill của team. Chỉ được đọc: &lt;các file / thư mục ghi chú, ví dụ docs/HANDOFF.md, docs/plans&gt;. Không mở .env, hợp đồng, nhân sự, thư mục khách hàng. Phần mềm: &lt;AutoCAD / Revit / SketchUp… năm nào&gt;. Công ty / cơ quan của tôi &lt;đã đồng ý / chưa hỏi&gt; việc chia sẻ kinh nghiệm kỹ thuật không gắn khách hàng. Đọc ghi chú chỉ trên máy này. Trước khi ghi bất kỳ file nào, đưa tôi bảng ứng viên trong chat: bài học một dòng (đã ẩn danh), bằng chứng nguồn có, đã có trong skill chưa. Bài tôi chọn thì viết lại bằng lời mới theo mẫu, ẩn danh, chạy lesson-check.js, rồi cho tôi đọc toàn văn từng bài. Đừng tích ô xác nhận, đừng push / mở PR / gửi issue khi tôi chưa nói đồng ý.</p><button class="btn copy" data-copy-target="p18">Sao chép</button></div>
+  <h3>Hai đường gửi</h3>
+  <div class="pt">
+    <div><h4>Issue — dễ nhất</h4><ul><li>Chỉ cần tài khoản GitHub và trình duyệt, không cần biết Git.</li><li>Mở <a href="https://github.com/darkend16987/inno-ai-coding-guide/issues/new?template=bai-hoc.yml" target="_blank" rel="noopener">form “Bài học từ dự án thật”</a>, dán toàn văn bài đã kiểm, tích 3 ô xác nhận.</li><li><strong>Issue công khai</strong> và được máy tìm kiếm lập chỉ mục — xoá sau khi đăng không thu hồi hoàn toàn. Vì vậy chỉ dán bài đã ẩn danh.</li></ul></div>
+    <div><h4>Pull Request — nếu quen GitHub Desktop</h4><ul><li>Fork repo → tạo nhánh <code>lesson/&lt;tên-ngắn&gt;</code> → thêm đúng <strong>một file</strong> <code>lessons/YYYY-MM-&lt;tên-không-dấu&gt;.md</code> → Commit → Push → Create Pull Request.</li><li>CI tự chạy bộ quét dữ liệu nhạy cảm (bằng bản kiểm của nhánh chính) và từ chối mọi file không phải <code>.md</code>.</li><li>Không có ghi chú sẵn cũng được: tự viết theo <a href="https://github.com/darkend16987/inno-ai-coding-guide/blob/main/skills/contribute-lessons/templates/lesson.md" target="_blank" rel="noopener">mẫu bài học</a>.</li></ul></div>
+  </div>
+  <h3>Bài học tốt trông thế nào</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Chưa dùng được</th><th>Dùng được</th></tr>
+    <tr><td><strong>Nói về gì</strong></td><td>“Dự án Sao Mai bị sai diện tích, anh Bình sửa mất ba ngày.”</td><td>“Tool tính diện tích sàn ra lớn hơn đáp án tay khoảng 10 lần, chỉ với model từ Revit.”</td></tr>
+    <tr><td><strong>Nguyên nhân</strong></td><td>“Do code lỗi.”</td><td>“Revit trả độ dài bằng feet; một hàm đã đổi sang mét, hàm khác thì không. Biết chắc vì tỉ số hai kết quả đúng bằng 10,764.”</td></tr>
+    <tr><td><strong>Cách kiểm</strong></td><td>“Giờ chạy đúng rồi.”</td><td>“Sàn mẫu 10 × 10 m tự dựng: trước 1076,4 m², sau 100,0 m², đáp án tay 100 m².”</td></tr>
+    <tr><td><strong>Phạm vi</strong></td><td>(không nói)</td><td>“Chỉ với giá trị đọc trực tiếp từ API; dữ liệu đã xuất ra file có khai báo đơn vị thì đọc theo khai báo.”</td></tr>
+  </table></div>
+  <p style="font-size:14px;color:var(--muted)">Ví dụ trên là giả định để minh hoạ. Mẫu đầy đủ: <a href="https://github.com/darkend16987/inno-ai-coding-guide/blob/main/lessons/_EXAMPLE.md" target="_blank" rel="noopener"><code>lessons/_EXAMPLE.md</code></a>. Loại bài quý nhất: <strong>đính chính</strong> điều skill đang dặn mà thực tế sai hoặc thiếu điều kiện; bẫy theo <strong>phiên bản</strong> (chỉ AutoCAD / Revit / SketchUp năm X); <strong>lỗi im lặng</strong> (đơn vị, làm tròn, mã hoá — kết quả sai mà không báo lỗi).</p>
+  <h3>Chuyện gì xảy ra sau khi gửi</h3>
+  <p>Bài vào thư mục <code>lessons/</code> — <strong>chưa phải luật</strong>; AI agent không đọc nó như luật. Người duyệt chỉ đưa vào skill khi <strong>cả bốn</strong> đúng: (1) mới hoặc đính chính điều đã có; (2) có cách kiểm tái hiện được (số đo) <em>hoặc</em> ≥ 2 nguồn độc lập; (3) đúng ngoài dự án gốc; (4) nếu đổi cách agent làm việc thì qua tình huống thử có / không skill (<code>evals/</code>). Bạn <strong>được ghi công</strong> trong bài và trong commit.</p>
+  <div class="table-wrap"><table>
+    <tr><th><code>status</code></th><th>Nghĩa</th></tr>
+    <tr><td><code>mới</code></td><td>vừa gửi, đã qua bộ quét, chưa ai xem</td></tr>
+    <tr><td><code>đã-xem</code></td><td>người duyệt đã đọc, đang đối chiếu / chờ ca kiểm</td></tr>
+    <tr><td><code>đã-nhận</code></td><td>đã đưa vào skill (ghi file + commit)</td></tr>
+    <tr><td><code>tham-khảo</code></td><td>đúng nhưng chưa đủ bằng chứng hoặc chưa đủ tổng quát — giữ lại, gom khi có thêm bài cùng chủ đề (SketchUp, Rhino… chưa có skill riêng nên bắt đầu ở đây)</td></tr>
+    <tr><td><code>không-nhận</code></td><td>không nhận, có ghi lý do — để lần sau khỏi viết lại</td></tr>
+  </table></div>
+  <div class="tip"><strong>Giới hạn của bộ quét:</strong> <code>lesson-check.js</code> bắt email, số điện thoại, đường dẫn mạng nội bộ, khoá / token, IP nội bộ (LỖI) và số tiền, tên dự án / khách hàng, tên file bản vẽ, GUID (CẢNH BÁO). Nó <strong>không</strong> thấy tên người hay tên công ty viết trần, hay chi tiết chỉ người trong cuộc nhận ra — vì vậy phép thử cuối cùng là: <em>một đồng nghiệp từng làm chung dự án đọc bài, có đoán ra dự án nào không?</em> Có ⇒ còn lộ. Lỡ gửi lọt thông tin: báo người duyệt ngay (nhắn riêng), xoá issue / PR / commit, <strong>đổi mọi khoá / mật khẩu</strong> và coi thông tin đó là đã lộ.</div>
+  <p>Đọc thêm: <a href="https://github.com/darkend16987/inno-ai-coding-guide/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> · <a href="https://github.com/darkend16987/inno-ai-coding-guide/blob/main/lessons/README.md" target="_blank" rel="noopener">vòng đời &amp; tiêu chí duyệt</a> · trong skill: <a class="jump" href="#skill=contribute-lessons/SKILL.md" data-file="contribute-lessons/SKILL.md">SKILL.md</a> · <a class="jump" href="#skill=contribute-lessons/references/anonymize.md" data-file="contribute-lessons/references/anonymize.md">cách ẩn danh</a> · <a class="jump" href="#skill=contribute-lessons/references/extract-from-notes.md" data-file="contribute-lessons/references/extract-from-notes.md">tìm bài học trong ghi chú</a>.</p>
+</section>
+
 <section class="section" id="skill">
   <h2>Đọc skill ngay trên trang</h2>
   <p>Nội dung dưới đây được nạp trực tiếp từ thư mục <a href="https://github.com/darkend16987/inno-ai-coding-guide/tree/main/skills"><code>skills/</code></a> của repo — luôn là bản mới nhất.</p>
@@ -543,6 +586,11 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
       <button data-file="inno-aec/references/revit.md">Revit add-in</button>
       <button data-file="inno-aec/references/calc-quantities.md">Diện tích · khối lượng</button>
       <button data-file="inno-aec/references/business-data.md">Dữ liệu dự án · hợp đồng</button>
+      <div class="grp">contribute-lessons · đóng góp</div>
+      <button data-file="contribute-lessons/SKILL.md">SKILL.md — quy trình</button>
+      <button data-file="contribute-lessons/references/extract-from-notes.md">Tìm bài học trong ghi chú</button>
+      <button data-file="contribute-lessons/references/anonymize.md">Ẩn danh — thay gì bằng gì</button>
+      <button data-file="contribute-lessons/templates/lesson-check.js">lesson-check.js</button>
       <div class="grp">caveman</div>
       <button data-file="caveman/SKILL.md">caveman — SKILL.md</button>
       <button data-file="caveman/README.md">caveman — giới thiệu</button>
@@ -566,7 +614,9 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
   <details><summary>caveman có làm AI bớt cẩn thận không?</summary><div>Không nên, vì caveman chỉ đổi cách viết trong chat, còn quy trình vẫn do careful-engineering quyết. Nhưng câu càng ngắn càng dễ thiếu chữ "chưa", "không". Nếu thấy báo cáo mơ hồ, gõ <code>stop caveman</code> và hỏi lại. Báo cáo cuối việc lớn nên đọc ở chế độ thường.</div></details>
   <details><summary>Làm sao để project mới tự dùng skill mà tôi không phải gõ tên?</summary><div>Cài bằng lệnh mặc định: ngoài việc chép skill, nó đăng ký hook nhắc skill ở mức cả máy, nên mọi phiên Claude Code ở mọi thư mục đều được nhắc (kể cả thư mục trống hay chưa có git). Hook chỉ nhắc; luật riêng của repo trong <code>AGENTS.md</code> vẫn đứng trên. Muốn skill đi theo repo cho người khác cùng dùng thì cài thêm <code>-Project</code> và commit <code>.claude</code>. Không muốn hook: <code>-NoHook</code>.</div></details>
   <details><summary>Cập nhật skill khi repo này có bản mới?</summary><div>Chạy lại lệnh cài. Bản đang có được sao lưu thành <code>&lt;tên skill&gt;.bak-&lt;ngày giờ&gt;</code> trước khi thay. caveman trong repo này là bản chép nguyên văn từ dự án gốc (commit ghi trong <code>skills/caveman/NOTICE</code>); team chủ động chép lại khi bản gốc có thay đổi đáng giá.</div></details>
-  <details><summary>Muốn góp thêm bài học / bẫy mới?</summary><div>Mở Pull Request vào repo, sửa file trong <code>skills/careful-engineering/references/</code>. Ghi bài học dưới dạng: chuyện gì đã xảy ra (đã đo), luật rút ra, cách áp dụng. Sửa luật của skill thì thêm hoặc chạy tình huống thử trong <code>evals/</code>, ghi số đo trước / sau vào Pull Request. Không đưa số liệu / tên khách hàng / dữ liệu nội bộ vào.</div></details>
+  <details><summary>Muốn góp thêm bài học / bẫy mới?</summary><div>Dùng skill <code>contribute-lessons</code> — xem <a href="#contribute">mục Đóng góp</a>. AI đọc ghi chú dự án của bạn <strong>chỉ trên máy bạn</strong>, viết lại thành bài học ẩn danh, quét dữ liệu nhạy cảm, bạn duyệt rồi gửi bằng Issue hoặc Pull Request vào thư mục <code>lessons/</code>. Đừng sửa thẳng <code>skills/*</code>: luật của skill chỉ đổi khi bài học có bằng chứng và (nếu đổi cách agent làm việc) có số đo trong <code>evals/</code>.</div></details>
+  <details><summary>Tôi không phải lập trình viên (KTS / KS) — có đóng góp được không?</summary><div>Được, và đó là nhóm mà bộ skill cần nhất: bạn biết điều gì <em>sai</em> trong thực tế bản vẽ, mô hình, khối lượng. Bạn không cần viết code: chọn đường Issue, để AI soạn bài rồi bạn đọc, sửa bằng lời của mình. Điều quan trọng nhất bạn làm là bước duyệt — chắc chắn không có tên khách hàng, dự án, người, tiền.</div></details>
+  <details><summary>Bài tôi gửi có làm AI trên máy tôi “học” ngay không?</summary><div>Không. Bài vào <code>lessons/</code> với trạng thái <code>mới</code>; người duyệt kiểm rồi mới có thể đưa vào skill, và khi đó mọi người nhận được qua việc chạy lại lệnh cài. Không có model nào được huấn luyện lại từ bài của bạn.</div></details>
 </section>
 
 </main>

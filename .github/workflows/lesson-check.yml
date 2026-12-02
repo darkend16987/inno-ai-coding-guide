@@ -1,0 +1,47 @@
+name: lesson-check
+
+# Cổng kiểm cho bài học đóng góp. Chạy trên pull request từ fork (không có bí mật, token chỉ đọc).
+# Quan trọng: bản lesson-check.js dùng để CHẶN lấy từ nhánh đích (main), không phải từ PR — nếu không, một PR có thể
+# tự sửa luật kiểm cho chính nó qua. Bộ test của script thì chạy trên bản của PR để bắt thay đổi làm hỏng nó.
+on:
+  pull_request:
+    paths:
+      - "lessons/**"
+      - "skills/contribute-lessons/**"
+      - "evals/lesson-check.test.js"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test bộ kiểm (bản của PR)
+        run: node evals/lesson-check.test.js
+      - name: Lấy bản lesson-check.js từ nhánh đích
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          if git cat-file -e "FETCH_HEAD:skills/contribute-lessons/templates/lesson-check.js" 2>/dev/null; then
+            git show "FETCH_HEAD:skills/contribute-lessons/templates/lesson-check.js" > "$RUNNER_TEMP/lesson-check.js"
+          else
+            cp skills/contribute-lessons/templates/lesson-check.js "$RUNNER_TEMP/lesson-check.js"
+          fi
+      - name: Trong lessons/ chỉ được có file .md
+        run: |
+          bad=$(find lessons -type f ! -name '*.md' ! -name '.gitkeep' || true)
+          if [ -n "$bad" ]; then
+            echo "Không nhận file đính kèm (ảnh, bản vẽ, log) trong lessons/ — khung tên và tiêu đề cửa sổ hay lộ tên dự án:"
+            echo "$bad"
+            exit 1
+          fi
+      - name: Quét dữ liệu nhạy cảm và cấu trúc
+        run: node "$RUNNER_TEMP/lesson-check.js" lessons

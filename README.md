@@ -2,6 +2,8 @@
 
 Trang hướng dẫn: **https://darkend16987.github.io/inno-ai-coding-guide/**
 
+> **Đã làm dự án thật bằng bộ skill này?** Góp bài học (ẩn danh, có bằng chứng) để skill tốt hơn: [CONTRIBUTING.md](CONTRIBUTING.md) · [trang hướng dẫn](https://darkend16987.github.io/inno-ai-coding-guide/#contribute).
+
 Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với AI agent (Claude Code, OpenAI Codex):
 
 | Thư mục / file | Là gì |
@@ -10,6 +12,8 @@ Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với 
 | [`guides/github-desktop-claude-code-codex.html`](guides/github-desktop-claude-code-codex.html) | Hướng dẫn A–Z: GitHub, GitHub Desktop, VS Code, Claude Code, Codex |
 | [`skills/careful-engineering/`](skills/careful-engineering/) | Skill quy trình cho **mọi loại dự án**: chọn mức S/M/L theo rủi ro, 8 pha chống hallucination & regression, cách kiểm chứng theo loại dự án |
 | [`skills/project-scope/`](skills/project-scope/) | Skill **khởi tạo dự án từ con số 0**: khảo sát có cấu trúc (kể cả người không chuyên) → `docs/SCOPE.md` sống — yêu cầu có ID, trạng thái, tiêu chí nghiệm thu, giả định, câu hỏi mở, nhật ký đổi; kèm `scope-check.js` để kiểm |
+| [`skills/contribute-lessons/`](skills/contribute-lessons/) | Skill **đóng góp bài học**: biến note / memo / handoff của chính bạn thành bài học **ẩn danh**, có bằng chứng, rồi gửi lên repo — kèm `lesson-check.js` quét dữ liệu nhạy cảm |
+| [`lessons/`](lessons/) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Nơi nhận bài học đóng góp (chưa phải luật của skill; vòng đời + tiêu chí duyệt) · hướng dẫn gửi bài |
 | [`skills/inno-aec/`](skills/inno-aec/) | Skill **riêng INNO**: luật nhà, plugin AutoCAD (.NET, LISP, accoreconsole), add-in Revit, tool tính diện tích / khối lượng, dữ liệu dự án – hợp đồng |
 | [`skills/caveman/`](skills/caveman/), [`ultracave/`](skills/ultracave/), [`megacave/`](skills/megacave/) | Skill giọng trả lời gọn (bật bằng `/caveman`), chép nguyên văn từ [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman), Apache-2.0 |
 | [`starter/`](starter/) | Mẫu `AGENTS.md`, `CLAUDE.md`, `docs/RUNBOOK.md`, `docs/plans/`, `.gitignore` cho repo mới |
@@ -23,7 +27,7 @@ Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với 
 irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1 | iex
 ```
 
-Cài cả sáu skill vào `%USERPROFILE%\.claude\skills\<tên skill>` (bản cũ được sao lưu `.bak-<ngày giờ>`).
+Cài cả bảy skill vào `%USERPROFILE%\.claude\skills\<tên skill>` (bản cũ được sao lưu `.bak-<ngày giờ>`).
 Chỉ cài một vài skill: thêm `-Skill careful-engineering,caveman`. Thêm `-GlobalMemory` để chép mẫu hướng
 dẫn cá nhân [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) vào `%USERPROFILE%\.claude\CLAUDE.md`
 (chỉ khi file đó chưa có; đã có thì lưu mẫu cạnh nó thành `CLAUDE.inno-guide.md`). Cài cho riêng một repo: chạy tại gốc repo
@@ -32,7 +36,7 @@ dẫn cá nhân [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) vào `%US
 & ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -Project
 ```
 
-Kiểm tra: mở phiên Claude Code mới, gõ `/careful-engineering`, `/project-scope` hoặc `/caveman`.
+Kiểm tra: mở phiên Claude Code mới, gõ `/careful-engineering`, `/project-scope`, `/contribute-lessons` hoặc `/caveman`.
 
 ## Để project nào cũng tự bắt skill: hook `inno-skill-router`
 
@@ -113,6 +117,22 @@ Chạy thử bộ kiểm: `node evals/scope-check.test.js` (37 ca; đã đột b
 với agent (có / không skill, số lần còn ít, người chấm không mù) — xem [`evals/RESULTS.md`](evals/RESULTS.md).
 Ý "làm rõ trước khi xây" chung gốc với [obra/superpowers](https://github.com/obra/superpowers) (MIT, đã ghi ở bảng
 trên); bảng giả định "nếu sai thì…", câu hỏi mở có người trả lời và mã tham chiếu rút từ cách làm của chính team.
+
+## Đóng góp bài học từ dự án thật
+
+Bạn đã build tool và có note / memo / handoff trên máy? Skill `contribute-lessons` cho AI **đọc ghi chú chỉ trên máy
+bạn**, đề xuất bài học đáng góp, viết lại **ẩn danh**, quét bằng `lesson-check.js`, bạn đọc từng bài rồi mới gửi
+(issue hoặc PR). Bài vào [`lessons/`](lessons/) — **không** thành luật ngay: chỉ khi mới / đính chính, có cách kiểm
+tái hiện được hoặc ≥ 2 nguồn độc lập, và (nếu đổi cách agent làm việc) qua tình huống thử. Hướng dẫn:
+[CONTRIBUTING.md](CONTRIBUTING.md); trang: [#contribute](https://darkend16987.github.io/inno-ai-coding-guide/#contribute).
+
+Rủi ro lớn nhất là **lộ dữ liệu khách hàng vào repo công khai**, nên có ba lớp chặn: AI ẩn danh trên máy người
+đóng góp theo [`references/anonymize.md`](skills/contribute-lessons/references/anonymize.md); `lesson-check.js` (email,
+điện thoại, đường dẫn mạng, khoá / token, IP nội bộ = LỖI; tiền, tên dự án, tên file bản vẽ, GUID = CẢNH BÁO);
+CI [`lesson-check`](.github/workflows/lesson-check.yml) trên mọi PR (dùng bản kiểm của nhánh chính, không nhận file đính kèm).
+Đây là lưới thô: không bắt được tên người hay tên công ty viết trần — người đóng góp và người duyệt vẫn phải đọc.
+Kiểm: `node evals/lesson-check.test.js` (98 ca, 11 đột biến). Tình huống thử với agent đã viết ở
+[`evals/contribute-lessons.md`](evals/contribute-lessons.md) nhưng **chưa chạy**.
 
 ## Đo chất lượng skill
 

@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, "..");
 const MAX_DESC = 1024; // giới hạn description của chuẩn Agent Skills
 const MAX_SKILL_LINES = 500; // SKILL.md dài hơn ⇒ tách sang references/
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const MD_DIRS = ["skills", "starter", "evals"]; // cộng README.md ở gốc
+const MD_DIRS = ["skills", "starter", "evals", "lessons"]; // cộng README.md ở gốc
 const SKIP_DIRS = new Set(["node_modules", ".git", "ab"]); // evals/ab chỉ có .js + README tự chứa
 
 // ---- đọc frontmatter đơn giản (đủ cho key: value và khối > / | của YAML) --------------------------------

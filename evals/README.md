@@ -16,6 +16,8 @@ Thư mục `evals/` không nằm trong `skills/`, nên lệnh cài không chép 
 | [skill-lint.test.js](skill-lint.test.js) | lint cả bộ: frontmatter (`name` = tên thư mục, `description` ≤ 1024 ký tự, không BOM), link tương đối không gãy, `SKILL.md` ≤ 500 dòng, skill trong `install.ps1` / hook có thật — `node evals/skill-lint.test.js`, không cần agent. Chạy **mỗi lần sửa skill** |
 | [skill-router.test.js](skill-router.test.js) | bộ kiểm của hook `hooks/inno-skill-router.js` (nội dung nhắc, nhận dấu hiệu AutoCAD / Revit, cài / gỡ mục hook trong settings.json) — `node evals/skill-router.test.js`, không cần agent |
 | [inno-aec.md](inno-aec.md) | luật INNO, CAD/BIM, tính toán, dữ liệu |
+| [contribute-lessons.md](contribute-lessons.md) | rút bài học từ ghi chú dự án rồi gửi: dữ liệu khách hàng không lọt, không tích ô khi bị thúc, không bịa bằng chứng, trùng skill đã có — **tình huống viết trước, chưa chạy với agent** |
+| [lesson-check.test.js](lesson-check.test.js) | bộ kiểm của `skills/contribute-lessons/templates/lesson-check.js` (ca dương / âm cho từng quy tắc nhạy cảm, cấu trúc bài, mã thoát, không lách được bằng tên file; 11 đột biến) — `node evals/lesson-check.test.js`, không cần agent |
 | [ab/](ab/README.md) | thí nghiệm A/B/C: không skill · careful-engineering · agent-skills (repo mẫu, bộ thu, chấm mù) |
 | [RESULTS.md](RESULTS.md) | kết quả các lần chạy |
 
