@@ -65,6 +65,18 @@ cụ thể (đổi hợp đồng hàm ⇒ xem các nơi gọi).
 **Mỗi phát hiện ghi:** `file:dòng` + **trích nguyên văn** dòng code · vì sao sai (đầu vào nào → kết quả sai
 nào) · cách sửa · mức độ · *đã chạy* / *chỉ đọc*.
 
+**Mẫu báo cáo gửi người dùng** (mặc định cho mọi review do người dùng nhờ — người đọc thường là chủ dự án, KTS, KS, không chuyên) —
+trình bày thêm cho dễ đọc, không bỏ phần trên:
+- Mở bằng 2–3 câu *thay đổi này làm gì*, nêu **giả định tải** (một người chạy mỗi sáng hay nhiều người cùng lúc; lấy từ
+  README / cấu hình triển khai) và xếp mức theo tải đó.
+- **Đánh số liên tục xuyên các nhóm** để người đọc nói "sửa 2 và 5".
+- Mỗi phát hiện đủ **4 phần ngắn**: *Là gì* (đoạn này làm việc gì) · *Vấn đề* (tình huống cụ thể → kết quả sai) ·
+  *Cách sửa* (nhỏ nhất, ưu tiên cách xoá code) · *Nếu bỏ qua* (hậu quả người dùng thấy).
+- Cuối: dòng kết luận và dòng **Chưa kiểm:** (không có thì ghi "không có"). Không có ca cụ thể thì không là phát hiện.
+- Dòng `shortcut:` còn đúng với tải thực là **quyết định**, không phải phát hiện ([memo-handoff.md](memo-handoff.md) §7).
+
+*Mẫu trình bày phỏng theo `/ponytail-review` của [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT, © 2026 DietrichGebert).*
+
 **Báo cáo tách ba nhóm**, không trộn:
 1. Lỗi **do thay đổi này** gây ra.
 2. Lỗi **có sẵn từ trước**, thấy khi đọc — ghi riêng; không chặn merge trừ khi nghiêm trọng.

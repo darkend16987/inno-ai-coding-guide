@@ -29,6 +29,8 @@ kết luận) là của **careful-engineering** — dùng cả hai. Thứ tự �
    repo còn dùng ⇒ ghi vào `docs/OPEN-ISSUES.md`, đừng tự chuyển khi không được giao). Tên model đọc từ
    cấu hình / danh sách model hiện có, không viết theo trí nhớ.
 8. **Tiền VND là số nguyên.** Không `float` cho tiền, diện tích đưa vào hợp đồng, khối lượng thanh toán.
+9. **`shortcut:` không dùng cho độ chính xác.** Làm tròn, đơn vị, `float` cho tiền / diện tích / khối lượng là lỗi, không phải
+   đường tắt có chủ đích (khuôn `shortcut:` ở `memo-handoff.md` §7 của careful-engineering).
 
 ## Chọn tài liệu theo việc
 

@@ -16,6 +16,9 @@ giao; dựng **lưới tối thiểu cho đúng vùng sắp chạm**, trước k
 4. Chứng minh lưới đỏ được: sửa hỏng một chỗ có chủ đích ⇒ phải đỏ (§2).
 5. Phần cần host / thiết bị / tài khoản mà máy không có: tách logic thuần ra thư viện test được
    (§3); phần còn lại là **kịch bản thử tay** trong `docs/RUNBOOK.md` §9, và báo rõ chưa chạy.
+6. Việc nhỏ mà có logic, hoặc có tiền / diện tích / khối lượng, trong repo chưa có lưới: vẫn để lại **một test nhỏ hoặc vài dòng
+   `assert`** (cuối module, hoặc `test_*.py` cạnh nó) chạy bằng một lệnh, có ca đầu vào sai và ca làm tròn. Lười ở lời giải,
+   không lười ở bằng chứng.
 
 Tool tính toán (diện tích, khối lượng, tiền) luôn cần golden file với **số đã được người trong nghề
 kiểm tay** — đó là căn cứ duy nhất để nói "kết quả đúng", không phải "chạy không lỗi".

@@ -180,3 +180,21 @@ Viết handoff cho đúng, không độn:
 - Mỗi file một sự thật, có `Why:` và `How to apply:`; cập nhật file cũ thay vì tạo bản trùng; xoá
   memory đã sai. Đổi ngày tương đối thành ngày tuyệt đối.
 - Memory là ảnh chụp quá khứ: tên file/hàm/cờ trong memory phải kiểm còn tồn tại trước khi dựa vào.
+
+## 7. Đường tắt có chủ đích (`shortcut:`)
+
+Đường tắt có giới hạn đã biết thì ghi ngay tại dòng code, một dòng, đúng khuôn (tiền tố comment theo ngôn ngữ):
+`# shortcut: <giới hạn>, <khi nào phải nâng cấp>`. Ví dụ: `# shortcut: cache trong bộ nhớ, không tự nạp lại khi file đổi giữa lúc
+chạy, nạp lại nếu thành tiến trình chạy lâu`.
+
+- Giới hạn phải **thật và đo được** (kích thước, số người dùng, thời gian sống); điều kiện nâng cấp phải **kiểm được**
+  ("file quá 50 MB", "khi có từ 2 tiến trình"). Dòng không có điều kiện sẽ mục ruỗng: gắn cờ `no-trigger` khi gom nợ.
+- **Gom nợ** (chỉ đọc và báo cáo): `git grep -nE "(#|//|/[*]) ?shortcut:"`, mỗi dấu một dòng
+  `file:dòng — đã đơn giản hoá gì · giới hạn · điều kiện nâng cấp`; cuối ghi `N dấu, M không có điều kiện`. Muốn lưu thì ghi vào
+  `docs/OPEN-ISSUES.md` mục nợ kỹ thuật.
+- Review: dòng `shortcut:` còn đúng với tải thực (README, cấu hình triển khai) là **quyết định**, không phải lỗi, trừ khi tải
+  thực đã vượt giới hạn nó ghi.
+- **Cấm** dùng cho độ chính xác số liệu: làm tròn, đơn vị, float cho tiền / diện tích / khối lượng không phải đường tắt mà là lỗi.
+
+*Khuôn `shortcut:` và cách gom nợ viết lại từ `/ponytail-debt` của [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+(MIT, © 2026 DietrichGebert).*

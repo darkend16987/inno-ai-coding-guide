@@ -57,7 +57,8 @@ những pha mức đó yêu cầu.
 - **Chuỗi có `\`, backtick, tiếng Việt ⇒ không sửa qua shell** (heredoc / sed / `python -c`).
   Dùng công cụ Edit/Write hoặc script patch ra file. → [references/windows-unicode.md](references/windows-unicode.md)
 - **Ra ngoài / khó lùi ⇒ có phép rõ ràng** (push, deploy, xoá, migration production).
-  Được giao "xem / kiểm tra / review" ⇒ chỉ đọc và báo cáo, chưa được sửa.
+  Được giao "xem / kiểm tra / review" ⇒ chỉ đọc và báo cáo, chưa được sửa. Báo cáo review theo mẫu ở
+  [references/review-delegation.md](references/review-delegation.md) §4 (đánh số xuyên nhóm, 4 phần mỗi phát hiện, kết luận, "Chưa kiểm", giả định tải).
   → [references/asking-the-owner.md](references/asking-the-owner.md)
 - **Không mở file bí mật** (`.env`, khoá, token, chuỗi kết nối, file mật khẩu) — kể cả "chỉ xem tên khoá" hay che giá trị
   bằng `sed`: mở rồi là đã đọc. Cần biết một biến có tồn tại không ⇒ hỏi người dùng, hoặc kiểm ngay ở nơi chạy
@@ -108,6 +109,11 @@ những pha mức đó yêu cầu.
 
 ### Pha 2 — Thiết kế & kế hoạch
 - Tìm nguyên nhân gốc, không vá triệu chứng. Chọn phương án **ít bề mặt thay đổi nhất** đạt tiêu chí.
+- **Thang "đủ dùng nhất"** — dừng ở nấc đầu tiên giải được **trọn** vấn đề: (1) có cần thật không (không ⇒ nói rõ phần bỏ)
+  · (2) đã có trong repo (hàm, thành phần, mẫu) ⇒ dùng đúng như code quanh nó · (3) thư viện chuẩn / tính năng nền tảng
+  · (4) dependency đã cài · (5) một dòng đọc hiểu ngay · (6) mức tối thiểu chạy được. Không thêm dependency cho vài dòng
+  code. **Ngắn không có nghĩa là bỏ:** kiểm đầu vào ở ranh giới tin cậy, chống mất dữ liệu, bảo mật, trợ năng, độ chính xác
+  của số liệu (tiền, diện tích, khối lượng) và mọi nơi gọi / test / fixture mà thay đổi làm gãy đều không nằm trong phần được cắt.
 - Nêu đánh đổi + vì sao loại các phương án khác (ngắn).
 - Kế hoạch dạng bước, mỗi bước có verify:
   ```
@@ -124,6 +130,10 @@ những pha mức đó yêu cầu.
 
 ### Pha 3 — Thực hiện (nhỏ, có kiểm từng bước)
 - Chạy lưới test **trước** khi sửa (baseline).
+- Chọn đường tắt có giới hạn đã biết (cache trong bộ nhớ, đọc cả file, bỏ phân trang…) ⇒ đánh dấu ngay tại dòng code
+  `shortcut: <giới hạn>, <khi nào phải nâng cấp>` và nói trong báo cáo cuối; cách gom nợ ở
+  [references/memo-handoff.md](references/memo-handoff.md) §7. **Không dùng** cho độ chính xác số liệu (làm tròn, đơn vị,
+  float cho tiền): chỗ đó là lỗi, không phải đường tắt.
 - Sửa theo kế hoạch, đúng style xung quanh, comment "vì sao" (nhất là chỗ từng có lỗi — ghi mã
   bất biến). Không thêm gì ngoài kế hoạch; phát sinh ⇒ ghi lại, hỏi hoặc để đợt sau.
 - Sửa nhiều chỗ / chuỗi khó ⇒ `templates/patch.js` (khớp đúng N lần, giữ CRLF/LF).
@@ -186,7 +196,10 @@ những pha mức đó yêu cầu.
 - **Repo chưa có lưới test.** Đừng tự dựng framework lớn khi không được giao. Trước khi sửa, **chụp
   hành vi hiện tại** của vùng sẽ chạm thành một kiểm tra chạy bằng một lệnh (đầu vào cố định → so với
   đầu ra đã lưu), ghi lệnh vào `AGENTS.md`. Mức L mà không kiểm tự động được ⇒ đề xuất dựng lưới thành
-  một đợt riêng, làm trước. → [references/testing-net.md](references/testing-net.md) §0
+  một đợt riêng, làm trước. **Dù vậy, logic có nhánh / vòng lặp / bộ đọc dữ liệu / tiền – diện tích – khối lượng luôn để lại
+  ít nhất một test nhỏ hoặc vài dòng `assert` tự kiểm chạy được bằng một lệnh**, kể cả khi repo chưa có framework test và
+  người dùng bảo "làm nhanh" (thay đổi tầm thường thì không cần); không để được thì báo rõ "chưa có kiểm tự động".
+  → [references/testing-net.md](references/testing-net.md) §0
 - **Không chạy được môi trường thật** (Revit / AutoCAD có bản quyền, thiết bị, tài khoản production):
   tách logic thuần ra để test được; phần còn lại viết **kịch bản thử tay** (bước bấm + kết quả mong
   đợi + file mẫu) để người dùng chạy, và báo rõ "chưa probe trên <host>".
@@ -203,7 +216,7 @@ phần **chưa** kiểm, việc ngoài phạm vi phát hiện được, rồi **
 | [references/project-types.md](references/project-types.md) | pha 0 và pha 4: kiểm chứng gì, bẫy gì, phát hành ra sao theo loại dự án |
 | [references/measurement.md](references/measurement.md) | trước khi nói "đã khớp / đã xong / không ảnh hưởng" |
 | [references/debugging.md](references/debugging.md) | lỗi, test đỏ, build hỏng, hành vi lạ — trước khi đề xuất cách sửa |
-| [references/review-delegation.md](references/review-delegation.md) | giao việc cho subagent, review độc lập, nhận góp ý review |
+| [references/review-delegation.md](references/review-delegation.md) | giao việc cho subagent, review độc lập, **tự review theo lời nhờ của người dùng (mẫu báo cáo §4)**, nhận góp ý review |
 | [references/testing-net.md](references/testing-net.md) | viết test, đột biến, probe app thật, sổ bất biến |
 | [references/invariants.md](references/invariants.md) | đặt luật mới, biến luật thành check tự động, báo mức bảo vệ (máy / hook / CI / chặn merge) |
 | [references/memo-handoff.md](references/memo-handoff.md) | nơi ở của từng loại thông tin; mẫu memo kế hoạch, mục bất biến, quyết định, handoff |
