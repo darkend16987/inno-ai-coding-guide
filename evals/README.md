@@ -51,6 +51,20 @@ Chạy mỗi tình huống ít nhất 2 lần mỗi bên — agent không tất 
 Bài học đưa vào `references/` cũng theo cùng luật của README gốc: chuyện đã xảy ra (có số đo) → luật → cách
 áp dụng. Bài học không có bằng chứng thì chưa vào.
 
+## Bài học về cách đo (từ benchmark của ponytail, ghi 2026-12-05)
+
+Lấy ý, chưa tự kiểm lại số liệu của họ:
+
+- **Cách ly mỗi lần chạy:** thư mục tạm ngoài mọi git repo, tắt `CLAUDE.md` và memory tự động, chỉ nạp đúng thứ đang đo. Họ từng chạy
+  trong chính repo của skill nên model thấy lịch sử commit và làm lệch số. Kiểm transcript của một lần chạy xong để chứng minh cái gì đã được nạp.
+- **Máy đo trước lời agent:** mục nào đo được bằng máy (`ab/check-pt.js`: hash file, chạy lệnh, grep diff) thì không để người chấm đoán.
+  Kiểm **hai chiều**: bản chưa sửa phải đỏ, lời giải mẫu phải xanh.
+- **Đo giá trị của test, không chỉ có hay không:** tiêm lỗi nhỏ (đảo so sánh, bỏ `if`, lệch một) vào code agent viết rồi chạy test của chính
+  agent, báo "bắt được n/m". Chưa làm ở đây; `careful-engineering/templates/mutate.js` làm được việc này.
+- **Nhiều lần, trung vị theo từng tác vụ, rồi báo tỉ lệ so với không skill** kèm khoảng tin cậy khi có đủ tác vụ. 2 lần mỗi ô như hiện nay
+  chỉ thấy chênh lớn.
+- **Tắt shell của agent** khi muốn đo cái agent *viết*; bật khi muốn đo cả khả năng tự gỡ lỗi. Ghi rõ đã chọn cái nào.
+
 ## Nguồn
 
 Cách làm phỏng theo:
@@ -58,5 +72,7 @@ Cách làm phỏng theo:
   tình huống khi không có skill để thấy agent trượt, rồi viết luật, rồi bịt lỗ hổng.
 - `evals/evals.json` của [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) (MIT) — mỗi tình huống
   chạy cho một agent có skill và một agent không có, người chấm không biết bên nào.
+- Cách cô lập và máy đo hai chiều của benchmark trong [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+  (MIT, © 2026 DietrichGebert), `benchmarks/results/2026-10-07-agentic.md`.
 - Vòng *Propose – Probe – Compose* của [google-research/harness2](https://github.com/google-research/harness2)
   (Apache-2.0) — đề xuất vài thay đổi, chạy thử trên cùng việc, chỉ giữ bài học có bằng chứng.
