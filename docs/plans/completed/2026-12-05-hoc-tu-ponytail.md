@@ -1,6 +1,6 @@
 # Học từ ponytail → bổ sung cho bộ skill — kế hoạch
 
-> **Trạng thái:** XONG phần viết, đo và chạy lại (đã commit; còn vài việc nhỏ ở §5) — xem §5 · **Mức:** L (đổi luật skill cả team cài ⇒ đo A/B trước/sau theo `evals/README.md`)
+> **Trạng thái:** XONG (đã commit và push 2026-12-06; việc nhỏ còn mở ghi ở §5) — xem §5 · **Mức:** L (đổi luật skill cả team cài ⇒ đo A/B trước/sau theo `evals/README.md`)
 > **Ngày:** 2026-12-05 · **Duyệt:** chủ dự án đã nói "Làm, kèm đo A/B" sau bản khảo sát trong phiên.
 
 ## 1. Kết quả cần đạt (đo được)
