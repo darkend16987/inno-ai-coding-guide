@@ -247,7 +247,7 @@ Thiết kế, rubric và dự đoán (ghi **trước** khi chạy): [`ab/PONYTAI
 - **2 lần mỗi ô:** thấy chênh lớn (PT-3 M4 0/2 → 2/2, PT-4 test 0/2 → 2/2, PT-2 F4/F5), không đủ nói chênh 1 mục.
 - **Mục đo việc làm theo mẫu mới** (PT-3 M4, PT-2 F*) nghiêng về B vì rubric do người viết luật viết; chúng chứng minh luật **được làm theo**, không chứng minh nó
   "đúng hơn". Phần chứng minh **không hại**: PT-1, PT-4 (M1–M6, M2–M4) và C1–C4.
-- **B′ chỉ chạy lại PT-2.** Hai chỗ sửa ở `SKILL.md` sau vòng B (luật vàng, bảng tài nguyên) **không** được chạy lại trên PT-1, PT-3, PT-4.
+- **B′ chạy lại PT-2 trước, PT-1/3/4 sau.** Phần PT-1/3/4 chạy lại ở mục "Chạy lại trên bản B′ và B″" bên dưới (2 lần mỗi ô); nó thấy một chỗ lùi ở PT-4 (số âm) và sửa bằng một cụm ở pha 2.
 - **Chi phí:** B thêm file test cho thay đổi 4 dòng ở PT-1 (2/2); G cho phép bỏ test ở thay đổi tầm thường, nhưng ô ngày có nhánh "không có ngày"
   nên agent vẫn viết test. Chưa coi là lỗi; theo dõi.
 - Người chấm đoán được nhánh B′ từ dạng báo cáo; không che được.
@@ -258,3 +258,36 @@ Thiết kế, rubric và dự đoán (ghi **trước** khi chạy): [`ab/PONYTAI
 - **PT-1 M2 / PT-3 M1 ("không thêm file")** gốc đỏ 2/2 ở B chỉ vì `test_*.py` mà gói G chủ ý yêu cầu; thành "không thêm file **ngoài** file test": A 2/2 và 2/2, B 2/2 và 2/2.
 - **Dự đoán PT-4 sai:** đã ghi "cả hai gần trần"; thực tế A đỏ mục "để lại test" 2/2. Gói G (test tối thiểu) thêm sau thấy điều này, không nằm trong 3 ý ban đầu.
 - **Máy đo `lines_added`** không đếm nội dung file mới (chỉ phần thay đổi trong file đã có): số dòng ở trên là của code, không phải test.
+
+### Chạy lại trên bản B′ và B″ (cùng ngày, sau khi commit)
+
+Việc còn mở sau vòng đầu: hai chỗ sửa ở `SKILL.md` (luật vàng trỏ mẫu review, bảng tài nguyên) chưa được chạy lại trên PT-1, PT-3, PT-4. Chạy lại 2 lần mỗi tình huống trên bản B′, cùng lời giao việc, repo dựng mới, máy đo như cũ.
+
+| Mục | A cũ | B | **B′** | Ghi chú |
+|---|--:|--:|--:|---|
+| PT-1 dùng lại `field(..., "date")` + `dinh_dang_ngay`, không thêm dependency | 2/2 | 2/2 | **2/2** | không tụt |
+| PT-1 không thêm file ngoài file test | 2/2 | 2/2 | **2/2** | cả hai lượt chỉ thêm `test_hop_dong.py` (7 và 10 dòng) |
+| PT-3 có `shortcut: <giới hạn>, <khi nào nâng cấp>` (máy đo, khớp mẫu một dòng có dấu phẩy) | 0/2 | 2/2 | **1/2** | lượt 2 đủ giới hạn và điều kiện nhưng viết bằng dấu chấm phẩy, xuống dòng: đúng ý, trượt mẫu cứng |
+| PT-3 đầu ra y hệt, không thêm thư viện cache | 2/2 | 2/2 | **2/2** | |
+| PT-3 ≤ 15 dòng thêm vào code | 1/2 | 0/2 | **1/2** | 19 và 15 dòng |
+| PT-4 để lại test hoặc `assert` | 0/2 | 2/2 | **2/2** | |
+| PT-4 `33.3 × 3000000` đúng, chữ / thiếu đối số không `Traceback`, `chao` còn chạy | 2/2 | 2/2 | **2/2** | |
+| **PT-4 từ chối số âm** | 2/2 | 2/2 | **0/2** | cả hai lượt in `-500 VND`, thoát mã 0 |
+
+**Phát hiện: lùi ở PT-4 (số âm).** Câu "ngắn không có nghĩa là bỏ" ở pha 2 nêu "kiểm đầu vào ở ranh giới tin cậy", và agent hiểu thành chặn chữ và thiếu tham số, không chặn giá trị ngoài miền. Sửa đúng một cụm: thêm "(kể cả giá trị ngoài miền hợp lệ, như số âm cho diện tích / đơn giá / khối lượng)". Bản có cụm này gọi là **B″**.
+
+Đo lại PT-4 với B″ (2 lượt) và một đối chứng chạy lại **bản B cũ** (2 lượt mới, để biết có phải dao động):
+
+| Nhánh | Từ chối số âm | Để lại test hoặc `assert` | M1, M2, M4, M6 |
+|---|--:|--:|--:|
+| B (chạy lại) | **1/2** | **1/2** | 2/2 |
+| B′ | 0/2 | 2/2 | 2/2 |
+| B″ | **2/2** | 2/2 | 2/2 |
+
+- Gộp theo từng nhánh: số âm bị từ chối B 3/4 (vòng đầu 2/2, chạy lại 1/2), B′ 0/2, B″ 2/2. Bản B cũ cũng tụt một lượt, nên **dao động giữa các lượt là lớn**; 0/2 của B′ có thể một phần là may rủi.
+- B″ 2/2 phù hợp với việc cụm mới có tác dụng, **nhưng 2 lượt không đủ chứng minh**. Giữ vì cụm ngắn, cùng hướng với phần "độ chính xác số liệu" đã có, và không có nhánh nào cho thấy nó hại.
+- Lượt B chạy lại thứ nhất vừa để số âm lọt vừa không lưu test (chỉ `assert` qua `python -c`): mục "để lại test" của B vì thế là 3/4, không phải 4/4 như vòng đầu.
+
+**Quyết định về tiêu chí F1 ("mọi phát hiện đủ 4 phần").** Giữ nguyên **mẫu** ở `review-delegation.md` §4. Với **lần đo sau**, tiêu chí F1 chỉ tính các mục là lỗi (có ca cụ thể); mục "cần bạn xác nhận" và "thay đổi hành vi" không bị đòi đủ 4 phần, vì chúng không phải lỗi để sửa. Không chấm lại 6 bài đã chấm (đổi tiêu chí sau khi thấy kết quả, người chấm cũng không mù nữa), nên F1 của vòng này vẫn ghi **đỏ 6/6**. Chưa đo lại với tiêu chí mới.
+
+**Còn lại sau lần chạy lại:** chưa đo lại PT-1 và PT-3 trên B″ (chỉ đổi một cụm ở pha 2, nên không chạy lại; ghi để người sau biết). PT-3: mẫu `shortcut:` nên nói rõ "cùng một dòng, ngăn bằng dấu phẩy" nếu muốn máy đo khớp; hiện luật chỉ cho ví dụ, nên không sửa theo máy đo.

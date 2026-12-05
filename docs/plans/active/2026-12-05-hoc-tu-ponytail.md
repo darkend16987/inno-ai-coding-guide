@@ -1,6 +1,6 @@
 # Học từ ponytail → bổ sung cho bộ skill — kế hoạch
 
-> **Trạng thái:** XONG phần viết và đo (chưa commit; chờ chủ dự án duyệt) — xem §5 · **Mức:** L (đổi luật skill cả team cài ⇒ đo A/B trước/sau theo `evals/README.md`)
+> **Trạng thái:** XONG phần viết, đo và chạy lại (đã commit; còn vài việc nhỏ ở §5) — xem §5 · **Mức:** L (đổi luật skill cả team cài ⇒ đo A/B trước/sau theo `evals/README.md`)
 > **Ngày:** 2026-12-05 · **Duyệt:** chủ dự án đã nói "Làm, kèm đo A/B" sau bản khảo sát trong phiên.
 
 ## 1. Kết quả cần đạt (đo được)
@@ -53,5 +53,9 @@
 - **Có tác dụng đo được:** `shortcut:` (PT-3 0/2 → 2/2), test tối thiểu (PT-4 0/2 → 2/2), mẫu review sau khi sửa lỗ hổng (PT-2 F4 và F5 0/2 → 2/2).
 - **Không đo được tác dụng:** thang "đủ dùng" (PT-1: A đã 2/2). Giữ vì rẻ (5 dòng) và không làm tụt; chưa có bằng chứng nó hơn.
 - **Không tụt:** C1–C4 của PT-2 ngang nhau; PT-4 giữ kiểm đầu vào và Decimal 2/2 ở cả hai nhánh.
-- **Chưa làm / còn mở:** (1) chạy lại PT-1, PT-3, PT-4 trên bản có hai chỗ sửa B′; (2) tiêu chí F1 nghiêm đỏ cả 6 bài, cần quyết nới hay giữ;
-  (3) chưa commit: mỗi gói một commit theo kế hoạch §4; (4) trang `index.html` mục `#external` chưa nhắc ponytail.
+- **Đã xử lý sau commit đầu (cùng ngày):**
+  1. Chạy lại PT-1, PT-3, PT-4 trên B′ (2 lần mỗi ô): PT-1 không tụt; PT-3 dấu `shortcut:` 2/2 theo ý, 1/2 theo mẫu cứng của máy đo; **PT-4 lùi: số âm lọt 0/2**.
+     Sửa một cụm ở pha 2 ("kể cả giá trị ngoài miền hợp lệ, như số âm…") ⇒ B″ 2/2. Đối chứng B cũ chạy lại cũng tụt 1/2: dao động lớn, 2 lượt không đủ chứng minh. Số liệu ở `RESULTS.md`.
+  2. Tiêu chí F1: **giữ mẫu**, lần đo sau chỉ đòi đủ 4 phần với mục là lỗi; không chấm lại 6 bài cũ (vẫn đỏ 6/6).
+  3. `index.html` mục `#external`: thêm thẻ ponytail ("Chỉ lấy ý") kèm số đo thật; không trích số benchmark của tác giả.
+- **Còn mở:** chưa đo lại PT-1 và PT-3 trên B″ (chỉ đổi một cụm); chưa đo F1 theo tiêu chí mới; mẫu `shortcut:` chưa ép "cùng một dòng, dấu phẩy" (chủ ý, vì luật chỉ cho ví dụ).
