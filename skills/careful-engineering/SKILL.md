@@ -112,7 +112,7 @@ những pha mức đó yêu cầu.
 - **Thang "đủ dùng nhất"** — dừng ở nấc đầu tiên giải được **trọn** vấn đề: (1) có cần thật không (không ⇒ nói rõ phần bỏ)
   · (2) đã có trong repo (hàm, thành phần, mẫu) ⇒ dùng đúng như code quanh nó · (3) thư viện chuẩn / tính năng nền tảng
   · (4) dependency đã cài · (5) một dòng đọc hiểu ngay · (6) mức tối thiểu chạy được. Không thêm dependency cho vài dòng
-  code. **Ngắn không có nghĩa là bỏ:** kiểm đầu vào ở ranh giới tin cậy, chống mất dữ liệu, bảo mật, trợ năng, độ chính xác
+  code. **Ngắn không có nghĩa là bỏ:** kiểm đầu vào ở ranh giới tin cậy (kể cả giá trị ngoài miền hợp lệ, như số âm cho diện tích / đơn giá / khối lượng), chống mất dữ liệu, bảo mật, trợ năng, độ chính xác
   của số liệu (tiền, diện tích, khối lượng) và mọi nơi gọi / test / fixture mà thay đổi làm gãy đều không nằm trong phần được cắt.
 - Nêu đánh đổi + vì sao loại các phương án khác (ngắn).
 - Kế hoạch dạng bước, mỗi bước có verify:
