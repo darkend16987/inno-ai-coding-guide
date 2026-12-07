@@ -28,7 +28,8 @@ Codex đọc `AGENTS.md`; không dựa vào cơ chế riêng của Claude Code c
 | **3 · lưu trữ** | chỉ khi tra theo mã | handoff cũ, việc đã đóng, số liệu cũ — **nguyên văn** | không trần; git là lưu trữ cuối |
 
 Trần là mặc định, repo đổi được: ghi trần của repo và lý do vào mục *Giữ file này nhỏ* của `AGENTS.md`. Đo bằng
-`wc -l` / `wc -c` (byte; tiếng Việt có dấu 2–3 byte một ký tự). Vượt trần ⇒ **báo và đề xuất** dời theo mục 2 / mục 6, không tự
+[`templates/context-check.js`](../templates/context-check.js) (chép vào `scripts/`; trần nhận qua tham số, cộng cả file `@` nhập, đếm khối handoff,
+kiểm tham chiếu và chỉ mục ↔ chi tiết — mục 7) hoặc `wc -l` / `wc -c` (byte; tiếng Việt có dấu 2–3 byte một ký tự). Vượt trần ⇒ **báo và đề xuất** dời theo mục 2 / mục 6, không tự
 chia file lớn khi chưa được giao.
 
 ## 2. Luật ghi — chống phình từ gốc
@@ -119,6 +120,10 @@ Là việc mức **M** (chỉ tài liệu, revert được), mức **L** nếu c
 Sai đã gặp khi chia: chỉ dẫn mới trỏ vào mục tên "Việc tiếp theo — bắt đầu từ đây" mà thực ra là việc của nhiều tháng trước, đã lỗi thời ⇒ luật đọc 3.
 
 ## 7. Cuối phiên (pha 5)
+
+Chạy `node scripts/context-check.js` (xem đầu file script: `--tier0`, `--max-lines`, `--max-bytes`, `--handoff`, `--handoff-blocks`,
+`--handoff-bytes`, `--index-file`, `--detail-file`, `--id-re`). **Khối handoff** theo script = cụm dòng `>` liền nhau mà dòng đầu có ngày
+trong đoạn in đậm (`**2026-12-07 · …**` hay `**PHIÊN 06/12 — …**`). Repo đặt trần khác ⇒ truyền tham số, đừng sửa script.
 
 - Tầng 0 còn dưới trần? Vượt ⇒ dời theo mục 2, hoặc báo nếu cần chủ dự án quyết.
 - Handoff quá 3 khối / 20 KB ⇒ dời khối cũ (luật ghi 2).

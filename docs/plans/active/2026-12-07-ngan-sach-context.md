@@ -198,6 +198,19 @@ Mỗi đợt một commit. Đợt 1 và 2 độc lập; Đợt 3 dùng script c�
   trước thì dời) — chủ repo duyệt kế hoạch nhưng chưa chốt riêng câu §9.3; repo nào cũng đổi được trần của mình. Nếu sai thì
   tốn: sửa con số ở `context-budget.md` §1 và `memo-handoff.md` §5. *(tôi tự đặt, chờ duyệt)*
 - 2026-12-07: README / `index.html` để Đợt 4 theo kế hoạch, không sửa lẻ ở Đợt 1.
+- 2026-12-07 (Đợt 2): **định nghĩa "khối handoff"** cho `context-check.js` — một cụm dòng `>` liền nhau (dòng trống / dòng không `>` kết
+  thúc cụm) mà dòng ĐẦU có ngày (`YYYY-MM-DD` hoặc `dd/mm`) ngay trong đoạn in đậm mở đầu (≤ 40 ký tự sau `**`). Căn cứ: khuôn §5
+  `memo-handoff.md` là `> 🟢 **<ngày> · …**` + các dòng `> - …`; khuôn project database là `> 🚀 **PHIÊN 06/12 — …**` + các dòng `> 🔴 …`
+  — cả hai đều là cụm `>` mở bằng đoạn đậm có ngày. Cụm `>` không có ngày (con trỏ archive, "Cách dùng file này") không đếm. Đo trên
+  `docs/04_BAN_GIAO_PHIEN.md`: 12 khối. Nếu sai thì tốn: handoff viết không có `>` hoặc không có ngày thì đếm 0 khối (im lặng) —
+  `--handoff-blocks` không cứu được; sửa hàm `handoffBlocks`. *(tôi tự đặt, chờ duyệt)*
+- 2026-12-07 (Đợt 2): phép R chia hai mức — đường dẫn **có `/`** gãy ⇒ LỖI; **tên trần** không có `/` (`postgres.js`) không khớp file nào
+  trong repo ⇒ chỉ CẢNH BÁO — vì project database viết tên ngắn (`app_dev.ps1`) và có tên gói trong backtick; tên trần / đường dẫn
+  ngắn được chấp nhận khi có một file nào trong repo kết thúc bằng đúng đoạn đó. Nếu sai thì tốn: file ngắn tên bị dời sang thư mục
+  khác không bị bắt. *(tôi tự đặt, chờ duyệt)*
+- 2026-12-07 (Đợt 2): thêm cờ `--allow-index-only` ngoài đặc tả 11c — vì luật ghi 4 cho phép bẫy một dòng KHÔNG có chi tiết, còn đặc tả I đòi
+  mọi mã ở chỉ mục có tiêu đề chi tiết; mặc định giữ đặc tả (chặt), repo theo starter bật cờ. Phép I không có `--detail-file` ⇒ in
+  `BỎ QUA` (không phải OK, không tính vào `--strict`). Nếu sai thì tốn: đổi mặc định một dòng. *(tôi tự đặt, chờ duyệt)*
 
 ## 8. Kiểm chứng
 
@@ -224,6 +237,17 @@ nay 238 dòng). Kiểm: skill-lint 18/18 · skill-router 34/34 · scope-check 37
 đột biến tay: giấu `context-budget.md` ⇒ skill-lint thoát 1 (link gãy bị bắt), khôi phục ⇒ xanh.
 Chưa làm: chưa chạy tình huống thử với agent (Đợt 4); README.md dòng 73–75 và nút xem file trong `index.html` chưa nhắc
 reference mới (Đợt 4); `starter/` chưa có `docs/TRAPS.md`, `docs/archive/` (Đợt 3).
+
+**Đợt 2 (2026-12-07):** thêm `skills/careful-engineering/templates/context-check.js` (307 dòng, Node 18+, không gói ngoài; phép S H R I A, thoát 0/1/2)
+và `evals/context-check.test.js` (**49/49**; đột biến **15/15** bị bắt, khôi phục byte-đúng); hàng ở `evals/README.md`, một dòng ở bảng tài
+nguyên `SKILL.md`, trỏ từ `context-budget.md` §1 và §7. Kiểm: skill-lint 18/18 · skill-router 34/34 · scope-check 37/37 · lesson-check 98/98 ·
+floor-guard 36/36 (trước = sau). Thử thật, chỉ đọc, trên `inno-project-database` (HEAD `58f813a`; `git status` trước = sau, 6 file chưa track
+có sẵn): đúng lệnh §11c ⇒ S **OK** 354 dòng / 40,0 KB (trần 400 / 42000) · A OK · R OK 93 tham chiếu (+ CẢNH BÁO 2 tên trần `postgres.js` ở dòng
+324, 327 — là tên gói) · I **OK** 79 mã ↔ 79 mục khớp hai chiều · **H LỖI**: 12 khối > 3 mặc định (69,7 KB < 90000 B). Thêm `--handoff-blocks 12` ⇒
+0 LỖI, 1 CẢNH BÁO ⇒ **xanh** — nghĩa là "HEAD xanh" ở §11c chỉ đúng khi repo đó đặt trần khối = 12; theo trần mặc định 3 thì handoff của họ cần
+xoay vòng. Bản `git show ebd77df:CLAUDE.md` (793 dòng, 126.779 B) dựng vào thư mục tạm: S **LỖI** `dòng 793 > 400; byte 126779 > 42000`, thoát 1
+(các LỖI R ở bản này vô nghĩa: thư mục tạm không có file của repo). Điều script chưa làm / chưa kiểm: không đo token; không kiểm `MEMORY.md`;
+`@` nhập chỉ đếm theo cú pháp đã đọc từ docs (chưa thử hành vi Claude Code); chưa chạy trên `starter/` (Đợt 3).
 
 ## 11. Gói bàn giao cho phiên sau (viết 2026-12-07, sau commit `9ce40c6`)
 

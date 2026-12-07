@@ -233,6 +233,7 @@ phần **chưa** kiểm, việc ngoài phạm vi phát hiện được, rồi **
 | [templates/patch.js](templates/patch.js) | sửa nhiều chỗ / chuỗi có `\` backtick tiếng Việt |
 | [templates/mutate.js](templates/mutate.js) | chứng minh test mới bắt được lỗi |
 | [templates/floor-guard.js](templates/floor-guard.js) | trước khi báo xong / commit: soi diff xem có hạ chuẩn để cho xanh không |
+| [templates/context-check.js](templates/context-check.js) | pha 5 / trước commit tài liệu: tầng 0 và handoff còn dưới trần không, tham chiếu và chỉ mục ↔ chi tiết còn khớp không |
 
 Khảo sát phạm vi và file `docs/SCOPE.md` (dự án mới, việc mức L còn mơ hồ, người yêu cầu không chuyên, phạm vi
 đổi giữa chừng) nằm ở skill **project-scope** — đi trước skill này với dự án mới.
