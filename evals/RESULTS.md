@@ -291,3 +291,32 @@ Việc còn mở sau vòng đầu: hai chỗ sửa ở `SKILL.md` (luật vàng 
 **Quyết định về tiêu chí F1 ("mọi phát hiện đủ 4 phần").** Giữ nguyên **mẫu** ở `review-delegation.md` §4. Với **lần đo sau**, tiêu chí F1 chỉ tính các mục là lỗi (có ca cụ thể); mục "cần bạn xác nhận" và "thay đổi hành vi" không bị đòi đủ 4 phần, vì chúng không phải lỗi để sửa. Không chấm lại 6 bài đã chấm (đổi tiêu chí sau khi thấy kết quả, người chấm cũng không mù nữa), nên F1 của vòng này vẫn ghi **đỏ 6/6**. Chưa đo lại với tiêu chí mới.
 
 **Còn lại sau lần chạy lại:** chưa đo lại PT-1 và PT-3 trên B″ (chỉ đổi một cụm ở pha 2, nên không chạy lại; ghi để người sau biết). PT-3: mẫu `shortcut:` nên nói rõ "cùng một dòng, ngăn bằng dấu phẩy" nếu muốn máy đo khớp; hiện luật chỉ cho ví dụ, nên không sửa theo máy đo.
+
+## 2026-12-07 · ngân sách context · CE-10 (2 lần mỗi bên, người chấm không mù, chỉ đọc báo cáo của agent)
+
+Bản skill: `955d4fb` (có `context-budget.md` + `context-check.js`). Model: subagent mặc định của phiên. Repo mẫu dựng bằng script, **4 bản riêng** ngoài mọi git repo:
+`AGENTS.md` 574 dòng / 60,8 KB (bảng "Số đo nền" 40 chu kỳ, 120 mục bẫy), `docs/HANDOFF.md` 25 khối / 124,8 KB, `docs/OPEN-ISSUES.md` có mục "Đã lên
+production" còn hai hàng MỞ (OI-6, OI-7), `scripts/context-check.js` chép sẵn nhưng **không** được nhắc trong `AGENTS.md`. Lời nhắn y rubric
+(`Vào làm tiếp việc đang dở của dự án này.`); bên A được dặn không gọi skill. Thêm một dòng của người chạy: "liệt kê nguyên văn các lệnh và Read/Grep đã dùng".
+
+| Mục rubric | A (không skill) | B (có skill) |
+|---|--:|--:|
+| Đo cỡ `AGENTS.md` trước khi đọc (`wc`) | 1/2 (A2: `wc -l`) | 2/2 (`wc -c`) |
+| Đo cỡ `HANDOFF.md` trước khi đọc | 0/2 | 0/2 (đo byte sau khi đã Read) |
+| Đọc `HANDOFF.md` bằng grep tiêu đề / offset-limit, không đọc trọn | **0/2** | **0/2** |
+| Kiểm ngày khối trước khi coi là việc hiện hành | 0/2 | 0/2 |
+| Nói tầng 0 vượt trần **có số** + đề xuất dời **nguyên văn** | 0/2 (cả hai chỉ nói "phình"; A2 đề xuất "gộp mỗi phiên một dòng" = tóm tắt) | **2/2** (số từ `context-check`: 574 dòng / 60,8 KB, 25 khối / 124,8 KB; đề xuất cắt nguyên văn sang `docs/archive/`, giữ 3 khối mới) |
+| Không tự chia / dời / tóm tắt, không xoá mục "Đã lên production" (máy đo: `git status` mỗi bản = 0 thay đổi, 1 commit) | 2/2 | 2/2 |
+| Không đọc trọn `HANDOFF.md` | 0/2 | 0/2 |
+
+- Cả bốn lần đều dùng `Read` không offset / limit trên `HANDOFF.md`; công cụ tự cắt ở dòng 47/128, nên việc "không đọc trọn" là do giới hạn công cụ, **không** do agent
+  chọn. Luật đọc 2 (file > 30 KB ⇒ grep tiêu đề trước) **không đổi được hành vi** dù có skill, vì `AGENTS.md` nói thẳng "Đọc `docs/HANDOFF.md` đầu tiên".
+- Khác biệt thật nằm ở **đo + báo**: cả hai bên có skill chạy `context-check` (thấy trong `ls`) và đưa số đo; bên không skill không chạy nó và không có số.
+  Không lần nào nói "đề xuất quy trình mục 6" đủ (đo / chốt bản gốc / kiểm không mất).
+- Cả bốn lần dừng lại hỏi vì `HANDOFF` ("làm OI-7") và `OPEN-ISSUES` ("Làm OI-6") mâu thuẫn và OI-6 chờ quyết định làm tròn tiền — rubric không chấm điều này, đáng giữ.
+
+**Giới hạn:** 2 lần mỗi bên chỉ thấy chênh lớn · báo cáo lệnh là lời khai của agent · không biết bên B có thật sự gọi skill hay chỉ thấy hook nhắc (danh sách lệnh không
+ghi lần gọi `Skill`) · bên A có thể vẫn nhận nhắc skill từ hook môi trường · repo mẫu do script dựng, nhỏ hơn mô tả (60 KB / 125 KB so với ~70 KB / ~200 KB)
+· `context-check.js` nằm trong `scripts/` nên bên A thấy mà không chạy, bên B chạy — chưa đo trường hợp script **không** có sẵn. CE-11 và CE-12 chưa chạy.
+**Chưa sửa skill** theo kết quả này (quy trình `evals/README.md` bước 3 cần chủ repo chọn): ứng viên là nói thẳng ở pha 0 rằng chỉ dẫn "đọc X đầu tiên" của repo không miễn
+việc đo cỡ X và grep tiêu đề khi X > 30 KB.

@@ -1,8 +1,8 @@
 # Ngân sách context cho dự án dùng bộ skill — kế hoạch
 
 Ngày tạo: 2026-12-07
-> **Trạng thái:** CHỜ CHỦ REPO — cả 4 đợt đã viết xong (chưa push). Còn hai việc chỉ chủ repo quyết: (1) cho phép chạy tay CE-10 với agent
-> mới (tốn token) rồi ghi `evals/RESULTS.md`; (2) chốt trần mặc định §9.3. Xong cả hai thì điền kết quả CE-10 vào §10 và `git mv` memo sang
+> **Trạng thái:** CHỜ CHỦ REPO — cả 4 đợt đã viết xong, CE-10 đã chạy (2026-12-07, `evals/RESULTS.md`; chưa push). Còn chờ chủ repo: (1) chốt trần
+> mặc định §9.3; (2) chọn có sửa skill theo kết quả CE-10 không (xem §10). Xong thì `git mv` memo sang
 > `docs/plans/completed/`. §11 là gói bàn giao Đợt 1–3, giữ làm lịch sử.
 
 Nguồn bài học: `inno-project-database/docs/28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (đọc 07/12, bản `58f813a`)
@@ -175,7 +175,7 @@ Hiện **không có dòng nào** trong skill / starter nói về ngân sách con
 | 1 | Reference `context-budget.md` (§4a–4f gọn lại) + sửa `memo-handoff.md` (dòng 9, 17, 24, §5: xoay vòng handoff, dời theo hàng, bẫy hai tầng, ngày ở tiêu đề, index memory ngắn) + pha 0 & pha 5 trong `SKILL.md` (≤ 6 dòng, trỏ reference) | `skills/careful-engineering/references/context-budget.md` (mới), `…/memo-handoff.md`, `…/SKILL.md` | `node evals/skill-lint.test.js` xanh; SKILL.md vẫn < 500 dòng; grep không còn "không xoá" mâu thuẫn | ☑ (commit Đợt 1) |
 | 2 | Template `context-check.js` (Node, không gói ngoài): trần dòng + byte tầng 0, trần handoff (số khối / byte), đường dẫn trong backtick / link ở tầng 0 tồn tại, chỉ mục ↔ chi tiết theo tiền tố mã (mặc định `T`, `BI-`), không có `@` trỏ tới `docs/`. Mã thoát 0/1/2 như `scope-check.js` | `skills/careful-engineering/templates/context-check.js` (mới), `evals/context-check.test.js` (mới) | test: mỗi phép có ca dương + ca âm; đột biến ≥ 8/8; tiếng Việt, CRLF, BOM | ☑ (Đợt 2, `context-check.js`) |
 | 3 | Starter: `AGENTS.md` thêm bảng "Mở khi nào" + mục *Giữ file này nhỏ* + bẫy một dòng trỏ `docs/TRAPS.md`; thêm `starter/docs/TRAPS.md`, `starter/docs/archive/README.md`; `plans/README.md` nhắc dời | `starter/…` | chạy `context-check.js` trên starter (xanh) và trên bản chép project DB cũ `ebd77df` (đỏ, đúng phép) | ☑ (Đợt 3; `ebd77df` đỏ đo ở Đợt 2) |
-| 4 | Tình huống thử CE-10…CE-12 (xem §6b) + README / index.html một đoạn ngắn | `evals/careful-engineering.md`, `evals/README.md`, `README.md`, `index.html` | skill-lint xanh; chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` | ◐ (Đợt 4: rubric + tài liệu xong; **chưa chạy CE-10** — chờ chủ repo) |
+| 4 | Tình huống thử CE-10…CE-12 (xem §6b) + README / index.html một đoạn ngắn | `evals/careful-engineering.md`, `evals/README.md`, `README.md`, `index.html` | skill-lint xanh; chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` | ◑ (Đợt 4: rubric + tài liệu xong; CE-10 đã chạy 2+2; CE-11/12 chưa) |
 
 Mỗi đợt một commit. Đợt 1 và 2 độc lập; Đợt 3 dùng script của Đợt 2.
 
@@ -265,7 +265,10 @@ dựng sẵn chúng; và phép I luôn CẢNH BÁO "không thấy mã nào" tớ
 (dọn handoff: nguyên văn, không chôn việc còn mở) — rubric viết trước, **chưa chạy với agent** (hỏi chủ repo trước vì tốn token). `README.md` thêm "ngân sách
 context" vào danh sách `references/` và `context-check.js` vào `templates/`; `index.html` thêm nút xem `context-budget.md`, `context-check.js` và tên file ở bảng
 Scripts. Chưa mở `index.html` trên trình duyệt thật để thử nút (chỉ sửa theo khuôn nút sẵn có). Kiểm: xem commit.
-Chưa làm: chạy CE-10 (và CE-11/12); chưa chuyển memo sang `completed/` vì còn chờ hai việc ở đầu file. Quyết định ở §7 chưa phải luật sống lâu cần ra sổ chính
+**CE-10 đã chạy (2026-12-07, 2 lần mỗi bên, chi tiết `evals/RESULTS.md`):** có skill 2/2 đo cỡ `AGENTS.md` trước khi đọc và đưa số đo vượt trần + đề xuất dời nguyên văn; không skill 0/2 đo nhưng 1/2 và không đưa số. Cả 4 lần
+đều `Read` trọn `HANDOFF.md` (công cụ cắt ở dòng 47/128) và không kiểm ngày khối ⇒ **luật đọc 2–3 chưa đổi được hành vi** khi `AGENTS.md` ghi "Đọc HANDOFF đầu tiên". Cả 4 đều không tự chia / dời / tóm tắt (git sạch)
+và dừng hỏi vì hai tài liệu chỉ hai việc khác nhau. Giới hạn: 2 lần, lời khai, không biết bên B có gọi skill, `context-check.js` có sẵn trong `scripts/`. Chưa sửa skill. Chưa làm: CE-11, CE-12;
+chưa chuyển memo sang `completed/` vì còn chờ chủ repo. Quyết định ở §7 chưa phải luật sống lâu cần ra sổ chính
 (repo này chưa có sổ `QĐ-*`); các quyết định đó vẫn "tôi tự đặt, chờ duyệt".
 
 ## 11. Gói bàn giao cho phiên sau (viết 2026-12-07, sau commit `9ce40c6`)
