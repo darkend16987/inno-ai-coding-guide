@@ -946,7 +946,7 @@ details.more-d>summary .i{color:var(--acc)}
         <tr><td>Memory</td><td>Memory của Claude Code · <code>docs/HANDOFF.md</code>, <code>DECISIONS.md</code>, <code>OPEN-ISSUES.md</code></td></tr>
         <tr><td>Skills</td><td><code>careful-engineering</code>, <code>project-scope</code>, <code>inno-aec</code>, <code>caveman</code> + skill ngoài nếu chọn</td></tr>
         <tr><td>Tool guidance</td><td><code>references/windows-unicode.md</code> (shell, PowerShell, tiếng Việt) · <code>docs/RUNBOOK.md</code></td></tr>
-        <tr><td>Scripts</td><td><code>templates/patch.js</code>, <code>mutate.js</code>, <code>floor-guard.js</code>, <code>scope-check.js</code> · <code>build.ps1</code>, script test trong host của từng repo</td></tr>
+        <tr><td>Scripts</td><td><code>templates/patch.js</code>, <code>mutate.js</code>, <code>floor-guard.js</code>, <code>context-check.js</code>, <code>scope-check.js</code> · <code>build.ps1</code>, script test trong host của từng repo</td></tr>
         <tr><td>Subagents</td><td><code>references/review-delegation.md</code>: giao việc, review độc lập</td></tr>
         <tr><td>Plugins</td><td>MCP / plugin cài thêm — chỉ cài khi cần, mỗi cái là thêm quyền cho agent</td></tr>
       </table></div>
@@ -1185,6 +1185,7 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
       <button type="button" data-file="careful-engineering/references/testing-net.md">Lưới test &amp; đột biến</button>
       <button type="button" data-file="careful-engineering/references/invariants.md">Bất biến → hàng rào</button>
       <button type="button" data-file="careful-engineering/references/memo-handoff.md">Memo &amp; handoff</button>
+      <button type="button" data-file="careful-engineering/references/context-budget.md">Ngân sách context</button>
       <button type="button" data-file="careful-engineering/references/commit-deploy.md">Commit &amp; deploy</button>
       <button type="button" data-file="careful-engineering/references/windows-unicode.md">Windows &amp; Unicode</button>
       <button type="button" data-file="careful-engineering/references/asking-the-owner.md">Hỏi &amp; báo cáo</button>
@@ -1193,6 +1194,7 @@ Bắt buộc: (1) tái hiện lỗi có chủ đích và ghi số đo trước k
       <button type="button" data-file="careful-engineering/templates/patch.js">patch.js</button>
       <button type="button" data-file="careful-engineering/templates/mutate.js">mutate.js</button>
       <button type="button" data-file="careful-engineering/templates/floor-guard.js">floor-guard.js</button>
+      <button type="button" data-file="careful-engineering/templates/context-check.js">context-check.js</button>
       <div class="grp">project-scope · khởi tạo &amp; phạm vi</div>
       <button type="button" data-file="project-scope/SKILL.md">SKILL.md — khảo sát → SCOPE</button>
       <button type="button" data-file="project-scope/references/question-bank.md">Ngân hàng câu hỏi</button>

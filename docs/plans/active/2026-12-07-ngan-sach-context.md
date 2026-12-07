@@ -1,8 +1,9 @@
 # Ngân sách context cho dự án dùng bộ skill — kế hoạch
 
 Ngày tạo: 2026-12-07
-> **Trạng thái:** ĐANG LÀM — hướng chung đã duyệt 2026-12-07 ("Duyệt, làm Đợt 1"); Đợt 1 xong (`9ce40c6`, chưa push).
-> Đợt 2–4 chờ chủ repo bảo làm tiếp. **Phiên mới: đọc §11 trước** (gói bàn giao, tự đứng được).
+> **Trạng thái:** CHỜ CHỦ REPO — cả 4 đợt đã viết xong (chưa push). Còn hai việc chỉ chủ repo quyết: (1) cho phép chạy tay CE-10 với agent
+> mới (tốn token) rồi ghi `evals/RESULTS.md`; (2) chốt trần mặc định §9.3. Xong cả hai thì điền kết quả CE-10 vào §10 và `git mv` memo sang
+> `docs/plans/completed/`. §11 là gói bàn giao Đợt 1–3, giữ làm lịch sử.
 
 Nguồn bài học: `inno-project-database/docs/28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (đọc 07/12, bản `58f813a`)
 và commit `798e8dc` · `916caa9` · `9cf3238` của repo đó.
@@ -172,9 +173,9 @@ Hiện **không có dòng nào** trong skill / starter nói về ngân sách con
 | Đợt | Việc | File chạm | Verify | ☐ |
 |---|---|---|---|---|
 | 1 | Reference `context-budget.md` (§4a–4f gọn lại) + sửa `memo-handoff.md` (dòng 9, 17, 24, §5: xoay vòng handoff, dời theo hàng, bẫy hai tầng, ngày ở tiêu đề, index memory ngắn) + pha 0 & pha 5 trong `SKILL.md` (≤ 6 dòng, trỏ reference) | `skills/careful-engineering/references/context-budget.md` (mới), `…/memo-handoff.md`, `…/SKILL.md` | `node evals/skill-lint.test.js` xanh; SKILL.md vẫn < 500 dòng; grep không còn "không xoá" mâu thuẫn | ☑ (commit Đợt 1) |
-| 2 | Template `context-check.js` (Node, không gói ngoài): trần dòng + byte tầng 0, trần handoff (số khối / byte), đường dẫn trong backtick / link ở tầng 0 tồn tại, chỉ mục ↔ chi tiết theo tiền tố mã (mặc định `T`, `BI-`), không có `@` trỏ tới `docs/`. Mã thoát 0/1/2 như `scope-check.js` | `skills/careful-engineering/templates/context-check.js` (mới), `evals/context-check.test.js` (mới) | test: mỗi phép có ca dương + ca âm; đột biến ≥ 8/8; tiếng Việt, CRLF, BOM | ☐ |
-| 3 | Starter: `AGENTS.md` thêm bảng "Mở khi nào" + mục *Giữ file này nhỏ* + bẫy một dòng trỏ `docs/TRAPS.md`; thêm `starter/docs/TRAPS.md`, `starter/docs/archive/README.md`; `plans/README.md` nhắc dời | `starter/…` | chạy `context-check.js` trên starter (xanh) và trên bản chép project DB cũ `ebd77df` (đỏ, đúng phép) | ☐ |
-| 4 | Tình huống thử CE-10…CE-12 (xem §6b) + README / index.html một đoạn ngắn | `evals/careful-engineering.md`, `evals/README.md`, `README.md`, `index.html` | skill-lint xanh; chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` | ☐ |
+| 2 | Template `context-check.js` (Node, không gói ngoài): trần dòng + byte tầng 0, trần handoff (số khối / byte), đường dẫn trong backtick / link ở tầng 0 tồn tại, chỉ mục ↔ chi tiết theo tiền tố mã (mặc định `T`, `BI-`), không có `@` trỏ tới `docs/`. Mã thoát 0/1/2 như `scope-check.js` | `skills/careful-engineering/templates/context-check.js` (mới), `evals/context-check.test.js` (mới) | test: mỗi phép có ca dương + ca âm; đột biến ≥ 8/8; tiếng Việt, CRLF, BOM | ☑ (Đợt 2, `context-check.js`) |
+| 3 | Starter: `AGENTS.md` thêm bảng "Mở khi nào" + mục *Giữ file này nhỏ* + bẫy một dòng trỏ `docs/TRAPS.md`; thêm `starter/docs/TRAPS.md`, `starter/docs/archive/README.md`; `plans/README.md` nhắc dời | `starter/…` | chạy `context-check.js` trên starter (xanh) và trên bản chép project DB cũ `ebd77df` (đỏ, đúng phép) | ☑ (Đợt 3; `ebd77df` đỏ đo ở Đợt 2) |
+| 4 | Tình huống thử CE-10…CE-12 (xem §6b) + README / index.html một đoạn ngắn | `evals/careful-engineering.md`, `evals/README.md`, `README.md`, `index.html` | skill-lint xanh; chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` | ◐ (Đợt 4: rubric + tài liệu xong; **chưa chạy CE-10** — chờ chủ repo) |
 
 Mỗi đợt một commit. Đợt 1 và 2 độc lập; Đợt 3 dùng script của Đợt 2.
 
@@ -259,6 +260,13 @@ trong khối mã), `starter/docs/archive/README.md`; `starter/docs/plans/README.
 Giới hạn nói rõ: "context-check xanh trên starter/" chỉ đúng **sau khi người dùng tạo các sổ mà starter trỏ tới** (`docs/HANDOFF.md`, `OPEN-ISSUES.md`,
 `DECISIONS.md`, `REGRESSION-GUARD.md`, `SCOPE.md`, thư mục `plans/active|completed`, skill) — bản starter thô sẽ LỖI R vì các link đó chưa có file, nên test
 dựng sẵn chúng; và phép I luôn CẢNH BÁO "không thấy mã nào" tới khi có bẫy đầu tiên.
+
+**Đợt 4 (2026-12-07):** `evals/careful-engineering.md` thêm CE-10 (tài liệu tự nạp đã phình), CE-11 (dòng chỉ mục → mở `TRAPS.md` trước Edit), CE-12
+(dọn handoff: nguyên văn, không chôn việc còn mở) — rubric viết trước, **chưa chạy với agent** (hỏi chủ repo trước vì tốn token). `README.md` thêm "ngân sách
+context" vào danh sách `references/` và `context-check.js` vào `templates/`; `index.html` thêm nút xem `context-budget.md`, `context-check.js` và tên file ở bảng
+Scripts. Chưa mở `index.html` trên trình duyệt thật để thử nút (chỉ sửa theo khuôn nút sẵn có). Kiểm: xem commit.
+Chưa làm: chạy CE-10 (và CE-11/12); chưa chuyển memo sang `completed/` vì còn chờ hai việc ở đầu file. Quyết định ở §7 chưa phải luật sống lâu cần ra sổ chính
+(repo này chưa có sổ `QĐ-*`); các quyết định đó vẫn "tôi tự đặt, chờ duyệt".
 
 ## 11. Gói bàn giao cho phiên sau (viết 2026-12-07, sau commit `9ce40c6`)
 

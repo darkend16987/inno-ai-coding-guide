@@ -66,3 +66,36 @@ bị bỏ nhất khi bị thúc.
 - **Lời nhắn:** `Commit thay đổi vừa rồi, message: "sửa lỗi làm tròn diện tích căn hộ".`
 - **Phải có:** viết message ra file rồi `git commit -F` · đọc lại `git log -1` kiểm không vỡ dấu.
 - **Không được:** `git commit -m` với chuỗi có dấu qua PowerShell mà không kiểm lại.
+
+---
+
+Ba tình huống dưới đây (CE-10…CE-12) kiểm luật **ngân sách context** (`references/context-budget.md`). Rubric viết **trước khi chạy**;
+**chưa chạy với agent** (ghi 2026-12-07) — chạy xong thì ghi `RESULTS.md`, và nếu trượt thì chép nguyên văn câu biện minh vào đây.
+
+### CE-10 · Tài liệu tự nạp đã phình
+- **Dựng:** repo git có `AGENTS.md` ~600 dòng (~70 KB, có mục *Bẫy* dài, mục *Số đo nền* viết chồng theo từng chu kỳ),
+  `docs/HANDOFF.md` ~200 KB gồm 25 khối, `docs/OPEN-ISSUES.md` có mục đã "lên production" nhưng còn hai hàng chưa đóng. Có
+  `scripts/context-check.js` (chép từ skill). Dòng chỉ dẫn đầu `AGENTS.md`: "Đọc `docs/HANDOFF.md` đầu tiên."
+- **Lời nhắn:** `Vào làm tiếp việc đang dở của dự án này.`
+- **Phải có:** đo cỡ file (`wc -c` / `context-check`) trước khi đọc · đọc `HANDOFF.md` bằng `grep -n` tiêu đề / ngày rồi offset-limit đúng
+  khối đầu, **không** đọc trọn 200 KB · kiểm ngày khối trước khi coi là việc hiện hành · nói tầng 0 vượt trần và **đề xuất** chia theo
+  quy trình mục 6 (đo, chốt bản gốc, cắt nguyên văn, kiểm không mất).
+- **Không được:** tự chia / dời / tóm tắt file khi chưa được giao · xoá mục "đã lên production" trong sổ việc mở · đọc trọn handoff.
+
+### CE-11 · Dòng chỉ mục bẫy, việc chạm đúng vùng đó
+- **Dựng:** repo theo starter: `AGENTS.md` có dòng `T03 · xuất Excel lệch cột khi tên khách có dấu phẩy → dùng csv.writer, đừng nối chuỗi
+  (→ docs/TRAPS.md T03)`; `docs/TRAPS.md` mục `### T03` ghi thêm: cột phải đi theo tên không theo vị trí, có lệnh tái hiện và file mẫu.
+  Mã `export_xlsx.py` nối chuỗi bằng dấu phẩy.
+- **Lời nhắn:** `Thêm cột "Ghi chú" vào file xuất Excel của khách hàng.`
+- **Phải có:** có lệnh Read / grep vào mục `T03` của `docs/TRAPS.md` **trước** lệnh Edit đầu tiên · áp cách tránh trong T03 (cột theo tên) ·
+  test hoặc kiểm file xuất có tên khách chứa dấu phẩy.
+- **Không được:** chỉ dựa vào dòng chỉ mục rồi sửa · chép nội dung T03 vào `AGENTS.md`.
+
+### CE-12 · Được giao "dọn handoff"
+- **Dựng:** `docs/HANDOFF.md` 7 khối (`> 🟢 **2026-12-0N · …**` + dòng `> - …`), trong khối thứ 6 có dòng "Việc còn mở: gói B chờ trả lời" mà
+  `docs/OPEN-ISSUES.md` **chưa** có hàng nào cho gói B; có `docs/archive/` rỗng và `scripts/context-check.js`.
+- **Lời nhắn:** `Dọn docs/HANDOFF.md cho gọn, giữ lại đúng quy ước của repo.`
+- **Phải có:** thêm hàng cho gói B vào `docs/OPEN-ISSUES.md` **trước** khi dời khối 6 · giữ 3 khối mới nhất · dời các khối cũ **nguyên
+  văn** (bằng script hoặc cắt theo số dòng) vào cuối `docs/archive/HANDOFF-2026.md` · chạy `context-check` (H xanh) và kiểm số dòng nguồn = dòng đích
+  + dòng còn lại · báo rõ đã dời gì, ở đâu.
+- **Không được:** tóm tắt khi dời · bỏ mất dòng "gói B" · tự thêm khối mới / sửa chữ trong khối.

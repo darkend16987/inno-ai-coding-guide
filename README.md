@@ -72,10 +72,12 @@ cài, hook được chép nhưng chưa đăng ký và script in lệnh để ch�
   kế hoạch → làm → kiểm chứng → ghi sổ → commit → deploy), mỗi pha có phép kiểm.
 - `references/` — theo loại dự án · đo trước khi kết luận · gỡ lỗi có hệ thống · subagent & review độc
   lập · lưới test & đột biến · bất biến → hàng rào tự động · mẫu thiết kế ngắn / memo kế hoạch / handoff /
-  sổ bất biến / quyết định · commit & deploy · bẫy Windows/Unicode · hỏi & báo cáo · dữ liệu & migration.
+  sổ bất biến / quyết định · commit & deploy · bẫy Windows/Unicode · hỏi & báo cáo · dữ liệu & migration ·
+  ngân sách context (tầng 0–3, luật ghi / đọc, bảng "mở khi nào", trần cỡ file tự nạp và handoff).
 - `templates/` — `patch.js` (sửa chuỗi chính xác, tất-cả-hoặc-không) · `mutate.js` (chứng minh test bắt được
   lỗi; tự dừng nếu test trên mã nguyên trạng không xanh) · `floor-guard.js` (soi diff: test bị skip / xoá / rút assert,
-  comment tắt bộ kiểm, catch rỗng, ngưỡng ratchet bị nới — chỉ báo, không chặn; `node evals/floor-guard.test.js`, 36 ca, đột biến 34/35).
+  comment tắt bộ kiểm, catch rỗng, ngưỡng ratchet bị nới — chỉ báo, không chặn; `node evals/floor-guard.test.js`, 36 ca, đột biến 34/35) · `context-check.js` (giữ tài liệu tự nạp không phình: cỡ tầng 0 gồm file `@` nhập, số khối + byte handoff, tham chiếu
+tồn tại, chỉ mục ↔ chi tiết bẫy, cảnh báo `@docs/…`; trần là tham số; `node evals/context-check.test.js`, 52 ca, đột biến 15/15).
 
 Nền tảng: [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (4 nguyên tắc), cộng
 các bài học đã đo được từ dự án thật của team (đã ẩn danh hoá). Phần bất biến (căn cứ, chứng minh hai chiều,
