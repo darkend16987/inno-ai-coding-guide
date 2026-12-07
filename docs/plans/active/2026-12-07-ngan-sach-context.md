@@ -1,8 +1,8 @@
 # Ngân sách context cho dự án dùng bộ skill — kế hoạch
 
 Ngày tạo: 2026-12-07
-> **Trạng thái:** ĐANG LÀM — hướng chung đã duyệt 2026-12-07 ("Duyệt, làm Đợt 1"); Đợt 1 xong (xem §6). Đợt 2–4 chờ
-> chủ repo bảo làm tiếp.
+> **Trạng thái:** ĐANG LÀM — hướng chung đã duyệt 2026-12-07 ("Duyệt, làm Đợt 1"); Đợt 1 xong (`9ce40c6`, chưa push).
+> Đợt 2–4 chờ chủ repo bảo làm tiếp. **Phiên mới: đọc §11 trước** (gói bàn giao, tự đứng được).
 
 Nguồn bài học: `inno-project-database/docs/28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (đọc 07/12, bản `58f813a`)
 và commit `798e8dc` · `916caa9` · `9cf3238` của repo đó.
@@ -224,3 +224,96 @@ nay 238 dòng). Kiểm: skill-lint 18/18 · skill-router 34/34 · scope-check 37
 đột biến tay: giấu `context-budget.md` ⇒ skill-lint thoát 1 (link gãy bị bắt), khôi phục ⇒ xanh.
 Chưa làm: chưa chạy tình huống thử với agent (Đợt 4); README.md dòng 73–75 và nút xem file trong `index.html` chưa nhắc
 reference mới (Đợt 4); `starter/` chưa có `docs/TRAPS.md`, `docs/archive/` (Đợt 3).
+
+## 11. Gói bàn giao cho phiên sau (viết 2026-12-07, sau commit `9ce40c6`)
+
+### 11a. Đọc gì, theo thứ tự (đủ để làm tiếp, không cần lịch sử chat)
+
+1. Mục này (§11).
+2. `skills/careful-engineering/references/context-budget.md` — luật đã chốt ở Đợt 1; Đợt 2–4 phải **khớp** file này (trần, tên
+   file `docs/TRAPS.md`, `docs/archive/HANDOFF-YYYY.md`, `docs/archive/OPEN-ISSUES-DONE.md`, khuôn dòng bẫy `Tnn · …`).
+3. §2 (hiện trạng, chẩn đoán G1–G5) và §4 (phương án) của memo này nếu cần lý do.
+4. Chỉ khi cần đối chiếu: `D:\GitHub\inno-project-database\docs\28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (15 KB) và
+   `scripts/kiem_tai_lieu_khong_mat.py` (263 dòng, Python) của repo đó — nguồn phương pháp. **Chỉ đọc**, không sửa repo đó.
+
+### 11b. Sự thật đã kiểm (dùng được, kèm nguồn)
+
+- Claude Code (tài liệu `code.claude.com/docs/en/memory.md`, `skills.md`, agent đọc 2026-12-07, **chưa thử hành vi**): `@file`
+  trong CLAUDE.md nạp ngay (sâu 4 bậc) · CLAUDE.md thư mục con và `.claude/rules/*.md` có `paths:` nạp khi Read/Write/Edit file
+  khớp · MEMORY.md chỉ nạp 200 dòng / 25 KB đầu · khuyến nghị CLAUDE.md < 200 dòng · AGENTS.md đọc trực tiếp từ v2.1.277 **chỉ khi
+  không có CLAUDE.md** (starter dùng CLAUDE.md + `@AGENTS.md` nên vẫn đúng).
+- Project DB (đo 07/12): `CLAUDE.md` 40.973 B / 354 dòng (vẫn > 200 dòng — trần của họ là byte 42.000); bản gốc `ebd77df:CLAUDE.md`
+  126.779 B / 793 dòng; `docs/04` 71.363 B; trần họ đặt `docs/04` ≤ 90.000 B.
+- Khuôn chỉ mục bẫy của project DB **khác** khuôn starter: dòng chỉ mục `- **T01** 🔴 **…**` trong mục `## Điều dễ vướng` của
+  `CLAUDE.md`; chi tiết `### T01 · …` ở `docs/27_BAY_DA_GAP_CHI_TIET.md` (mã 2 chữ số T01…T79; dòng chỉ mục xếp theo nhóm A–G nên
+  **không** theo thứ tự số — ví dụ nhóm A đi T01, T03, T06, T07). ⇒ script Đợt 2 phải nhận **regex mã** và **tên file / tên mục** qua tham số, không cứng khuôn.
+- Baseline test của repo này (07/12, sau Đợt 1): skill-lint 18/18 · skill-router 34/34 · scope-check 37/37 · lesson-check 98/98 ·
+  floor-guard 36/36. Chạy: `node evals/<tên>.test.js`.
+
+### 11c. Đợt 2 — `context-check.js` (việc kế tiếp)
+
+**File:** `skills/careful-engineering/templates/context-check.js` (mới) · `evals/context-check.test.js` (mới) · thêm một hàng
+vào bảng `evals/README.md` · một dòng trong bảng tài nguyên `SKILL.md` (≤ 500 dòng) và trỏ từ `context-budget.md` §1/§7.
+
+**Hành vi đề xuất** (Node 18+, không gói ngoài, khuôn giống `skills/project-scope/templates/scope-check.js` và
+`templates/floor-guard.js` — đọc hai file đó trước để theo style, mã thoát, cách in):
+```
+node scripts/context-check.js [--root .] [--tier0 CLAUDE.md,AGENTS.md] [--max-lines 200] [--max-bytes 24000]
+     [--handoff docs/HANDOFF.md] [--handoff-blocks 3] [--handoff-bytes 20000]
+     [--index-file AGENTS.md] [--detail-file docs/TRAPS.md] [--id-re "T\d+"] [--strict]
+```
+Các phép (mỗi phép in một dòng `OK|LỖI|CẢNH BÁO <mã phép> …` và dòng `->` nói việc phải làm):
+- **S · cỡ tầng 0:** tổng dòng + byte của các file `--tier0` **cộng các file chúng `@` nhập** (theo docs, `@` nạp ngay) ≤ trần.
+- **H · handoff:** số khối (dòng bắt đầu khối — chốt định nghĩa: dòng `> ` đầu tiên sau dòng trống mà có ngày `YYYY-MM-DD` hoặc
+  `dd/mm`? **phải đọc khuôn §5 memo-handoff.md và khuôn banner project DB `> **PHIÊN dd/mm …**` rồi chốt, ghi vào §7**) và byte ≤ trần.
+  File không có ⇒ bỏ qua, in `CẢNH BÁO`.
+- **R · tham chiếu:** mọi đường dẫn trong backtick / link markdown ở tầng 0 trỏ tới file có thật (bỏ chỗ giữ chỗ `<…>`, URL, mã
+  viết tắt không có `/` hoặc đuôi file). Tham khảo hàm `relativeLinks` trong `evals/skill-lint.test.js`.
+- **I · chỉ mục ↔ chi tiết:** mỗi mã `--id-re` ở dòng chỉ mục có đúng một tiêu đề `### <mã>` ở `--detail-file` và ngược lại; không
+  lặp. Không có detail-file ⇒ bỏ qua phép này (starter mới chưa có bẫy).
+- **A · `@` trỏ tài liệu:** dòng `@docs/…` trong tầng 0 ⇒ `CẢNH BÁO` (nạp ngay, mất tác dụng tầng). `@AGENTS.md` hợp lệ.
+Mã thoát: 0 không LỖI · 1 có LỖI · 2 tham số sai / không đọc được file (giống scope-check). Đọc file UTF-8, bỏ BOM, chịu CRLF.
+
+**Test (`evals/context-check.test.js`)**, mỗi phép ca dương + ca âm, dựng repo giả trong thư mục tạm (theo cách
+`evals/scope-check.test.js` / `floor-guard.test.js`): vượt dòng · vượt byte · `@` nhập làm vượt · handoff 4 khối · handoff quá byte ·
+link gãy · đường dẫn trong backtick gãy · chỗ giữ chỗ `<…>` không tính · mã ở chỉ mục thiếu chi tiết · chi tiết thiếu chỉ mục · mã lặp ·
+`@docs/x.md` cảnh báo · CRLF + BOM + tiếng Việt vẫn đúng · mã thoát 2 khi `--root` sai. Đột biến: ≥ 8/8 (bỏ từng phép trong script ⇒
+test tương ứng phải đỏ; dùng `templates/mutate.js`).
+
+**Thử thật (chỉ đọc):** chạy trên `D:\GitHub\inno-project-database` với `--tier0 CLAUDE.md --max-bytes 42000 --max-lines 400
+--index-file CLAUDE.md --detail-file docs/27_BAY_DA_GAP_CHI_TIET.md --handoff docs/04_BAN_GIAO_PHIEN.md --handoff-bytes 90000`
+⇒ mong **xanh** ở HEAD; dựng bản `git show ebd77df:CLAUDE.md` vào thư mục tạm ⇒ mong **đỏ** phép S. Ghi số đo vào §10.
+
+### 11d. Đợt 3 — starter
+
+- `starter/AGENTS.md`: thêm mục `## Mở khi nào` (bảng mẫu ở `context-budget.md` §4) và `## Giữ file này nhỏ` (trần + lệnh
+  `node scripts/context-check.js`); mục *Điều dễ vướng* đổi chỗ giữ chỗ sang khuôn `Tnn · triệu chứng → cách tránh (→ docs/TRAPS.md Tnn)`;
+  dòng "Cuối phiên" thêm "xoay vòng handoff". Giữ < 200 dòng (nay 72).
+- Mới: `starter/docs/TRAPS.md` (khuôn `### Tnn · …`), `starter/docs/archive/README.md` (lưu trữ nguyên văn, chỉ tra theo mã, cách dời).
+- `starter/docs/plans/README.md`: nhắc dời sang archive.
+- **Lưu ý:** skill-lint kiểm link trong `starter/` ⇒ link mới phải trỏ file có thật. `install.ps1` có chép starter không và chép
+  file nào: **đọc trước khi thêm file** (chưa kiểm).
+- Verify: `context-check.js` xanh trên `starter/`; skill-lint xanh.
+
+### 11e. Đợt 4 — tình huống thử + tài liệu
+
+- `evals/careful-engineering.md`: thêm CE-10…CE-12 theo §6b (rubric viết **trước** khi chạy; theo khuôn CE-01…CE-09).
+- Chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` — tốn token, **hỏi chủ repo trước**.
+- `README.md` dòng 73–75 (danh sách `references/`) thêm "ngân sách context"; `index.html`: thêm nút
+  `data-file="careful-engineering/references/context-budget.md"` cạnh nút memo-handoff (~dòng 1187; trình xem tải từ `skills/`
+  theo `BASE = "skills/"`, ~dòng 1664) và nếu có bảng templates thì thêm `context-check.js`.
+- Cuối Đợt 4: điền §10, chuyển quyết định còn hiệu lực ra sổ chính nếu có, `git mv` memo sang `docs/plans/completed/`.
+
+### 11f. Còn chờ chủ repo
+
+- §9.3 trần mặc định (đang dùng 200 dòng + 24 KB; handoff 3 khối + 20 KB) — chưa chốt riêng.
+- Push `9ce40c6` và các commit sau: chưa được bảo.
+- Việc ngoài repo (không thuộc kế hoạch này, chỉ ghi để khỏi quên): connector không dùng làm phình danh sách tool; dòng index
+  MEMORY.md dài ở project DB — cấu hình cá nhân, người dùng tự quyết.
+
+### 11g. Bẫy đã gặp trong phiên này
+
+- `git add` báo "LF will be replaced by CRLF" với file mới — chỉ là cảnh báo của `core.autocrlf`, nội dung commit đúng; kiểm
+  `git log -1 --format=%B` không có `â€` / `Ã` / `�` (đã kiểm 0).
+- `skills/caveman`, `megacave`, `ultracave` là bản chép upstream (NOTICE "unmodified copy") — không sửa.
+- Commit message tiếng Việt có dấu: viết ra file rồi `git commit -F` (repo này dùng có dấu).
