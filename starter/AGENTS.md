@@ -28,7 +28,8 @@ Tối thiểu bắt buộc, kể cả khi không có skill:
 - <Repo có `docs/SCOPE.md` (tạo bằng skill **project-scope**): việc không truy được về một yêu cầu `R-` là thay đổi
   phạm vi — hỏi trước, ghi `CR-`, đừng làm trong im lặng. Repo chưa có SCOPE: xoá dòng này.>
 - Không push / deploy / xoá dữ liệu / đổi CI khi chưa được yêu cầu. Không commit secret / `.env` / build output.
-- Cuối phiên: cập nhật `docs/HANDOFF.md` (đã làm, số đo, chưa kiểm + vì sao, bước kế tiếp).
+- Cuối phiên: cập nhật `docs/HANDOFF.md` (đã làm, số đo, chưa kiểm + vì sao, bước kế tiếp) và **xoay vòng**: quá 3 khối
+  hoặc 20 KB thì cắt nguyên văn khối cũ nhất sang `docs/archive/` (xem `docs/archive/README.md`).
 
 ## Bản đồ repo
 
@@ -62,11 +63,37 @@ Chạy app, biết app đã sẵn sàng, dữ liệu thử, lấy log, dọn d�
 
 Code, test và git là nguồn sự thật về cái đang chạy; sổ ghi chỉ giữ ý định, lý do, quyết định, trạng thái.
 
+## Mở khi nào
+
+Đầu phiên đọc file này và đúng phần đầu của `docs/HANDOFF.md`; mọi thứ khác mở khi việc cần tới. Sửa / dời / đổi tên tài liệu
+⇒ sửa bảng này trong cùng commit.
+
+| File / mục | Mở khi |
+|---|---|
+| `docs/HANDOFF.md` — 1–3 khối đầu | đầu mỗi phiên |
+| `docs/OPEN-ISSUES.md` — mục *Đang mở* | đầu phiên; khi chọn việc kế tiếp |
+| `docs/REGRESSION-GUARD.md` `BI-n` | sắp sửa file nằm trong ma trận "đụng gì → test gì" |
+| `docs/TRAPS.md` `Tnn` | việc chạm vùng một dòng bẫy ở dưới nói tới |
+| `docs/DECISIONS.md` `QĐ-x` | định đổi kiến trúc / thư viện / định dạng dữ liệu |
+| `docs/archive/` | chỉ tra theo mã khi file khác trỏ tới |
+
+## Giữ file này nhỏ
+
+Mọi KB ở đây (và file `CLAUDE.md` / `@` nhập) bị nạp lại ở **mọi phiên**. Trần: file tự nạp **≤ 200 dòng và ≤ 24 KB**; handoff
+**≤ 3 khối và ≤ 20 KB**. <Repo đổi trần: ghi con số + lý do ở đây.> Chi tiết dài dời sang `docs/` và để lại một dòng chỉ mục; mục đã
+đóng / khối cũ dời **nguyên văn** sang `docs/archive/`, không tóm tắt. Luật đầy đủ: skill careful-engineering,
+file *context-budget.md* trong `references/` của skill đó. Kiểm (chép file *context-check.js* từ thư mục templates của skill vào
+thư mục scripts của repo; chưa có bẫy nào thì cảnh báo phép I là bình thường):
+```bash
+node scripts/context-check.js --tier0 CLAUDE.md,AGENTS.md --index-file AGENTS.md --detail-file docs/TRAPS.md --allow-index-only
+```
+
 ## Luật không được phá
 
 - <BI-1: … (căn cứ: …)>  ← thêm mỗi khi sửa một lỗi có thể tái diễn; chi tiết ở `docs/REGRESSION-GUARD.md`
 
 ## Điều dễ vướng (bẫy đã gặp thật)
 
-- <môi trường / công cụ / dữ liệu: triệu chứng → cách tránh>
-  ← chỉ thêm dòng đã gây lỗi thật; dòng không còn đúng thì xoá
+- <T01 · triệu chứng → cách tránh>  ← MỘT dòng mỗi bẫy, đủ để nhận ra lúc nào phải mở chi tiết. Bẫy cần hơn một dòng
+  (bối cảnh, số đo, cách tái hiện) ⇒ viết ở `docs/TRAPS.md` mục `### T01`, dòng này thêm `(→ docs/TRAPS.md T01)`.
+  Chỉ thêm dòng đã gây lỗi thật; dòng không còn đúng thì xoá. Sắp sửa vùng một dòng bẫy nói tới ⇒ mở chi tiết trước.

@@ -231,7 +231,7 @@ function check(opts) {
     const lineRe = new RegExp("^\\s*(?:[-*+]\\s+|\\|\\s*)?(?:\\*\\*)?" + idRe.source + "(?:\\*\\*)?(?=[\\s·:.|)—–-]|$)");
     const headRe = new RegExp("^#{1,6}\\s+(?:\\*\\*)?" + idRe.source + "(?![A-Za-z0-9])");
     blankFences(readFile(iFile).text).forEach((l, i) => { const m = lineRe.exec(l); if (m) (idx.get(m[1]) || idx.set(m[1], []).get(m[1])).push(i + 1); });
-    readFile(dFile).text.split(/\r?\n/).forEach((l, i) => { const m = headRe.exec(l); if (m) (det.get(m[1]) || det.set(m[1], []).get(m[1])).push(i + 1); });
+    blankFences(readFile(dFile).text).forEach((l, i) => { const m = headRe.exec(l); if (m) (det.get(m[1]) || det.set(m[1], []).get(m[1])).push(i + 1); });
     const probs = [];
     for (const [id, ls] of idx) {
       if (ls.length > 1) probs.push(id + ": lặp " + ls.length + " dòng chỉ mục (" + rel(iFile) + ":" + ls.join(",") + ")");

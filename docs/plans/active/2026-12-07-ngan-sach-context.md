@@ -249,6 +249,17 @@ xoay vòng. Bản `git show ebd77df:CLAUDE.md` (793 dòng, 126.779 B) dựng và
 (các LỖI R ở bản này vô nghĩa: thư mục tạm không có file của repo). Điều script chưa làm / chưa kiểm: không đo token; không kiểm `MEMORY.md`;
 `@` nhập chỉ đếm theo cú pháp đã đọc từ docs (chưa thử hành vi Claude Code); chưa chạy trên `starter/` (Đợt 3).
 
+**Đợt 3 (2026-12-07):** `starter/AGENTS.md` (72 → 99 dòng, 6,8 KB): thêm `## Mở khi nào` (bảng mẫu `context-budget.md` §4) và `## Giữ file này nhỏ`
+(trần 200 dòng + 24 KB / handoff 3 khối + 20 KB, chỗ ghi trần riêng của repo, lệnh `context-check.js`); *Điều dễ vướng* đổi sang khuôn
+`Tnn · triệu chứng → cách tránh (→ docs/TRAPS.md Tnn)`; dòng "Cuối phiên" thêm xoay vòng handoff. Mới: `starter/docs/TRAPS.md` (khuôn `### Tnn`
+trong khối mã), `starter/docs/archive/README.md`; `starter/docs/plans/README.md` nhắc dời sang archive. `install.ps1` chỉ chép
+`starter\global\CLAUDE.md` (đã đọc) nên file mới không ảnh hưởng cài đặt. `context-check.js` sửa nhỏ: file chi tiết cũng bỏ khối mã khi tìm
+`### mã` (khuôn mẫu trong ``` không được tính là mục). `evals/context-check.test.js` thêm 3 ca trên bản chép của `starter/` thật: **52/52**, đột biến vẫn
+15/15. Kiểm: skill-lint 18/18 · skill-router 34/34 · scope-check 37/37 · lesson-check 98/98 · floor-guard 36/36 · floor-guard trên diff sạch.
+Giới hạn nói rõ: "context-check xanh trên starter/" chỉ đúng **sau khi người dùng tạo các sổ mà starter trỏ tới** (`docs/HANDOFF.md`, `OPEN-ISSUES.md`,
+`DECISIONS.md`, `REGRESSION-GUARD.md`, `SCOPE.md`, thư mục `plans/active|completed`, skill) — bản starter thô sẽ LỖI R vì các link đó chưa có file, nên test
+dựng sẵn chúng; và phép I luôn CẢNH BÁO "không thấy mã nào" tới khi có bẫy đầu tiên.
+
 ## 11. Gói bàn giao cho phiên sau (viết 2026-12-07, sau commit `9ce40c6`)
 
 ### 11a. Đọc gì, theo thứ tự (đủ để làm tiếp, không cần lịch sử chat)

@@ -8,4 +8,5 @@ Mẫu và luật dùng: skill careful-engineering, `references/memo-handoff.md` 
 cần file ở đây — kế hoạch trong chat là đủ.
 
 Trước khi chuyển một kế hoạch sang `completed/`: quyết định còn hiệu lực ⇒ `docs/DECISIONS.md`, luật mới
-⇒ `docs/REGRESSION-GUARD.md`, việc để lại ⇒ `docs/OPEN-ISSUES.md`. Thư mục `completed/` ít ai đọc.
+⇒ `docs/REGRESSION-GUARD.md`, việc để lại ⇒ `docs/OPEN-ISSUES.md`. Thư mục `completed/` ít ai đọc. Kế hoạch đã xong lâu và không còn ai trích thì dời **nguyên văn** sang
+`docs/archive/` (xem `docs/archive/README.md`), không để phình.

@@ -286,6 +286,38 @@ t("tổng hợp: repo sạch đủ năm phép ⇒ thoát 0, 'ĐẠT', không C�
   for (const c of ["S", "H", "R", "I", "A"]) expectLevel(r, c, "OK");
 });
 
+// ---------- starter/ thật của repo này (Đợt 3)
+const STARTER = path.join(__dirname, "..", "starter");
+const starterCopy = () => {
+  const dir = path.join(tmpRoot, "starter" + ++seq);
+  fs.cpSync(STARTER, dir, { recursive: true });
+  // sổ ghi mà người dùng tạo sau khi chép starter (starter chỉ trỏ tới chúng)
+  for (const f of ["HANDOFF", "OPEN-ISSUES", "DECISIONS", "REGRESSION-GUARD", "SCOPE"]) fs.writeFileSync(path.join(dir, "docs", f + ".md"), "x\n");
+  // và những chỗ starter đã trỏ tới từ trước Đợt 3, người dùng chép / tạo sau
+  for (const d of [".claude/skills", "references", "docs/plans/active", "docs/plans/completed"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
+  fs.mkdirSync(path.join(dir, "skills", "careful-engineering"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "skills", "careful-engineering", "SKILL.md"), "x\n");
+  return dir;
+};
+const SARGS = ["--tier0", "CLAUDE.md,AGENTS.md", "--index-file", "AGENTS.md", "--detail-file", "docs/TRAPS.md", "--allow-index-only"];
+t("starter/: chép + tạo sổ ghi ⇒ 0 LỖI, S dưới trần mặc định, tầng 0 gồm AGENTS.md qua '@'", () => {
+  const r = run(starterCopy(), ...SARGS);
+  assert.strictEqual(r.status, 0, r.out); expectLevel(r, "S", "OK"); expectLevel(r, "A", "OK"); expectLevel(r, "R", "OK");
+  assert.ok(/2 file/.test(r.out), r.out);
+});
+t("starter/: thiếu docs/TRAPS.md (hoặc archive/README.md) ⇒ LỖI R — link mới phải trỏ file có thật", () => {
+  for (const f of ["docs/TRAPS.md", "docs/archive/README.md"]) {
+    const dir = starterCopy();
+    fs.unlinkSync(path.join(dir, f));
+    const r = run(dir, "--tier0", "CLAUDE.md,AGENTS.md", "--index-file", "AGENTS.md", "--allow-index-only");
+    assert.strictEqual(r.status, 1, f + "\n" + r.out); assert.ok(r.out.includes(f.split("/").pop()), r.out);
+  }
+});
+t("starter/: khuôn trong khối mã của TRAPS.md không tính là mục chi tiết", () => {
+  const r = run(starterCopy(), ...SARGS);
+  assert.ok(/CẢNH BÁO I không thấy mã nào/.test(r.out), r.out); // chưa có bẫy thật ⇒ 0 mã, nói rõ chứ không giả vờ khớp
+});
+
 let pass = 0;
 for (const [name, fn] of cases) {
   try { fn(); pass++; console.log("  ok   " + name); } catch (e) { console.log("  ĐỎ   " + name + "\n       " + String(e.message).split("\n").join("\n       ")); }
