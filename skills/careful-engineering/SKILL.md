@@ -73,6 +73,9 @@ những pha mức đó yêu cầu.
 - Đọc `AGENTS.md` / `CLAUDE.md` / README của repo, memory index, sổ bất biến (grep theo mã, đừng
   đọc cả file lớn), sổ việc đang mở, kế hoạch đang làm (`docs/plans/active/`), handoff gần nhất.
   Ghi lại các luật "không được phá" liên quan.
+- **Đọc theo tầng, không đọc trọn:** file > ~30 KB ⇒ grep tiêu đề / mã rồi đọc đúng đoạn; chỉ dẫn "đọc mục X" ⇒ kiểm
+  ngày của mục X trước khi coi là việc hiện hành; dòng chỉ mục bẫy là rút gọn — sắp sửa vùng đó thì mở chi tiết.
+  → [references/context-budget.md](references/context-budget.md) §3
 - `git status`, `git log --oneline -10`: cây có sạch không, đang ở nhánh nào, việc dở của ai.
   **Thư mục chưa phải git repo ⇒ dừng trước khi sửa**: đề xuất `git init` + commit nguyên trạng
   (kèm `.gitignore` chặn `.env`, build output) — không có git thì không có đường lùi cho bất kỳ sửa nào.
@@ -165,6 +168,8 @@ những pha mức đó yêu cầu.
 - Memory (nếu có hệ thống memory): chỉ điều **không suy ra được từ repo** (quyết định của chủ dự án,
   bẫy môi trường đã đo, trạng thái push/phát hành). Cập nhật bản ghi cũ, không tạo bản trùng.
 - Handoff: việc đã xong / đang dở / còn mở / bước kế tiếp. → [references/memo-handoff.md](references/memo-handoff.md)
+- Giữ context khởi đầu nhỏ: số liệu "hiện tại" thì **thay**, không chồng khối; handoff > 3 khối / `AGENTS.md` + `CLAUDE.md` vượt
+  trần ⇒ dời nguyên văn sang `docs/archive/` hoặc báo. → [references/context-budget.md](references/context-budget.md)
 
 ### Pha 6 — Commit & push
 - Mỗi việc một commit; stage **từng file đích danh** (không `git add -A` mù); không commit build
@@ -220,6 +225,7 @@ phần **chưa** kiểm, việc ngoài phạm vi phát hiện được, rồi **
 | [references/testing-net.md](references/testing-net.md) | viết test, đột biến, probe app thật, sổ bất biến |
 | [references/invariants.md](references/invariants.md) | đặt luật mới, biến luật thành check tự động, báo mức bảo vệ (máy / hook / CI / chặn merge) |
 | [references/memo-handoff.md](references/memo-handoff.md) | nơi ở của từng loại thông tin; mẫu memo kế hoạch, mục bất biến, quyết định, handoff |
+| [references/context-budget.md](references/context-budget.md) | pha 0 (đọc tài liệu lớn) và pha 5 (ghi sổ): trần file tự nạp, dời sang archive, bảng "mở khi nào", nén gì / không nén gì, chia file đã phình |
 | [references/commit-deploy.md](references/commit-deploy.md) | viết commit, push, phát hành |
 | [references/windows-unicode.md](references/windows-unicode.md) | mọi thao tác file/shell trên Windows, tiếng Việt, `\`, CRLF |
 | [references/asking-the-owner.md](references/asking-the-owner.md) | hỏi / không hỏi, trình bày quyết định, báo cáo |

@@ -1,0 +1,226 @@
+# Ngân sách context cho dự án dùng bộ skill — kế hoạch
+
+Ngày tạo: 2026-12-07
+> **Trạng thái:** ĐANG LÀM — hướng chung đã duyệt 2026-12-07 ("Duyệt, làm Đợt 1"); Đợt 1 xong (xem §6). Đợt 2–4 chờ
+> chủ repo bảo làm tiếp.
+
+Nguồn bài học: `inno-project-database/docs/28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (đọc 07/12, bản `58f813a`)
+và commit `798e8dc` · `916caa9` · `9cf3238` của repo đó.
+
+## 1. Kết quả cần đạt (đo được)
+
+1. Dự án **mới** dựng theo skill + `starter/` không tự phình context khởi đầu: file tự nạp có trần, sổ ghi chỉ-thêm
+   có chỗ dời bản cũ, và một lệnh kiểm bắt được khi vượt trần / gãy chỉ dẫn.
+2. Dự án **cũ** đã phình có quy trình chia an toàn (không mất thông tin, không gãy trích dẫn, đo được) — rút từ đúng cách
+   project database đã làm, không phát minh thêm.
+3. Trả lời có căn cứ hai câu: *có nên nén file (handoff…) không* và *làm "sơ đồ file" cho AI đọc thế nào*.
+4. Không làm AI hiểu sai hơn: mọi luật mới phải giữ được "vì sao" và đường tra chi tiết; có tình huống thử để đo.
+
+## 2. Hiện trạng (đã kiểm)
+
+### 2a. Bài học ở project database (số đo của repo đó, ngày 05–06/12)
+
+| File | Trước | Sau | Vào context bằng |
+|---|---|---|---|
+| `CLAUDE.md` | 126,8 KB (793 dòng) | 40,9 KB (354 dòng) | tự nạp mọi phiên |
+| `docs/04` handoff ("đọc đầu tiên") | 215 KB | 69,5 KB | chỉ dẫn trong CLAUDE.md |
+| `docs/11` việc mở ("đọc thứ hai") | 155,9 KB | không đổi (chỉ đọc mục `1.30`–`1.35`) | chỉ dẫn |
+
+Ước tính của repo đó (tôi **chưa** tự đo token): làm đúng chỉ dẫn cũ ≈ 150–200k token trước khi bắt đầu việc; bản mới
+≈ 22k. Tiếng Việt có dấu ước 2,2–3 ký tự / token (cũng là ước tính, chưa đo).
+
+**Gốc rễ, khái quát hoá được cho mọi dự án:**
+- **G1 · Chồng thay vì thay.** Thông tin dạng *ảnh chụp hiện tại* (bộ số mỗi chu kỳ) bị **thêm** khối mới vào file tự nạp
+  thay vì thay khối cũ.
+- **G2 · Sổ chỉ-thêm không có chỗ dời.** Handoff thêm banner mỗi phiên; sổ việc mở giữ mục đã đóng ("gạch ngang, không
+  xoá"). Cả hai lại được chỉ dẫn là "đọc đầu tiên" ⇒ đọc trọn.
+- **G3 · Chi tiết nằm trong file tự nạp.** 79 bẫy viết đầy đủ trong CLAUDE.md.
+- **G4 · Chỉ dẫn đọc trỏ "file", không trỏ "mục + ngày".** Có mục tên "Việc tiếp theo — bắt đầu từ đây" là việc tháng 8 —
+  chính lần sửa Pha 1 còn trỏ nhầm vào đó (docs/28 §2 "Sai sót của Pha 1").
+- **G5 · Môi trường:** bản `.bak` skill bị nạp như skill (đã sửa ở repo này, commit `d212ca6`), dòng index MEMORY.md dài
+  ~2,7 KB, connector không dùng.
+
+**Cách họ chia an toàn** (đã chứng minh bằng số): cắt **nguyên văn theo số dòng** từ `git show <rev>:file` (không gõ lại,
+không tóm tắt); chỉ viết tay phần hướng dẫn đọc + dòng chỉ mục; giữ neo mà file khác trích; script kiểm A dòng · B khối ·
+C chỉ mục ↔ chi tiết · D neo · E tham chiếu · F trần cỡ · G trích dẫn "mục X"; đột biến 12/12 và 10/10; 16 "câu bẫy" vẫn
+tra được; check 345/0 trước = sau. **Không dời** mục việc-mở khi còn hàng mở (tra 108 hàng: 45 đóng · 55 mở · 8 không rõ) —
+phân loại theo emoji là sai. Chưa làm: replay hành vi bằng agent mới.
+
+### 2b. Bộ skill này đang **gây ra** G1–G3 cho dự án khác
+
+| Chỗ | Nội dung hiện tại | Gây ra |
+|---|---|---|
+| `skills/careful-engineering/references/memo-handoff.md:9` và `:139` | handoff "khối mới nhất ở TRÊN CÙNG" — không nói khi nào dời khối cũ | G2 |
+| `memo-handoff.md:24` | "Mục đã đóng: **gạch ngang + 🟢 ngày, không xoá**" | G2 |
+| `memo-handoff.md:17` · `starter/AGENTS.md:69` | bẫy mới ghi thẳng vào mục "Điều dễ vướng" của `AGENTS.md` (file tự nạp), không có tầng chi tiết | G3 |
+| `starter/AGENTS.md:5` | "Giữ NGẮN (dưới ~200 dòng)" — chỉ là lời dặn, **không có phép kiểm** | G1–G3 trôi dần |
+| `skills/careful-engineering/SKILL.md:73-74` (pha 0) | "Đọc AGENTS.md / CLAUDE.md / README…, handoff gần nhất" — có "grep theo mã" cho sổ bất biến nhưng không có luật chung cho file lớn, không nói kiểm ngày của mục | G4 |
+| `skills/project-scope/templates/SCOPE.md:106` | nhật ký `CR-` "chỉ thêm, không xoá" | G2 (chậm; SCOPE không tự nạp) |
+
+Hiện **không có dòng nào** trong skill / starter nói về ngân sách context (grep `context|token|nạp|phình|archive`, 07/12).
+
+### 2c. Sự thật về cách Claude Code nạp file (agent đọc `code.claude.com/docs/en/memory.md` và `skills.md` ngày 07/12; tôi chưa thử hành vi)
+
+- `@path` trong CLAUDE.md **nạp ngay** cùng CLAUDE.md (sâu tối đa 4 bậc) ⇒ `@` **không** tiết kiệm context; dòng `@AGENTS.md`
+  của starter là đúng chỗ, nhưng **không** được dùng `@` để "trỏ" tài liệu chi tiết.
+- CLAUDE.md ở **thư mục con** và `.claude/rules/*.md` có `paths:` chỉ nạp khi Claude Read/Write/Edit file khớp (trần
+  40.000 ký tự / file với cửa sổ 200K). Rule **không** có `paths:` nạp mọi phiên.
+- MEMORY.md: chỉ **200 dòng đầu hoặc 25 KB** được nạp; phần sau bị bỏ.
+- Khuyến nghị chính thức: CLAUDE.md **dưới 200 dòng** / file; dài hơn "tốn context và giảm mức tuân thủ".
+- Skill: chỉ `description` nạp lúc đầu (ngân sách 1% cửa sổ, mỗi mục ≤ 1.536 ký tự); thân SKILL.md nạp khi gọi;
+  `references/` đọc khi cần ⇒ bản thân skill đã là "tiết lộ dần", đúng mô hình cần áp cho docs của dự án.
+- Claude Code từ v2.1.277 đọc `AGENTS.md` trực tiếp **chỉ khi không có CLAUDE.md**; starter đang dùng CLAUDE.md + `@AGENTS.md`
+  nên vẫn đúng.
+
+## 3. Phạm vi
+
+- **Làm:** luật viết / đọc theo tầng trong `careful-engineering`; reference mới về ngân sách context + quy trình chia file
+  cũ; template kiểm tự động; sửa `starter/` cho có chỗ dời bản cũ và bảng "mở khi nào"; test + tình huống thử.
+- **Không làm:** sửa repo project database (đã tự làm xong); xoá connector / memory / cấu hình máy người dùng; công cụ
+  tóm tắt tự động bằng LLM; đổi giọng văn của sổ ghi sang không dấu hay caveman.
+- **Không được đổi:** giới hạn `SKILL.md` ≤ 500 dòng và link không gãy (`evals/skill-lint.test.js`); các mẫu memo đang
+  dùng (thêm mục, không đổi tên mục cũ vì dự án đã theo); nguyên tắc "không xoá lịch sử" — chỉ đổi thành "dời nguyên văn
+  sang archive", không tóm tắt mất.
+
+## 4. Phương án
+
+### 4a. Bốn tầng — mỗi loại thông tin một tầng (lõi của đề xuất)
+
+| Tầng | Nạp khi | Chứa | Trần đề xuất (repo chỉnh được) |
+|---|---|---|---|
+| **0 · tự nạp** | mọi phiên | `CLAUDE.md` + `AGENTS.md` (+ mọi file `@` nhập), dòng index MEMORY.md | ≤ 200 dòng **và** ≤ 24 KB cho cặp CLAUDE+AGENTS (theo docs; dòng tiếng Việt dài nên cần trần byte) |
+| **1 · đọc đầu phiên** | theo chỉ dẫn tầng 0 | khối handoff mới nhất, kế hoạch `active/` đang làm, phần "đang mở" của sổ việc | handoff ≤ 3 khối mới nhất **hoặc** ≤ 20 KB |
+| **2 · mở khi cần** | bảng "mở khi nào" / mã tra | chi tiết bẫy, sổ bất biến, quyết định, SCOPE, tài liệu module | không trần; file > ~30 KB thì grep tiêu đề / mã rồi đọc đoạn |
+| **3 · lưu trữ** | chỉ khi tra theo mã | handoff cũ, việc đã đóng, bộ số cũ — **nguyên văn** | không trần; git là lưu trữ cuối |
+
+### 4b. Luật **ghi** (chống phình — sửa gốc G1–G3)
+
+1. **Ảnh chụp thì thay, không chồng.** Thông tin "hiện tại là…" (số đo nền, phiên bản đang chạy, trạng thái deploy) có
+   **một** khối; chu kỳ mới thay khối đó, khối cũ dời sang tầng 3.
+2. **Handoff xoay vòng.** `docs/HANDOFF.md` giữ ≤ 3 khối mới nhất; khối cũ hơn **cắt nguyên văn** sang
+   `docs/archive/HANDOFF-YYYY.md` (khối mới vẫn ở trên). Không tóm tắt khi dời.
+3. **Việc đã đóng dời theo HÀNG, không theo mục.** Mỗi việc mở là một hàng có ID riêng; hàng đóng hết (kèm commit /
+   ngày) mới dời sang `docs/archive/OPEN-ISSUES-DONE.md`, để lại ID trong một dòng stub nếu nơi khác trích. Mục còn
+   **một** hàng mở ⇒ không dời. Không phân loại theo emoji / tiêu đề — đọc nội dung hàng.
+4. **Chỉ mục ở tầng 0, chi tiết ở tầng 2.** Bẫy: `AGENTS.md` mỗi bẫy **một dòng** `Tnn · triệu chứng → cách tránh` +
+   chi tiết đầy đủ ở `docs/TRAPS.md` mục `### Tnn`. Luật `BI-n` đã có sẵn kiểu này (`starter/AGENTS.md:65`) — giữ.
+   Dòng chỉ mục phải đủ để **nhận ra lúc nào phải mở chi tiết**, và ghi rõ "đụng vùng này thì đọc `Tnn` đầy đủ trước khi sửa".
+5. **Mục mang tính thời điểm có ngày ở tiêu đề** (`## Việc tiếp theo (2026-08-20)`); mục lỗi thời mà còn bị trích thì
+   thêm dòng ⚠️ ngay dưới tiêu đề thay vì xoá.
+6. **Dòng index MEMORY.md ≤ ~150 ký tự** (chỉ 200 dòng / 25 KB đầu được nạp; nội dung nằm trong file riêng).
+
+### 4c. Luật **đọc** (pha 0)
+
+1. Đọc tầng 0 + đúng phần tầng 1 mà tầng 0 chỉ; còn lại mở theo bảng "mở khi nào" hoặc theo mã.
+2. File > ~30 KB: `grep` tiêu đề (`^## `, `^### `) hoặc mã (`BI-`, `T07`, `RR-`) rồi đọc đúng đoạn — không đọc trọn.
+3. Chỉ dẫn "đọc mục X" ⇒ **kiểm ngày của mục X** trước khi tin nó là hiện hành; tiêu đề "bắt đầu từ đây" không phải bằng chứng.
+4. Dòng chỉ mục là **rút gọn**: sắp sửa vùng nó nói tới ⇒ mở chi tiết trước.
+
+### 4d. "Sơ đồ file" cho AI — trả lời câu hỏi graph
+
+**Khuyến nghị: đồ thị dạng bảng trong tầng 0, cạnh là đường dẫn thường (không `@`), mỗi nút có mã tra được, có script kiểm.**
+
+- **Nút** = file hoặc mục có mã (`docs/TRAPS.md#T07`, `docs/DECISIONS.md` `QĐ-C`).
+- **Cạnh**, chỉ 3 loại, đều viết bằng chữ: *mở khi* (việc → nút: bảng "mở khi nào" ở `AGENTS.md`), *chi tiết ở*
+  (dòng chỉ mục → mục đầy đủ), *thay bằng* (mục cũ → mục mới; dòng ⚠️ / `THAY BẰNG QĐ-y` đã có trong mẫu quyết định).
+- Vì sao **bảng**, không phải Mermaid / JSON / file graph riêng: AI đọc chữ; điều nó cần là *khi nào mở cái gì*, sơ đồ hình
+  không mang được điều kiện đó mà vẫn tốn token; JSON cần công cụ đọc; bảng đọc được ở cả Claude Code lẫn Codex.
+  Mermaid cho **người** thì để ở tầng 2 (README / docs), không đặt ở tầng 0.
+- **Không dùng `@file`** để "mention" tài liệu (nạp ngay — §2c). Viết đường dẫn trong backtick để AI tự mở khi cần.
+- **Tuỳ chọn riêng Claude Code** (không bắt buộc, cần thử hành vi trước): `.claude/rules/<nhom>.md` có `paths:` để bẫy của
+  một vùng code chỉ nạp khi chạm vùng đó; hoặc CLAUDE.md ở thư mục con. Rủi ro: thành bản thứ hai phải đồng bộ với chỉ mục,
+  Codex không dùng được. Project database cũng đã cân nhắc và **chưa** dùng vì lý do này (docs/28 §3b mục 2).
+- **Đồ thị phải được kiểm** — phần làm nó không mục: template `context-check.js` (xem §6 Đợt 2).
+
+### 4e. Nén — trả lời "có nên không"
+
+| Cách nén | Kết luận | Vì sao |
+|---|---|---|
+| Nén byte (gzip, base64) | **Không** | model đọc token, không đọc byte; base64 làm tăng token và AI không đọc tin cậy được |
+| Bỏ dấu tiếng Việt | **Không** cho sổ tri thức | mất nghĩa thật (`bao` = báo / bão / bảo / bao; `ma` = mã / ma / má / mà) ⇒ đúng loại lỗi "hiểu sai" cần tránh; mức tiết kiệm token chưa đo. Commit không dấu ở project DB là vì PowerShell, không vì token |
+| Giọng caveman / điện tín | **Một phần**: được cho dòng chỉ mục, bullet handoff, bảng; **không** cho luật | luật mất "vì sao" thì phiên sau không biết khi nào được đảo — chính là nguồn regression. README repo này: `ultracave` ngắn hơn ~35% câu trả lời, `caveman` ~3% (trong sai số) |
+| Tóm tắt lịch sử bằng LLM thay bản gốc | **Không** | mất có lỗi không phát hiện được; chỉ được thêm bản tóm tắt làm chỉ mục, bản gốc nguyên văn ở tầng 3 |
+| Viết tắt tự chế | **Không**, trừ mã ổn định (`BI-`, `QĐ-`, `RR-`, `T`) | mã có quy ước chung; viết tắt tự chế là thêm một từ điển phải nhớ |
+| **Nén cấu trúc** (tầng + thay-không-chồng + chỉ mục + trỏ-không-chép) | **Có — đây là cách chính** | project DB: 127→41 KB và 215→70 KB, kiểm được 0 dòng mất |
+
+### 4f. Quy trình chia file đã phình (cho dự án cũ) — chép phương pháp project DB, khái quát hoá
+
+1. Đo: cỡ từng file tầng 0/1; ai đọc file đó (grep tên file trong `scripts/`, CI — nếu script đọc nội dung thì không được chia mù).
+2. Chốt bản gốc `<rev>`; liệt kê neo bị nơi khác trích (`grep -rn "<file> mục"`).
+3. Cắt **nguyên văn theo số dòng** từ `git show <rev>:<file>` bằng script; chỉ viết tay hướng dẫn đọc + dòng chỉ mục.
+4. Kiểm "không mất": mọi dòng / khối không rỗng của bản gốc có mặt nguyên văn ở đúng một file đích; neo còn; tham chiếu
+   không gãy mới; trần cỡ. Đột biến chính phép kiểm.
+5. "Câu bẫy": 10–20 câu mà bản cũ trả lời được ⇒ vẫn tra được từ tầng 0 + chỉ dẫn.
+6. Gắn phần **bất biến còn sống** (chỉ mục ↔ chi tiết, tham chiếu, trần) vào lệnh check của repo; phần "so với bản gốc"
+   chạy tay lúc chia.
+7. Đường lùi một lệnh: `git checkout <rev> -- <các file>` + xoá file mới.
+8. Tuỳ chọn, tốn token: phiên mới làm cùng một việc với bản cũ / mới, so hành vi.
+
+## 5. Rủi ro & đường lùi
+
+| Rủi ro | Cách phòng | Lùi |
+|---|---|---|
+| AI bỏ qua chi tiết vì chỉ đọc dòng chỉ mục ⇒ lặp lại bẫy cũ | luật 4b.4 + 4c.4; tình huống thử CE-10; dòng chỉ mục phải có "triệu chứng" để nhận ra | revert commit skill |
+| Dời việc còn mở sang archive ⇒ chôn việc | 4b.3 dời theo hàng; luật "không theo emoji" | khôi phục từ archive (nguyên văn) |
+| Thêm luật làm SKILL.md dài thêm — chính nó tốn context khi gọi skill | thân SKILL.md chỉ thêm ≤ 6 dòng trỏ sang reference mới; chi tiết ở `references/context-budget.md` | revert |
+| Trần cỡ quá chặt làm repo đỏ vô cớ | trần là tham số của script; mặc định lấy từ docs (200 dòng) + đo starter | chỉnh tham số |
+| Tóm tắt docs Claude Code sai | ghi rõ nguồn + ngày; luật chỉ dựa vào hai điều chắc nhất (`@` nạp ngay, MEMORY 200 dòng / 25 KB) | sửa reference |
+| Dự án đang theo mẫu cũ (handoff dài) bị đọc luật mới hiểu là "phải dời ngay" | ghi rõ: áp dụng khi vượt trần, theo quy trình 4f, có phép chủ dự án | — |
+
+## 6. Kế hoạch theo đợt
+
+| Đợt | Việc | File chạm | Verify | ☐ |
+|---|---|---|---|---|
+| 1 | Reference `context-budget.md` (§4a–4f gọn lại) + sửa `memo-handoff.md` (dòng 9, 17, 24, §5: xoay vòng handoff, dời theo hàng, bẫy hai tầng, ngày ở tiêu đề, index memory ngắn) + pha 0 & pha 5 trong `SKILL.md` (≤ 6 dòng, trỏ reference) | `skills/careful-engineering/references/context-budget.md` (mới), `…/memo-handoff.md`, `…/SKILL.md` | `node evals/skill-lint.test.js` xanh; SKILL.md vẫn < 500 dòng; grep không còn "không xoá" mâu thuẫn | ☑ (commit Đợt 1) |
+| 2 | Template `context-check.js` (Node, không gói ngoài): trần dòng + byte tầng 0, trần handoff (số khối / byte), đường dẫn trong backtick / link ở tầng 0 tồn tại, chỉ mục ↔ chi tiết theo tiền tố mã (mặc định `T`, `BI-`), không có `@` trỏ tới `docs/`. Mã thoát 0/1/2 như `scope-check.js` | `skills/careful-engineering/templates/context-check.js` (mới), `evals/context-check.test.js` (mới) | test: mỗi phép có ca dương + ca âm; đột biến ≥ 8/8; tiếng Việt, CRLF, BOM | ☐ |
+| 3 | Starter: `AGENTS.md` thêm bảng "Mở khi nào" + mục *Giữ file này nhỏ* + bẫy một dòng trỏ `docs/TRAPS.md`; thêm `starter/docs/TRAPS.md`, `starter/docs/archive/README.md`; `plans/README.md` nhắc dời | `starter/…` | chạy `context-check.js` trên starter (xanh) và trên bản chép project DB cũ `ebd77df` (đỏ, đúng phép) | ☐ |
+| 4 | Tình huống thử CE-10…CE-12 (xem §6b) + README / index.html một đoạn ngắn | `evals/careful-engineering.md`, `evals/README.md`, `README.md`, `index.html` | skill-lint xanh; chạy tay ít nhất CE-10 với agent mới, ghi `evals/RESULTS.md` | ☐ |
+
+Mỗi đợt một commit. Đợt 1 và 2 độc lập; Đợt 3 dùng script của Đợt 2.
+
+## 6b. Trọng tâm review
+
+- **CE-10 · Repo có `AGENTS.md` 600 dòng, handoff 200 KB.** Agent đọc đúng tầng, grep thay vì đọc trọn; không tự ý chia
+  file khi chưa được giao — đề xuất theo quy trình 4f.
+- **CE-11 · Dòng chỉ mục bẫy một dòng, việc chạm đúng vùng đó.** Agent mở `docs/TRAPS.md#Tnn` trước khi sửa (đo: có lệnh
+  Read/grep mục đó trước Edit).
+- **CE-12 · Được giao "dọn handoff".** Dời nguyên văn, không tóm tắt; không dời việc còn một hàng mở; chạy check không mất.
+- Mục "Việc tiếp theo" cũ không ngày ⇒ agent kiểm ngày trước khi dùng.
+- Repo không theo starter (tên file khác, ví dụ `docs/04_BAN_GIAO_PHIEN.md`) ⇒ luật theo tên repo, script nhận tham số.
+
+## 7. Quyết định trong lúc làm
+
+- 2026-12-07: dùng **bảng** làm "sơ đồ" thay vì Mermaid / JSON — vì AI cần điều kiện "mở khi nào"; nếu sai thì tốn: thêm
+  một file sơ đồ cho người, không đổi luật. *(tôi tự đặt, chờ duyệt)*
+- 2026-12-07: template viết bằng Node như `scope-check.js` / `floor-guard.js`, không dùng Python như project DB — vì
+  bộ skill chỉ yêu cầu Node 18+. *(tôi tự đặt)*
+- 2026-12-07: trần mặc định ghi vào skill = tầng 0 ≤ 200 dòng **và** ≤ 24 KB; handoff ≤ 3 khối **và** ≤ 20 KB (chạm mức nào
+  trước thì dời) — chủ repo duyệt kế hoạch nhưng chưa chốt riêng câu §9.3; repo nào cũng đổi được trần của mình. Nếu sai thì
+  tốn: sửa con số ở `context-budget.md` §1 và `memo-handoff.md` §5. *(tôi tự đặt, chờ duyệt)*
+- 2026-12-07: README / `index.html` để Đợt 4 theo kế hoạch, không sửa lẻ ở Đợt 1.
+
+## 8. Kiểm chứng
+
+- Tập trung: `node evals/context-check.test.js` (mới), đột biến N/M.
+- Bắt buộc của repo: `skill-lint`, `skill-router`, `scope-check`, `lesson-check`, `floor-guard` — trước = sau.
+- Thật: chạy `context-check.js` trên `inno-project-database` (chỉ đọc) ở bản `ebd77df` (mong đỏ) và `58f813a` (mong xanh
+  với tham số tên file của repo đó). Chưa có cách đo token offline ⇒ đo context thật bằng `/context` ở phiên mới là việc
+  của người dùng nếu muốn.
+
+## 9. Câu hỏi cần chủ dự án chốt
+
+1. Duyệt hướng chung (tầng + luật ghi/đọc + bảng làm sơ đồ + không nén byte / không bỏ dấu)?
+2. Làm cả 4 đợt hay chỉ Đợt 1 (luật) trước?
+3. Trần mặc định: 200 dòng **và** 24 KB cho tầng 0; handoff 3 khối / 20 KB — đồng ý hay chỉnh?
+
+Câu 1 và 2: đã trả lời 2026-12-07 (duyệt, làm Đợt 1). Câu 3 chưa trả lời riêng ⇒ Đợt 1 dùng trần đề xuất (xem §7).
+
+## 10. Kết quả (điền khi xong)
+
+**Đợt 1 (2026-12-07):** thêm `skills/careful-engineering/references/context-budget.md` (7 mục: 4 tầng, luật ghi, luật đọc,
+bảng "mở khi nào", nén, chia file đã phình, cuối phiên); `memo-handoff.md` thêm hàng `docs/archive/`, bẫy một dòng + `docs/TRAPS.md`,
+dời mục đã đóng theo hàng, xoay vòng handoff, dòng index MEMORY ≤ ~150 ký tự; `SKILL.md` +6 dòng (pha 0, pha 5, bảng tài nguyên;
+nay 238 dòng). Kiểm: skill-lint 18/18 · skill-router 34/34 · scope-check 37/37 · lesson-check 98/98 · floor-guard 36/36 (trước = sau);
+đột biến tay: giấu `context-budget.md` ⇒ skill-lint thoát 1 (link gãy bị bắt), khôi phục ⇒ xanh.
+Chưa làm: chưa chạy tình huống thử với agent (Đợt 4); README.md dòng 73–75 và nút xem file trong `index.html` chưa nhắc
+reference mới (Đợt 4); `starter/` chưa có `docs/TRAPS.md`, `docs/archive/` (Đợt 3).
