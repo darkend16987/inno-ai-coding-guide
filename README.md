@@ -27,7 +27,7 @@ Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với 
 irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1 | iex
 ```
 
-Cài cả bảy skill vào `%USERPROFILE%\.claude\skills\<tên skill>` (bản cũ được sao lưu `.bak-<ngày giờ>`).
+Cài cả bảy skill vào `%USERPROFILE%\.claude\skills\<tên skill>` (bản cũ được chuyển sang `%USERPROFILE%\.claude\skills-backup\<tên skill>.bak-<ngày giờ>`, **ngoài** thư mục `skills`, vì Claude Code nạp mọi thư mục có `SKILL.md` trong `skills` như một skill; các `.bak` do bản cài cũ để lại trong `skills` cũng được chuyển ra khi chạy lại lệnh cài).
 Chỉ cài một vài skill: thêm `-Skill careful-engineering,caveman`. Thêm `-GlobalMemory` để chép mẫu hướng
 dẫn cá nhân [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) vào `%USERPROFILE%\.claude\CLAUDE.md`
 (chỉ khi file đó chưa có; đã có thì lưu mẫu cạnh nó thành `CLAUDE.inno-guide.md`). Cài cho riêng một repo: chạy tại gốc repo

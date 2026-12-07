@@ -113,6 +113,8 @@ function lint(root) {
     if (!m) problems.push("install.ps1: không tìm thấy danh sách -Skill mặc định");
     else for (const s of m[1].match(/"([^"]+)"/g).map((x) => x.slice(1, -1)))
       if (!fs.existsSync(path.join(skillsDir, s, "SKILL.md"))) problems.push(`install.ps1: cài mặc định "${s}" nhưng skills/${s}/SKILL.md không có`);
+    // Bản sao lưu nằm TRONG skills\ bị Claude Code nạp như một skill nữa (tốn token mô tả, có thể kích hoạt nhầm bản cũ).
+    if (/\$target\.bak-/.test(fs.readFileSync(ps, "utf8"))) problems.push("install.ps1: sao lưu bản cũ vào trong thư mục skills (bị nạp thành skill); đưa ra $backupRoot ngoài thư mục skills");
   }
 
   // hook: mọi skill được nhắc phải có thật.
@@ -199,6 +201,11 @@ t("đột biến: xoá một skill mà install.ps1 vẫn cài ⇒ bắt", () => 
   const r = copyRepo();
   fs.rmSync(path.join(r, "skills/megacave"), { recursive: true });
   expectOne(r, /install\.ps1: cài mặc định "megacave"/);
+});
+t("đột biến: install.ps1 lại sao lưu .bak vào trong thư mục skills ⇒ bắt", () => {
+  const r = copyRepo();
+  edit(r, "install.ps1", (s) => s.replace('$bak = Join-Path $backupRoot "$name.bak-$stamp"', '$bak = "$target.bak-$stamp"'));
+  expectOne(r, /install\.ps1: sao lưu bản cũ vào trong thư mục skills/);
 });
 t("đột biến: xoá skill mà hook vẫn nhắc ⇒ bắt", () => {
   const r = copyRepo();

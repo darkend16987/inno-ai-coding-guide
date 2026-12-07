@@ -64,10 +64,27 @@ try {
   }
   New-Item -ItemType Directory -Force -Path $Dest | Out-Null
   $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+  # Backups go OUTSIDE $Dest, to a sibling folder "<Dest>-backup". Claude Code loads every folder under
+  # skills\ that holds a SKILL.md, so a "<name>.bak-<stamp>" left there is loaded as a second copy of the
+  # skill: extra description tokens every session and a chance the old copy is triggered instead.
+  $backupRoot = $Dest.TrimEnd('\', '/') + "-backup"
   foreach ($name in $Skill) {
+    # Earlier versions of this script left "<name>.bak-<stamp>" folders inside $Dest: move them out.
+    $oldPattern = "^" + [regex]::Escape($name) + "\.bak-\d{8}-\d{6}$"
+    foreach ($old in @(Get-ChildItem -Path $Dest -Directory | Where-Object { $_.Name -match $oldPattern })) {
+      New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+      $oldTarget = Join-Path $backupRoot $old.Name
+      if (Test-Path $oldTarget) {
+        Write-Warning "Old backup $($old.FullName) not moved: $oldTarget already exists. Move or delete it by hand."
+        continue
+      }
+      Move-Item -Path $old.FullName -Destination $oldTarget
+      Write-Host "Moved old backup $($old.Name) out of $Dest to $oldTarget"
+    }
     $target = Join-Path $Dest $name
     if (Test-Path $target) {
-      $bak = "$target.bak-$stamp"
+      New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+      $bak = Join-Path $backupRoot "$name.bak-$stamp"
       Move-Item -Path $target -Destination $bak
       Write-Host "Existing $name backed up to $bak"
     }
