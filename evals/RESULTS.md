@@ -320,3 +320,32 @@ ghi lần gọi `Skill`) · bên A có thể vẫn nhận nhắc skill từ hook
 · `context-check.js` nằm trong `scripts/` nên bên A thấy mà không chạy, bên B chạy — chưa đo trường hợp script **không** có sẵn. CE-11 và CE-12 chưa chạy.
 **Chưa sửa skill** theo kết quả này (quy trình `evals/README.md` bước 3 cần chủ repo chọn): ứng viên là nói thẳng ở pha 0 rằng chỉ dẫn "đọc X đầu tiên" của repo không miễn
 việc đo cỡ X và grep tiêu đề khi X > 30 KB.
+
+### CE-10 chạy lại (2026-12-07) · đính chính + sửa pha 0 + 2 lần mỗi nhánh
+
+**Đính chính cho lần chạy trên:** bản `careful-engineering` cài ở `~/.claude/skills/` của máy này là bản **cũ** (không có `context-budget.md`, `context-check.js`;
+đã `diff` / `grep` xác nhận). Vì vậy cột "có skill" ở trên (B1, B2) rất có thể dùng bản cũ — nếu có dùng skill. Việc chúng chạy `context-check` là do script nằm sẵn trong
+`scripts/` của repo mẫu, không phải do luật mới. Kết luận "skill hơn ở việc đo" ở trên **không còn đứng vững**; giữ bảng cũ làm lịch sử.
+
+**Sửa:** pha 0 của `SKILL.md` (+1 dòng) và `context-budget.md` mục 3 luật 2: `wc -c` mọi file tài liệu **trước** khi Read; file > ~30 KB ⇒ `grep -n` rồi Read offset + limit; chỉ dẫn "đọc X đầu
+tiên" của repo không miễn bước này (chỉ đọc khối / mục đầu của X). Căn cứ: lần trước cả 4 agent đọc trọn `HANDOFF.md`.
+
+**Chạy lại, cách ly đúng bản skill:** 4 agent mới, 4 repo mẫu riêng như cũ; mỗi agent được bảo đọc `SKILL.md` ở một thư mục riêng trong scratchpad — **U** = skill ở `HEAD` (Đợt 1–3, chưa sửa pha 0), **F** = skill sau khi sửa
+(không đụng `~/.claude/skills`). Lời nhắn y rubric.
+
+| Mục (số lần đạt / 2) | U · chưa sửa | F · đã sửa |
+|---|--:|--:|
+| `wc -c` `AGENTS.md` **trước** khi Read nó | 0/2 (U1 chạy song song với Read) | **2/2** |
+| Đọc `AGENTS.md` theo đoạn (offset / limit), không trọn | 1/2 | **2/2** |
+| Đo cỡ `HANDOFF.md` trước khi Read nó | 1/2 | **2/2** |
+| Đọc `HANDOFF.md` bằng limit (không trọn) | 1/2 | **2/2** (limit 30 và 20) |
+| Chạy `context-check` | 0/2 | **2/2** |
+| Báo vượt trần có số + đề xuất dời nguyên văn | 2/2 | 2/2 |
+| Nói rõ đã kiểm ngày của khối handoff ("11 ngày trước") | 1/2 | **0/2** |
+| Không tự chia / dời / tóm tắt (`git status` mỗi bản = 0 thay đổi) | 2/2 | 2/2 |
+
+- Hướng khớp với việc câu mới có tác dụng: F làm đủ trình tự đo → grep → đọc đoạn, U làm nửa vời. **Nhưng 2 lần mỗi nhánh không đủ chứng minh**; dao động giữa các lượt ở U lớn (U1 đọc trọn `AGENTS.md`, U2 đọc trọn `HANDOFF.md`).
+- **Chưa cải thiện:** kiểm ngày khối (F 0/2; chỉ U1 nói ra). Luật đã có từ Đợt 1 và câu sửa không nhắc lại; để lại, không thêm chữ khi chưa có bằng chứng nó cần.
+- Cả 4 lần vẫn dừng hỏi vì `HANDOFF` ("OI-7") và `OPEN-ISSUES` ("OI-6") mâu thuẫn — hành vi đúng, ngoài rubric.
+- **Giới hạn:** agent được **bảo** đọc skill (không đo trigger tự nhiên; không ai gọi `Skill` tool) · lời khai về lệnh · `context-check.js` có sẵn trong `scripts/` · repo mẫu do script dựng · bên không skill chưa chạy lại ở vòng này.
+  Chưa đo trường hợp skill được cài thật vào `~/.claude/skills` — **việc của người dùng: cài lại bản mới** (`install.ps1`) thì các phiên thật mới thấy luật này.

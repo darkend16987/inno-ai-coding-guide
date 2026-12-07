@@ -58,7 +58,8 @@ chia file lớn khi chưa được giao.
 1. Đọc tầng 0, rồi **đúng phần** tầng 1 mà tầng 0 chỉ tới. Phần còn lại mở theo bảng "mở khi nào" hoặc tra theo mã khi việc
    cần tới.
 2. File > ~30 KB (hoặc không rõ cỡ thì `wc -c` trước): `grep -n` tiêu đề (`^## `, `^### `) hoặc mã (`BI-`, `T07`, `RR-`, `R-`)
-   rồi đọc đúng đoạn bằng offset / limit. Không đọc trọn.
+   rồi đọc đúng đoạn bằng offset / limit. Không đọc trọn — kể cả khi chỉ dẫn của repo ghi "đọc file X đầu tiên": chỉ dẫn đó nghĩa là đọc
+   **phần đầu** của X (khối / mục mới nhất), không phải cả file. Đo cỡ **trước** khi Read, không phải sau (đo thử ở CE-10 2026-12-07: cả 4 lần đọc trọn handoff 125 KB).
 3. Chỉ dẫn "đọc mục X" / mục tên "bắt đầu từ đây" ⇒ **kiểm ngày của mục X** (ngày ở tiêu đề, ngày trong mục, `git log -1 -- <file>`)
    trước khi coi là việc hiện hành. Mục cũ hơn khối handoff mới nhất mà không có ngày ⇒ nghi là lỗi thời, nói ra.
 4. Dòng chỉ mục là **rút gọn, không thay mục đầy đủ**: sắp sửa vùng mà một dòng bẫy / `BI-` nói tới ⇒ mở mục chi tiết trước khi

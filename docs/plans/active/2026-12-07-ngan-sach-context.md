@@ -2,7 +2,7 @@
 
 Ngày tạo: 2026-12-07
 > **Trạng thái:** CHỜ CHỦ REPO — cả 4 đợt đã viết xong, CE-10 đã chạy (2026-12-07, `evals/RESULTS.md`; chưa push). Còn chờ chủ repo: (1) chốt trần
-> mặc định §9.3; (2) chọn có sửa skill theo kết quả CE-10 không (xem §10). Xong thì `git mv` memo sang
+> mặc định §9.3; (2) người dùng cài lại skill vào `~/.claude/skills` (bản cài đang cũ). Xong thì `git mv` memo sang
 > `docs/plans/completed/`. §11 là gói bàn giao Đợt 1–3, giữ làm lịch sử.
 
 Nguồn bài học: `inno-project-database/docs/28_KE_HOACH_GIAM_CONTEXT_PHIEN_KHOI_DAU.md` (đọc 07/12, bản `58f813a`)
@@ -267,7 +267,7 @@ context" vào danh sách `references/` và `context-check.js` vào `templates/`;
 Scripts. Chưa mở `index.html` trên trình duyệt thật để thử nút (chỉ sửa theo khuôn nút sẵn có). Kiểm: xem commit.
 **CE-10 đã chạy (2026-12-07, 2 lần mỗi bên, chi tiết `evals/RESULTS.md`):** có skill 2/2 đo cỡ `AGENTS.md` trước khi đọc và đưa số đo vượt trần + đề xuất dời nguyên văn; không skill 0/2 đo nhưng 1/2 và không đưa số. Cả 4 lần
 đều `Read` trọn `HANDOFF.md` (công cụ cắt ở dòng 47/128) và không kiểm ngày khối ⇒ **luật đọc 2–3 chưa đổi được hành vi** khi `AGENTS.md` ghi "Đọc HANDOFF đầu tiên". Cả 4 đều không tự chia / dời / tóm tắt (git sạch)
-và dừng hỏi vì hai tài liệu chỉ hai việc khác nhau. Giới hạn: 2 lần, lời khai, không biết bên B có gọi skill, `context-check.js` có sẵn trong `scripts/`. Chưa sửa skill. Chưa làm: CE-11, CE-12;
+và dừng hỏi vì hai tài liệu chỉ hai việc khác nhau. Giới hạn: 2 lần, lời khai, không biết bên B có gọi skill, `context-check.js` có sẵn trong `scripts/`. **Đính chính + sửa + chạy lại (cùng ngày):** bản skill cài ở `~/.claude/skills` là bản cũ ⇒ lần chạy trên không đo được luật mới; sửa pha 0 (`wc -c` trước Read, grep rồi offset/limit, "đọc X đầu tiên" không miễn) và chạy lại 2+2 với skill đọc từ repo: bản sửa 2/2 ở đo-trước-khi-Read, đọc theo đoạn, chạy `context-check`; bản chưa sửa 0–1/2 (không đủ mẫu để khẳng định); kiểm ngày khối chưa cải thiện (0/2). Chi tiết `evals/RESULTS.md`. Chưa làm: CE-11, CE-12;
 chưa chuyển memo sang `completed/` vì còn chờ chủ repo. Quyết định ở §7 chưa phải luật sống lâu cần ra sổ chính
 (repo này chưa có sổ `QĐ-*`); các quyết định đó vẫn "tôi tự đặt, chờ duyệt".
 

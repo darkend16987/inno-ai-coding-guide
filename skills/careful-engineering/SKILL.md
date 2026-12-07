@@ -73,8 +73,9 @@ những pha mức đó yêu cầu.
 - Đọc `AGENTS.md` / `CLAUDE.md` / README của repo, memory index, sổ bất biến (grep theo mã, đừng
   đọc cả file lớn), sổ việc đang mở, kế hoạch đang làm (`docs/plans/active/`), handoff gần nhất.
   Ghi lại các luật "không được phá" liên quan.
-- **Đọc theo tầng, không đọc trọn:** file > ~30 KB ⇒ grep tiêu đề / mã rồi đọc đúng đoạn; chỉ dẫn "đọc mục X" ⇒ kiểm
-  ngày của mục X trước khi coi là việc hiện hành; dòng chỉ mục bẫy là rút gọn — sắp sửa vùng đó thì mở chi tiết.
+- **Đọc theo tầng, không đọc trọn:** `wc -c` mọi file tài liệu **trước khi** Read (repo có `scripts/context-check.js` thì chạy nó); file > ~30 KB
+  ⇒ `grep -n` tiêu đề / ngày / mã rồi Read đúng đoạn bằng offset + limit. Repo ghi "đọc X đầu tiên" **không** miễn bước này — đọc khối / mục đầu của X thôi;
+  chỉ dẫn "đọc mục X" ⇒ kiểm ngày của mục X trước khi coi là việc hiện hành; dòng chỉ mục bẫy là rút gọn — sắp sửa vùng đó thì mở chi tiết.
   → [references/context-budget.md](references/context-budget.md) §3
 - `git status`, `git log --oneline -10`: cây có sạch không, đang ở nhánh nào, việc dở của ai.
   **Thư mục chưa phải git repo ⇒ dừng trước khi sửa**: đề xuất `git init` + commit nguyên trạng
