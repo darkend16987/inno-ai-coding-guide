@@ -219,22 +219,22 @@ phần **chưa** kiểm, việc ngoài phạm vi phát hiện được, rồi **
 
 | File | Dùng khi |
 |---|---|
-| [references/project-types.md](references/project-types.md) | pha 0 và pha 4: kiểm chứng gì, bẫy gì, phát hành ra sao theo loại dự án |
-| [references/measurement.md](references/measurement.md) | trước khi nói "đã khớp / đã xong / không ảnh hưởng" |
-| [references/debugging.md](references/debugging.md) | lỗi, test đỏ, build hỏng, hành vi lạ — trước khi đề xuất cách sửa |
-| [references/review-delegation.md](references/review-delegation.md) | giao việc cho subagent, review độc lập, **tự review theo lời nhờ của người dùng (mẫu báo cáo §4)**, nhận góp ý review |
-| [references/testing-net.md](references/testing-net.md) | viết test, đột biến, probe app thật, sổ bất biến |
-| [references/invariants.md](references/invariants.md) | đặt luật mới, biến luật thành check tự động, báo mức bảo vệ (máy / hook / CI / chặn merge) |
-| [references/memo-handoff.md](references/memo-handoff.md) | nơi ở của từng loại thông tin; mẫu memo kế hoạch, mục bất biến, quyết định, handoff |
-| [references/context-budget.md](references/context-budget.md) | pha 0 (đọc tài liệu lớn) và pha 5 (ghi sổ): trần file tự nạp, dời sang archive, bảng "mở khi nào", nén gì / không nén gì, chia file đã phình |
-| [references/commit-deploy.md](references/commit-deploy.md) | viết commit, push, phát hành |
-| [references/windows-unicode.md](references/windows-unicode.md) | mọi thao tác file/shell trên Windows, tiếng Việt, `\`, CRLF |
-| [references/asking-the-owner.md](references/asking-the-owner.md) | hỏi / không hỏi, trình bày quyết định, báo cáo |
-| [references/data-migration.md](references/data-migration.md) | dữ liệu nghiệp vụ, ETL Excel/CSV, schema, migration, CSDL production |
-| [templates/patch.js](templates/patch.js) | sửa nhiều chỗ / chuỗi có `\` backtick tiếng Việt |
-| [templates/mutate.js](templates/mutate.js) | chứng minh test mới bắt được lỗi |
-| [templates/floor-guard.js](templates/floor-guard.js) | trước khi báo xong / commit: soi diff xem có hạ chuẩn để cho xanh không |
-| [templates/context-check.js](templates/context-check.js) | pha 5 / trước commit tài liệu: tầng 0 và handoff còn dưới trần không, tham chiếu và chỉ mục ↔ chi tiết còn khớp không |
+| [project-types.md](references/project-types.md) | pha 0, 4: kiểm chứng và bẫy theo loại dự án |
+| [measurement.md](references/measurement.md) | trước khi nói "đã khớp / đã xong" |
+| [debugging.md](references/debugging.md) | lỗi, test đỏ, build hỏng |
+| [review-delegation.md](references/review-delegation.md) | giao subagent, review (mẫu báo cáo §4) |
+| [testing-net.md](references/testing-net.md) | viết test, đột biến, probe app thật |
+| [invariants.md](references/invariants.md) | đặt luật mới, mức bảo vệ |
+| [memo-handoff.md](references/memo-handoff.md) | mẫu memo kế hoạch, bất biến, handoff |
+| [context-budget.md](references/context-budget.md) | pha 0, 5: trần file tự nạp, archive |
+| [commit-deploy.md](references/commit-deploy.md) | commit, push, phát hành |
+| [windows-unicode.md](references/windows-unicode.md) | Windows, tiếng Việt, `\`, CRLF |
+| [asking-the-owner.md](references/asking-the-owner.md) | hỏi / không hỏi, báo cáo |
+| [data-migration.md](references/data-migration.md) | dữ liệu nghiệp vụ, ETL, migration |
+| [patch.js](templates/patch.js) | sửa chuỗi có `\` backtick tiếng Việt |
+| [mutate.js](templates/mutate.js) | chứng minh test bắt được lỗi |
+| [floor-guard.js](templates/floor-guard.js) | trước khi báo xong: diff có hạ chuẩn không |
+| [context-check.js](templates/context-check.js) | pha 5: tầng 0, handoff dưới trần không |
 
 Khảo sát phạm vi và file `docs/SCOPE.md` (dự án mới, việc mức L còn mơ hồ, người yêu cầu không chuyên, phạm vi
 đổi giữa chừng) nằm ở skill **project-scope** — đi trước skill này với dự án mới.

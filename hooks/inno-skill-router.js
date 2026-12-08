@@ -9,14 +9,25 @@
 //   Gỡ hook:   node inno-skill-router.js --remove-hook  <settings.json>
 //   Tắt tạm:   đặt biến môi trường INNO_SKILL_ROUTER=off
 //
-// Chỉ nhắc skill ĐÃ cài thật (có SKILL.md ở <repo>/.claude/skills hoặc ~/.claude/skills).
+// Antigravity (App / CLI / IDE): thêm `--agent antigravity` vào MỌI lệnh trên. Khác Claude Code ở hai chỗ:
+//   - đầu ra là {"injectSteps":[{"systemMessage":{"systemMessage":"…"}}]} thay vì hookSpecificOutput;
+//   - cấu hình là hooks.json (~/.gemini/config/hooks.json), SessionStart là danh sách handler đặt thẳng dưới khoá sự kiện,
+//     không có matcher. Chỉ hỗ trợ --script (đường dẫn tuyệt đối): docs Antigravity nói `cwd` trong payload KHÔNG phải thư mục
+//     làm việc của tiến trình hook (và không nói nó chạy ở đâu), nên đường dẫn tương đối kiểu --project không dùng được.
+//
+// Chỉ nhắc skill ĐÃ cài thật (có SKILL.md ở <repo>/.claude/skills, <repo>/.agents/skills, ~/.claude/skills,
+// ~/.gemini/config/skills …).
 "use strict";
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const MARK = "inno-skill-router"; // dấu nhận ra mục hook của mình trong settings.json
+const MARK = "inno-skill-router"; // dấu nhận ra mục hook của mình trong settings.json (và tên hook trong hooks.json)
 const EVENTS = "startup|resume|clear|compact";
+const AGENTS = new Set(["claude", "antigravity"]);
+// Nơi tìm skill đã cài: trong repo và trong thư mục người dùng, theo cả hai công cụ (.agent là tên cũ của .agents).
+const REPO_SKILL_DIRS = [[".claude", "skills"], [".agents", "skills"], [".agent", "skills"]];
+const HOME_SKILL_DIRS = [[".claude", "skills"], [".gemini", "config", "skills"], [".gemini", "skills"]];
 
 const SKILL_LINES = {
   "careful-engineering":
@@ -46,9 +57,8 @@ function findRoot(cwd) {
 }
 
 function installedSkills(root, home) {
-  return Object.keys(SKILL_LINES).filter((n) =>
-    exists(path.join(root, ".claude", "skills", n, "SKILL.md")) ||
-    exists(path.join(home, ".claude", "skills", n, "SKILL.md")));
+  const has = (base, dirs, n) => dirs.some((d) => exists(path.join(base, ...d, n, "SKILL.md")));
+  return Object.keys(SKILL_LINES).filter((n) => has(root, REPO_SKILL_DIRS, n) || has(home, HOME_SKILL_DIRS, n));
 }
 
 /** Quét nông (gốc + một tầng con, tối đa ~300 mục) tìm dấu hiệu AutoCAD / Revit. */
@@ -142,6 +152,29 @@ function removeHook(settings) {
   return settings;
 }
 
+// Antigravity: hooks.json = { "<tên hook>": { "enabled"?: bool, "SessionStart": [ { type, command } ] } }.
+// Chỉ đụng đúng khoá MARK; hook khác của người dùng giữ nguyên. Người dùng đã đặt enabled:false thì giữ nguyên ý đó.
+function addAgHook(cfg, command) {
+  if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) throw new Error("hooks.json phải là một object JSON");
+  const prev = cfg[MARK];
+  if (prev !== undefined && (!prev || typeof prev !== "object" || Array.isArray(prev))) throw new Error("mục \"" + MARK + "\" trong hooks.json không phải object — không sửa");
+  const entry = { SessionStart: [{ type: "command", command }] };
+  if (prev && prev.enabled === false) entry.enabled = false;
+  cfg[MARK] = entry;
+  return cfg;
+}
+
+function removeAgHook(cfg) {
+  if (cfg && typeof cfg === "object" && !Array.isArray(cfg)) delete cfg[MARK];
+  return cfg;
+}
+
+/** Khối đầu ra của hook SessionStart theo từng công cụ. */
+function formatOutput(ctx, agent) {
+  if (agent === "antigravity") return { injectSteps: [{ systemMessage: { systemMessage: ctx } }] };
+  return { hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: ctx } };
+}
+
 /** Đọc → sửa → ghi settings.json. File hỏng (không phải JSON) thì KHÔNG đụng vào. Có file cũ thì sao lưu. */
 function editSettingsFile(file, mutate) {
   let settings = {};
@@ -179,20 +212,35 @@ function readStdin() {
 /** Lệnh hook cho từng kiểu cài. Dựng ở đây (không nhận từ PowerShell) vì PowerShell 5.1 làm rơi dấu " khi
  *  truyền tham số cho chương trình ngoài ⇒ đường dẫn có dấu cách sẽ vỡ. */
 const PROJECT_COMMAND = 'node "$CLAUDE_PROJECT_DIR/.claude/hooks/inno-skill-router.js"';
-const userCommand = (scriptPath) => 'node "' + String(scriptPath).replace(/\\/g, "/") + '"';
+// Antigravity cần biết để in đúng định dạng đầu ra, nên lệnh hook mang theo `--agent antigravity`.
+const userCommand = (scriptPath, agent) => 'node "' + String(scriptPath).replace(/\\/g, "/") + '"' + (agent && agent !== "claude" ? " --agent " + agent : "");
 
-function main(argv) {
+/** Tách `--agent <tên>` khỏi argv. Trả { agent, rest } hoặc { error }. */
+function takeAgent(argv) {
+  const i = argv.indexOf("--agent");
+  if (i < 0) return { agent: "claude", rest: argv };
+  const agent = String(argv[i + 1] || "").toLowerCase();
+  if (!AGENTS.has(agent)) return { error: "--agent phải là một trong: " + [...AGENTS].join(", ") };
+  return { agent, rest: argv.filter((_, k) => k !== i && k !== i + 1) };
+}
+
+function main(rawArgv) {
+  const parsed = takeAgent(rawArgv);
+  if (parsed.error) { process.stderr.write("usage: " + parsed.error + "\n"); return 2; }
+  const { agent, rest: argv } = parsed;
   const [flag, file, a3, a4] = argv;
   let command = a3;
-  if (a3 === "--project") command = PROJECT_COMMAND;
-  else if (a3 === "--script") command = a4 ? userCommand(a4) : undefined;
+  if (a3 === "--project") command = agent === "claude" ? PROJECT_COMMAND : undefined;
+  else if (a3 === "--script") command = a4 ? userCommand(a4, agent) : undefined;
   if (flag === "--install-hook" || flag === "--remove-hook") {
     if (!file || (flag === "--install-hook" && !command)) {
-      process.stderr.write("usage: --install-hook <settings.json> (--project | --script <path to this file> | \"<command>\")  |  --remove-hook <settings.json>\n");
+      process.stderr.write("usage: --install-hook <settings.json> (--project | --script <path to this file> | \"<command>\")  |  --remove-hook <settings.json>\n"
+        + "       Antigravity: thêm --agent antigravity; chỉ dùng --script (đường dẫn tuyệt đối), file là hooks.json\n");
       return 2;
     }
+    const [add, remove] = agent === "antigravity" ? [addAgHook, removeAgHook] : [addHook, removeHook];
     try {
-      const r = editSettingsFile(file, flag === "--install-hook" ? (s) => addHook(s, command) : removeHook);
+      const r = editSettingsFile(file, flag === "--install-hook" ? (s) => add(s, command) : remove);
       process.stdout.write((r.changed ? "UPDATED " : "UNCHANGED ") + file + (r.backup ? " (backup: " + r.backup + ")" : "") + "\n");
       return 0;
     } catch (e) {
@@ -203,13 +251,19 @@ function main(argv) {
 
   if (String(process.env.INNO_SKILL_ROUTER || "").toLowerCase() === "off") return 0;
   let cwd = process.cwd();
-  try { const j = JSON.parse(readStdin() || "{}"); if (j && typeof j.cwd === "string" && j.cwd) cwd = j.cwd; } catch (e) { /* dùng cwd tiến trình */ }
+  try {
+    const j = JSON.parse(readStdin() || "{}");
+    // Antigravity: cwd rỗng khi cuộc trò chuyện chưa có workspace ⇒ thử workspacePaths[0] trước khi dùng cwd tiến trình.
+    const ws = j && Array.isArray(j.workspacePaths) ? j.workspacePaths.find((p) => typeof p === "string" && p) : "";
+    if (j && typeof j.cwd === "string" && j.cwd) cwd = j.cwd;
+    else if (ws) cwd = ws;
+  } catch (e) { /* dùng cwd tiến trình */ }
   let ctx = null;
   try { ctx = buildContext({ cwd, home: os.homedir() }); } catch (e) { return 0; } // hook không bao giờ được làm hỏng phiên
-  if (ctx) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: ctx } }) + "\n");
+  if (ctx) process.stdout.write(JSON.stringify(formatOutput(ctx, agent)) + "\n");
   return 0;
 }
 
 // exitCode thay vì process.exit(): thoát cứng có thể cắt mất dòng vừa ghi vào pipe (Windows).
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
-module.exports = { PROJECT_COMMAND, userCommand, buildContext, addHook, removeHook, editSettingsFile, findRoot, installedSkills, aecSignals, MARK };
+module.exports = { PROJECT_COMMAND, userCommand, buildContext, addHook, removeHook, addAgHook, removeAgHook, formatOutput, editSettingsFile, findRoot, installedSkills, aecSignals, MARK };

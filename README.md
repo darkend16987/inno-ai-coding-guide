@@ -4,7 +4,7 @@ Trang hướng dẫn: **https://darkend16987.github.io/inno-ai-coding-guide/**
 
 > **Đã làm dự án thật bằng bộ skill này?** Góp bài học (ẩn danh, có bằng chứng) để skill tốt hơn: [CONTRIBUTING.md](CONTRIBUTING.md) · [trang hướng dẫn](https://darkend16987.github.io/inno-ai-coding-guide/#contribute).
 
-Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với AI agent (Claude Code, OpenAI Codex):
+Bộ tài liệu cho thành viên team khi làm phần mềm / tool mới với AI agent (Claude Code, OpenAI Codex, Google Antigravity):
 
 | Thư mục / file | Là gì |
 |---|---|
@@ -38,6 +38,33 @@ dẫn cá nhân [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) vào `%US
 
 Kiểm tra: mở phiên Claude Code mới, gõ `/careful-engineering`, `/project-scope`, `/contribute-lessons` hoặc `/caveman`.
 
+### Dùng với Google Antigravity (App / CLI / IDE)
+
+Thêm `-Target antigravity` (hoặc `-Target both` để cài cho cả Claude Code lẫn Antigravity); các tham số khác dùng như trên:
+
+```powershell
+& ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -Target antigravity
+```
+
+| Thứ | Claude Code | Antigravity |
+|---|---|---|
+| Skill, cả máy | `%USERPROFILE%\.claude\skills\<tên>` | `%USERPROFILE%\.gemini\config\skills\<tên>` |
+| Skill, `-Project` | `.claude\skills\<tên>` | `.agents\skills\<tên>` |
+| Hook nhắc skill | `settings.json` → `hooks.SessionStart` | `%USERPROFILE%\.gemini\config\hooks.json` (script ở `…\config\inno-hooks\`) |
+| Hướng dẫn của repo | `CLAUDE.md` → `@AGENTS.md` | `AGENTS.md` ở gốc repo, đọc thẳng |
+| Hướng dẫn cá nhân, `-GlobalMemory` | `%USERPROFILE%\.claude\CLAUDE.md` | `%USERPROFILE%\.gemini\AGENTS.md` |
+
+- Gọi skill: gõ `/careful-engineering`, `/project-scope`… hoặc để Antigravity tự chọn theo `description`. CLI: `/skills reload` sau khi cài.
+  Xem hook đang chạy: `/hooks` (CLI) hoặc *Customizations › Hooks* (IDE). Cùng script hook, thêm `--agent antigravity` để in đúng
+  định dạng `injectSteps` của Antigravity thay vì `hookSpecificOutput` của Claude Code.
+- `-Project` với Antigravity chỉ cài skill, không cài hook: docs Antigravity nói `cwd` trong payload không phải thư mục làm việc của tiến trình hook
+  (và không nói tiến trình đó chạy ở đâu), nên hook cấp repo phải dùng đường dẫn tuyệt đối — hỏng trên máy đồng nghiệp. Hook cấp máy (không `-Project`) đã phủ mọi repo.
+- Antigravity chỉ nạp sẵn **24.000 byte đầu** của `SKILL.md` và cắt phần đuôi; `evals/skill-lint.test.js` giữ mọi `SKILL.md` dưới trần đó.
+- Gỡ hook: `node %USERPROFILE%\.gemini\config\inno-hooks\inno-skill-router.js --remove-hook %USERPROFILE%\.gemini\config\hooks.json --agent antigravity`.
+- Chưa kiểm trong một cửa sổ Antigravity thật. Đã kiểm: đối chiếu docs (2026-12-08); chạy `install.ps1` thật trên một `%USERPROFILE%` giả
+  (cả `both`, chạy lại, `-Project`); chạy đúng lệnh ghi trong `hooks.json` qua `cmd.exe` với stdin kiểu Antigravity. Docs không nói rõ
+  mã thoát, shell trên Windows, hay cách xử lý JSON hỏng của hook — nên hook luôn thoát 0 và không bao giờ ném lỗi ra ngoài.
+
 ## Để project nào cũng tự bắt skill: hook `inno-skill-router`
 
 Skill nằm đó chưa đủ: Claude chỉ nạp khi tự thấy `description` khớp, nên có phiên bỏ sót. Lệnh cài vì vậy còn đăng ký
@@ -62,7 +89,7 @@ cài, hook được chép nhưng chưa đăng ký và script in lệnh để ch�
 - Bỏ qua khi cài: thêm `-NoHook`. Tắt tạm: biến môi trường `INNO_SKILL_ROUTER=off`.
   Gỡ hẳn: `node %USERPROFILE%\.claude\hooks\inno-skill-router.js --remove-hook %USERPROFILE%\.claude\settings.json`.
 - Cài cả máy lẫn `-Project` thì khối nhắc xuất hiện hai lần (vô hại, tốn vài dòng) — chọn một.
-- Kiểm: `node evals/skill-router.test.js` (34 ca, đã đột biến; chạy trong thư mục tạm, không đụng `~/.claude` thật).
+- Kiểm: `node evals/skill-router.test.js` (56 ca, gồm Antigravity; đã đột biến; chạy trong thư mục tạm, không đụng `~/.claude` thật).
 - Chưa kiểm trên một phiên Claude Code thật việc Claude nhận khối nhắc này (đã kiểm: hook in đúng JSON, đúng lệnh đăng ký,
   đường dẫn có dấu cách, tiếng Việt qua pipe). Mở phiên mới và hỏi "khối [inno-ai-coding-guide] ở đầu phiên nói gì?" để xác nhận.
 
@@ -148,12 +175,12 @@ kèm số đo trước / sau. Sửa bất kỳ file nào trong `skills/` ⇒ ch�
 
 | File | Là gì |
 |---|---|
-| [`starter/AGENTS.md`](starter/AGENTS.md) | Hướng dẫn chung cho mọi agent — nguồn duy nhất, Codex đọc trực tiếp |
+| [`starter/AGENTS.md`](starter/AGENTS.md) | Hướng dẫn chung cho mọi agent — nguồn duy nhất, Codex và Antigravity đọc trực tiếp |
 | [`starter/CLAUDE.md`](starter/CLAUDE.md) | Chỉ có `@AGENTS.md` để Claude Code nhập cùng nội dung (Claude Code không tự đọc `AGENTS.md` khi repo có `CLAUDE.md`) |
 | [`starter/docs/RUNBOOK.md`](starter/docs/RUNBOOK.md) | Cách chạy, biết app đã sẵn sàng, dữ liệu thử, lấy log, dọn dẹp — để AI tự kiểm trên app thật |
 | [`starter/docs/plans/`](starter/docs/plans/) | Kế hoạch việc lớn: `active/` → `completed/` |
 | [`starter/.gitignore`](starter/.gitignore) | `.gitignore` cơ bản |
-| [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) | Hướng dẫn chung cá nhân, đặt ở `%USERPROFILE%\.claude\CLAUDE.md` (Codex: `%USERPROFILE%\.codex\AGENTS.md`) |
+| [`starter/global/CLAUDE.md`](starter/global/CLAUDE.md) | Hướng dẫn chung cá nhân, đặt ở `%USERPROFILE%\.claude\CLAUDE.md` (Codex: `%USERPROFILE%\.codex\AGENTS.md`; Antigravity: `%USERPROFILE%\.gemini\AGENTS.md`) |
 
 ## Ba lớp hướng dẫn
 

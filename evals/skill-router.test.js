@@ -226,6 +226,132 @@ t("--remove-hook: gỡ sạch, giữ khoá khác", () => {
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(f, "utf8")), { theme: "dark" });
 });
 
+// ---- Antigravity: tìm skill, định dạng đầu ra, hooks.json ----
+const agSkill = (rel, names) => Object.fromEntries(names.map((n) => [rel + "/" + n + "/SKILL.md", "---\nname: " + n + "\n---\n"]));
+const REPO = { ".git/HEAD": "", "AGENTS.md": "x", "a.txt": "x" };
+t("skill ở .agents/skills của repo được nhận (Antigravity)", () => {
+  const c = ctx(mk(Object.assign({}, REPO, agSkill(".agents/skills", ["project-scope"]))), EMPTY_HOME);
+  assert.ok(c && c.includes("`project-scope`"));
+});
+t("skill ở .agent/skills (tên cũ) của repo cũng được nhận", () => {
+  const c = ctx(mk(Object.assign({}, REPO, agSkill(".agent/skills", ["inno-aec"]))), EMPTY_HOME);
+  assert.ok(c && c.includes("`inno-aec`"));
+});
+t("skill ở ~/.gemini/config/skills được nhận (Antigravity toàn cục)", () => {
+  const home = mk(agSkill(".gemini/config/skills", ["careful-engineering"]));
+  const c = ctx(mk(REPO), home);
+  assert.ok(c && c.includes("`careful-engineering`"));
+});
+t("thư mục skill sai chỗ (.agents/skill, ~/.gemini/skills-backup) không được tính", () => {
+  const home = mk(agSkill(".gemini/skills-backup", ["careful-engineering"]));
+  assert.strictEqual(ctx(mk(Object.assign({}, REPO, agSkill(".agents/skill", ["project-scope"]))), home), null);
+});
+t("formatOutput: antigravity => injectSteps[0].systemMessage.systemMessage, không có hookSpecificOutput", () => {
+  const o = R.formatOutput("xin chào", "antigravity");
+  assert.deepStrictEqual(o, { injectSteps: [{ systemMessage: { systemMessage: "xin chào" } }] });
+  assert.ok(!("hookSpecificOutput" in o));
+});
+t("formatOutput: claude (mặc định) giữ nguyên hookSpecificOutput", () => {
+  assert.deepStrictEqual(R.formatOutput("x", "claude"), { hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: "x" } });
+});
+const runAg = (stdin, env = {}) => spawnSync(process.execPath, [SCRIPT, "--agent", "antigravity"], {
+  input: JSON.stringify(stdin), encoding: "utf8", env: Object.assign({}, process.env, { USERPROFILE: HOME, HOME }, env),
+});
+t("hook thật --agent antigravity: stdout là injectSteps, thoát 0, tiếng Việt nguyên vẹn", () => {
+  const dir = mk(REPO);
+  const r = runAg({ hookEventName: "SessionStart", cwd: dir, workspacePaths: [dir], conversationId: "c1" });
+  assert.strictEqual(r.status, 0, r.stderr);
+  const j = JSON.parse(r.stdout);
+  assert.ok(!j.hookSpecificOutput);
+  assert.strictEqual(j.injectSteps.length, 1);
+  assert.ok(j.injectSteps[0].systemMessage.systemMessage.includes("Mọi việc sửa code / dữ liệu / hạ tầng"));
+});
+t("hook thật --agent antigravity: cwd rỗng => dùng workspacePaths[0]", () => {
+  const dir = mk({ ".git/HEAD": "", "AGENTS.md": "x", "docs/SCOPE.md": "x" });
+  const r = runAg({ hookEventName: "SessionStart", cwd: "", workspacePaths: [dir] });
+  assert.ok(JSON.parse(r.stdout).injectSteps[0].systemMessage.systemMessage.includes("docs/SCOPE.md"));
+});
+t("hook thật --agent antigravity: INNO_SKILL_ROUTER=off => không in gì", () => {
+  const r = runAg({ cwd: mk(REPO) }, { INNO_SKILL_ROUTER: "off" });
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, "");
+});
+t("hook thật: --agent lạ => lỗi dùng sai (2), không in JSON", () => {
+  const r = spawnSync(process.execPath, [SCRIPT, "--agent", "gemini"], { input: "{}", encoding: "utf8" });
+  assert.strictEqual(r.status, 2);
+  assert.strictEqual(r.stdout, "");
+});
+t("hook thật: --agent thiếu tên => lỗi dùng sai (2)", () => {
+  assert.strictEqual(spawnSync(process.execPath, [SCRIPT, "--agent"], { input: "{}", encoding: "utf8" }).status, 2);
+});
+
+const AGCMD = 'node "C:/Users/x/.gemini/config/inno-hooks/inno-skill-router.js" --agent antigravity';
+t("addAgHook: SessionStart là danh sách handler đặt thẳng dưới khoá sự kiện (không matcher, không hooks lồng)", () => {
+  const c = R.addAgHook({}, AGCMD);
+  assert.deepStrictEqual(c, { "inno-skill-router": { SessionStart: [{ type: "command", command: AGCMD }] } });
+});
+t("addAgHook: giữ hook khác của người dùng, chạy hai lần vẫn một mục, đổi lệnh thì thay", () => {
+  const other = { PostToolUse: [{ matcher: "run_command", hooks: [{ command: "./lint.sh" }] }] };
+  const a = R.addAgHook(R.addAgHook({ lint: other }, AGCMD), AGCMD);
+  assert.deepStrictEqual(a.lint, other);
+  assert.strictEqual(Object.keys(a).length, 2);
+  const b = R.addAgHook(a, 'node "D:/other/inno-skill-router.js" --agent antigravity');
+  assert.strictEqual(b["inno-skill-router"].SessionStart.length, 1);
+  assert.ok(b["inno-skill-router"].SessionStart[0].command.includes("D:/other"));
+});
+t("addAgHook: người dùng đã tắt (enabled:false) thì cài lại vẫn tắt", () => {
+  const c = R.addAgHook({ "inno-skill-router": { enabled: false, SessionStart: [] } }, AGCMD);
+  assert.strictEqual(c["inno-skill-router"].enabled, false);
+  assert.strictEqual(c["inno-skill-router"].SessionStart[0].command, AGCMD);
+});
+t("addAgHook: gốc không phải object, hoặc mục của mình sai kiểu => ném lỗi", () => {
+  assert.throws(() => R.addAgHook([], AGCMD), /phải là một object/);
+  assert.throws(() => R.addAgHook({ "inno-skill-router": [] }, AGCMD), /không phải object/);
+});
+t("removeAgHook: chỉ gỡ mục của mình", () => {
+  const c = R.removeAgHook({ lint: { Stop: [] }, "inno-skill-router": { SessionStart: [] } });
+  assert.deepStrictEqual(c, { lint: { Stop: [] } });
+});
+const agCmdOf = (f) => JSON.parse(fs.readFileSync(f, "utf8"))["inno-skill-router"].SessionStart[0].command;
+t("--install-hook --agent antigravity --script: ghi hooks.json đúng cấu trúc, lệnh có nháy và --agent", () => {
+  const f = path.join(mk(), "cfg", "hooks.json");
+  const r = cli("--install-hook", f, "--script", "C:\\Users\\Nguyen Van A\\.gemini\\config\\inno-hooks\\inno-skill-router.js", "--agent", "antigravity");
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.strictEqual(agCmdOf(f), 'node "C:/Users/Nguyen Van A/.gemini/config/inno-hooks/inno-skill-router.js" --agent antigravity');
+  assert.ok(!("hooks" in JSON.parse(fs.readFileSync(f, "utf8"))), "không được ghi cấu trúc Claude");
+});
+t("--install-hook --agent đứng trước cờ khác cũng được", () => {
+  const f = path.join(mk(), "hooks.json");
+  assert.strictEqual(cli("--agent", "antigravity", "--install-hook", f, "--script", "C:\\a\\inno-skill-router.js").status, 0);
+  assert.strictEqual(agCmdOf(f), 'node "C:/a/inno-skill-router.js" --agent antigravity');
+});
+t("--install-hook --agent antigravity --project => lỗi dùng sai (2), không tạo file", () => {
+  const f = path.join(mk(), "hooks.json");
+  assert.strictEqual(cli("--install-hook", f, "--project", "--agent", "antigravity").status, 2);
+  assert.ok(!fs.existsSync(f));
+});
+t("--install-hook antigravity: hooks.json có sẵn được sao lưu, hook khác còn nguyên; chạy lại => UNCHANGED", () => {
+  const f = path.join(mk(), "hooks.json");
+  fs.writeFileSync(f, JSON.stringify({ lint: { Stop: [{ command: "x" }] } }));
+  const a = cli("--install-hook", f, "--script", "C:\\a\\inno-skill-router.js", "--agent", "antigravity");
+  assert.ok(/backup:/.test(a.stdout));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(f, "utf8")).lint, { Stop: [{ command: "x" }] });
+  const b = cli("--install-hook", f, "--script", "C:\\a\\inno-skill-router.js", "--agent", "antigravity");
+  assert.ok(b.stdout.startsWith("UNCHANGED"));
+});
+t("--remove-hook --agent antigravity: gỡ đúng mục, giữ hook khác", () => {
+  const f = path.join(mk(), "hooks.json");
+  fs.writeFileSync(f, JSON.stringify({ lint: { Stop: [] } }));
+  cli("--install-hook", f, "--script", "C:\\a\\inno-skill-router.js", "--agent", "antigravity");
+  assert.strictEqual(cli("--remove-hook", f, "--agent", "antigravity").status, 0);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(f, "utf8")), { lint: { Stop: [] } });
+});
+t("--install-hook không có --agent vẫn ghi cấu trúc Claude, lệnh không mang --agent (không hồi quy)", () => {
+  const f = settingsPath();
+  assert.strictEqual(cli("--install-hook", f, "--script", "C:\\a\\inno-skill-router.js").status, 0);
+  assert.strictEqual(cmdOf(f), 'node "C:/a/inno-skill-router.js"');
+});
+
 let pass = 0;
 for (const [name, fn] of tests) {
   try { fn(); pass++; } catch (e) { console.log("RED  " + name + "\n     " + String(e.message).split("\n")[0]); }

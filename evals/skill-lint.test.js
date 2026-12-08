@@ -15,6 +15,9 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const MAX_DESC = 1024; // giới hạn description của chuẩn Agent Skills
 const MAX_SKILL_LINES = 500; // SKILL.md dài hơn ⇒ tách sang references/
+// Antigravity cắt phần nạp sẵn của SKILL.md ở 24.000 byte (giữ phần đầu, mất phần đuôi). Đo trên bản LF vì bản cài
+// từ zip GitHub là LF; bản checkout Windows (CRLF) chỉ dùng để sửa, không để agent nạp.
+const MAX_SKILL_BYTES = 24000;
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MD_DIRS = ["skills", "starter", "evals", "lessons"]; // cộng README.md ở gốc
 const SKIP_DIRS = new Set(["node_modules", ".git", "ab"]); // evals/ab chỉ có .js + README tự chứa
@@ -87,6 +90,8 @@ function lint(root) {
     else if ([...fm.description].length > MAX_DESC) problems.push(`${rel(f)}: description ${[...fm.description].length} ký tự > ${MAX_DESC}`);
     const n = text.split(/\r?\n/).length;
     if (n > MAX_SKILL_LINES) problems.push(`${rel(f)}: ${n} dòng > ${MAX_SKILL_LINES} — tách bớt sang references/`);
+    const bytes = Buffer.byteLength(text.replace(/\r\n/g, "\n"), "utf8");
+    if (bytes > MAX_SKILL_BYTES) problems.push(`${rel(f)}: ${bytes} byte > ${MAX_SKILL_BYTES} — Antigravity cắt phần đuôi; tách bớt sang references/`);
   }
 
   // Thư mục chép nguyên văn từ upstream (NOTICE ghi "unmodified copy") giữ link theo cấu trúc repo gốc ⇒ không kiểm link,
@@ -114,7 +119,7 @@ function lint(root) {
     else for (const s of m[1].match(/"([^"]+)"/g).map((x) => x.slice(1, -1)))
       if (!fs.existsSync(path.join(skillsDir, s, "SKILL.md"))) problems.push(`install.ps1: cài mặc định "${s}" nhưng skills/${s}/SKILL.md không có`);
     // Bản sao lưu nằm TRONG skills\ bị Claude Code nạp như một skill nữa (tốn token mô tả, có thể kích hoạt nhầm bản cũ).
-    if (/\$target\.bak-/.test(fs.readFileSync(ps, "utf8"))) problems.push("install.ps1: sao lưu bản cũ vào trong thư mục skills (bị nạp thành skill); đưa ra $backupRoot ngoài thư mục skills");
+    if (/\$(?:skillTarget|skillsDest)\.bak-/.test(fs.readFileSync(ps, "utf8"))) problems.push("install.ps1: sao lưu bản cũ vào trong thư mục skills (bị nạp thành skill); đưa ra $backupRoot ngoài thư mục skills");
   }
 
   // hook: mọi skill được nhắc phải có thật.
@@ -197,6 +202,18 @@ t("đột biến: SKILL.md 600 dòng ⇒ bắt", () => {
   edit(r, "skills/inno-aec/SKILL.md", (s) => s + "\n".repeat(600));
   expectOne(r, /dòng > 500/);
 });
+t("đột biến: SKILL.md vượt 24.000 byte (ít dòng nhưng dài) ⇒ bắt", () => {
+  const r = copyRepo();
+  edit(r, "skills/inno-aec/SKILL.md", (s) => s + "\n" + "x".repeat(24000));
+  expectOne(r, /byte > 24000/);
+});
+t("SKILL.md đo theo bản LF: CRLF không làm vượt trần oan", () => {
+  const r = copyRepo();
+  const f = path.join(r, "skills/careful-engineering/SKILL.md");
+  const lf = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+  fs.writeFileSync(f, lf.replace(/\n/g, "\r\n"));
+  assert.deepStrictEqual(lint(r), []);
+});
 t("đột biến: xoá một skill mà install.ps1 vẫn cài ⇒ bắt", () => {
   const r = copyRepo();
   fs.rmSync(path.join(r, "skills/megacave"), { recursive: true });
@@ -204,7 +221,7 @@ t("đột biến: xoá một skill mà install.ps1 vẫn cài ⇒ bắt", () => 
 });
 t("đột biến: install.ps1 lại sao lưu .bak vào trong thư mục skills ⇒ bắt", () => {
   const r = copyRepo();
-  edit(r, "install.ps1", (s) => s.replace('$bak = Join-Path $backupRoot "$name.bak-$stamp"', '$bak = "$target.bak-$stamp"'));
+  edit(r, "install.ps1", (s) => s.replace('$bak = Join-Path $backupRoot "$name.bak-$stamp"', '$bak = "$skillTarget.bak-$stamp"'));
   expectOne(r, /install\.ps1: sao lưu bản cũ vào trong thư mục skills/);
 });
 t("đột biến: xoá skill mà hook vẫn nhắc ⇒ bắt", () => {

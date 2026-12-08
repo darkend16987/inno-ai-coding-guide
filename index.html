@@ -563,7 +563,7 @@ details.more-d>summary .i{color:var(--acc)}
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-head">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Cẩm nang nội bộ cho team · Claude Code &amp; Codex</p>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Cẩm nang nội bộ cho team · Claude Code, Codex &amp; Antigravity</p>
       <h1>Làm phần mềm &amp; tool mới với AI<br><span class="grad">đúng, chắc, không hồi quy</span></h1>
     </div>
     <div class="hero-copy">
@@ -574,7 +574,7 @@ details.more-d>summary .i{color:var(--acc)}
         <a class="btn ghost lg" href="guides/github-desktop-claude-code-codex.html">Mới dùng GitHub? Hướng dẫn A–Z</a>
       </div>
       <p class="hero-note">Đã làm xong một dự án bằng bộ skill này? <a href="#contribute">Góp bài học từ note / handoff của bạn →</a> AI giúp ẩn danh dữ liệu khách hàng; bạn chỉ chọn và duyệt.</p>
-      <ul class="tagbar" aria-label="Môi trường hỗ trợ"><li>Windows 10/11</li><li>Claude Code</li><li>OpenAI Codex</li><li>GitHub Desktop</li><li>AutoCAD · Revit</li><li>Tiếng Việt</li></ul>
+      <ul class="tagbar" aria-label="Môi trường hỗ trợ"><li>Windows 10/11</li><li>Claude Code</li><li>OpenAI Codex</li><li>Google Antigravity</li><li>GitHub Desktop</li><li>AutoCAD · Revit</li><li>Tiếng Việt</li></ul>
     </div>
     <div class="term" role="img" aria-label="Ví dụ minh hoạ: AI nhận việc sửa tool tính diện tích, tự chọn mức L, đi qua từng pha, báo cáo bằng số đo và chưa push khi bạn chưa duyệt.">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>claude — ví dụ minh hoạ</span></div>
@@ -680,6 +680,7 @@ details.more-d>summary .i{color:var(--acc)}
     <div class="tabs" role="tablist" aria-label="Cách cài">
       <button role="tab" aria-selected="true" data-tab="user">Claude Code — cho cả máy (khuyến nghị)</button>
       <button role="tab" aria-selected="false" data-tab="project">Claude Code — cho một repo</button>
+      <button role="tab" aria-selected="false" data-tab="antigravity">Antigravity</button>
       <button role="tab" aria-selected="false" data-tab="codex">Codex / agent khác</button>
       <button role="tab" aria-selected="false" data-tab="manual">Cài tay</button>
     </div>
@@ -697,6 +698,17 @@ details.more-d>summary .i{color:var(--acc)}
       <p>Dùng khi muốn skill <strong>đi theo repo</strong> (ai clone repo cũng có). Mở PowerShell <strong>tại thư mục gốc của repo</strong> rồi chạy:</p>
       <div class="cmd"><div class="cmd-bar"><span>PowerShell</span><button class="btn sm copy" type="button" data-copy-target="inst-proj"><svg class="i"><use href="#i-copy"/></svg><span class="lab">Sao chép</span></button></div><pre tabindex="0"><code id="inst-proj">&amp; ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -Project</code></pre></div>
       <p>Skill vào <code>.claude\skills\&lt;tên skill&gt;</code> của repo. Commit thư mục đó bằng GitHub Desktop như mọi file khác. Có thể ghép <code>-Project -Skill careful-engineering,project-scope,inno-aec</code> để chỉ đưa skill quy trình (và luật INNO, với repo của công ty) vào repo — caveman là sở thích cá nhân, nên cài cho máy. Hook nhắc skill cũng đi vào <code>.claude\hooks</code> và <code>.claude\settings.json</code> của repo; đã cài cho cả máy thì thêm <code>-NoHook</code> để khỏi nhắc hai lần.</p>
+    </div>
+    <div class="tabpanel panel" data-panel="antigravity" hidden>
+      <p>Google Antigravity (App, CLI, IDE) đọc skill ở thư mục riêng của nó, nên thêm <code>-Target antigravity</code> (hoặc <code>-Target both</code> để cài cho cả Claude Code lẫn Antigravity). Mở <strong>PowerShell</strong> và chạy:</p>
+      <div class="cmd"><div class="cmd-bar"><span>PowerShell</span><button class="btn sm copy" type="button" data-copy-target="inst-ag"><svg class="i"><use href="#i-copy"/></svg><span class="lab">Sao chép</span></button></div><pre tabindex="0"><code id="inst-ag">&amp; ([scriptblock]::Create((irm https://darkend16987.github.io/inno-ai-coding-guide/install.ps1))) -Target antigravity</code></pre></div>
+      <ul>
+        <li>Skill vào <code>%USERPROFILE%.geminiconfigskills&lt;tên skill&gt;</code>; thêm <code>-Project</code> thì vào <code>.agentsskills&lt;tên skill&gt;</code> của repo (chỉ skill, không hook).</li>
+        <li>Hook nhắc skill được đăng ký vào <code>%USERPROFILE%.geminiconfighooks.json</code> (Antigravity không đọc <code>settings.json</code> của Claude Code). <code>hooks.json</code> sẵn có được sao lưu trước khi sửa.</li>
+        <li>Antigravity đọc <code>AGENTS.md</code> ở gốc repo trực tiếp, nên <a href="starter/AGENTS.md"><code>starter/AGENTS.md</code></a> dùng được nguyên bản. <code>-GlobalMemory</code> ghi <code>%USERPROFILE%.geminiAGENTS.md</code> (chỉ khi chưa có).</li>
+      </ul>
+      <p><strong>Kiểm tra:</strong> mở một cuộc trò chuyện Antigravity <em>mới</em> (CLI: <code>/skills reload</code>), gõ <code>/careful-engineering</code>, <code>/project-scope</code>, <code>/inno-aec</code>… ; xem hook bằng <code>/hooks</code> (CLI) hoặc <em>Customizations › Hooks</em> (IDE).</p>
+      <div class="note warning"><svg class="i"><use href="#i-alert"/></svg><div>Phần Antigravity đã kiểm bằng cách đối chiếu tài liệu và chạy thử script cài, nhưng <strong>chưa chạy trong một cửa sổ Antigravity thật</strong>. Gặp lệnh hook không chạy, hãy báo lại kèm nội dung <code>/hooks</code>.</div></div>
     </div>
     <div class="tabpanel panel" data-panel="codex" hidden>
       <p>Codex và nhiều agent khác đọc file <code>AGENTS.md</code> ở gốc repo. Cách chắc chắn chạy được với mọi phiên bản:</p>

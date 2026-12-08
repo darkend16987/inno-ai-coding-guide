@@ -1,7 +1,7 @@
 # <Tên dự án> — hướng dẫn cho AI agent
 
 > Mẫu từ https://darkend16987.github.io/inno-ai-coding-guide/ — chép vào gốc repo, điền các chỗ `<…>`,
-> xoá dòng này. Đây là **nguồn hướng dẫn duy nhất** cho mọi agent: Codex đọc thẳng file này,
+> xoá dòng này. Đây là **nguồn hướng dẫn duy nhất** cho mọi agent: Codex và Antigravity đọc thẳng file này,
 > Claude Code đọc qua dòng `@AGENTS.md` trong `CLAUDE.md`. Giữ NGẮN (dưới ~200 dòng): tri thức dài
 > để ở `docs/` và chỉ trỏ tới.
 
@@ -14,6 +14,7 @@ Dùng skill **careful-engineering** (chọn mức S/M/L theo rủi ro; pha 0 →
 kiểm chứng, ghi sổ, commit, deploy). <Repo của INNO / plugin CAD-BIM / tool tính toán / dữ liệu hợp đồng:
 dùng thêm skill **inno-aec**, và thêm mục "Host & phiên bản" theo mẫu trong skill đó. Không phải thì xoá câu này.>
 - Claude Code: skill đã cài ở `~/.claude/skills/` hoặc `.claude/skills/` của repo.
+- Antigravity: skill đã cài ở `~/.gemini/config/skills/` hoặc thư mục `.agents/skills` của repo (gọi bằng `/careful-engineering`…).
 - Codex / agent khác: đọc `skills/careful-engineering/SKILL.md` (chép thư mục đó từ
   https://github.com/darkend16987/inno-ai-coding-guide vào repo), mở file trong `references/` khi pha
   tương ứng cần.

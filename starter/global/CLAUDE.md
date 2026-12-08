@@ -1,7 +1,7 @@
 # Hướng dẫn chung — áp dụng cho MỌI dự án trên máy này
 
 > Mẫu từ https://darkend16987.github.io/inno-ai-coding-guide/ — đặt tại `%USERPROFILE%\.claude\CLAUDE.md`
-> (Claude Code nạp ở mọi phiên) và/hoặc `%USERPROFILE%\.codex\AGENTS.md` (Codex). Sửa cho hợp với bạn, xoá
+> (Claude Code nạp ở mọi phiên) và/hoặc `%USERPROFILE%\.codex\AGENTS.md` (Codex) / `%USERPROFILE%\.gemini\AGENTS.md` (Antigravity). Sửa cho hợp với bạn, xoá
 > dòng này. Giữ NGẮN: chỉ điều đúng với mọi dự án. Luật riêng của một dự án viết vào `AGENTS.md` của repo đó.
 
 ## Tôi & máy
