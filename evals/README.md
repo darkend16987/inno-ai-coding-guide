@@ -22,6 +22,11 @@ Thư mục `evals/` không nằm trong `skills/`, nên lệnh cài không chép 
 | [ab/](ab/README.md) | thí nghiệm A/B/C: không skill · careful-engineering · agent-skills (repo mẫu, bộ thu, chấm mù) |
 | [RESULTS.md](RESULTS.md) | kết quả các lần chạy |
 
+**CI:** mọi `evals/*.test.js` chạy tự động ở mỗi push lên `main` và mỗi pull request
+([`.github/workflows/tests.yml`](../.github/workflows/tests.yml), Ubuntu, Node 20); bộ mới đặt tên `*.test.js` là được chạy,
+không cần sửa workflow. Chạy tay trên Windows với `core.autocrlf=true` (checkout CRLF): `lesson-check.test.js` có một ca đột
+biến đỏ giả (mốc đột biến ghim chuỗi có `\n`) — trên checkout LF, như CI, thì xanh đủ.
+
 ## Cách chạy một tình huống
 
 1. **Môi trường sạch, giống nhau cho hai bên.** Một thư mục tạm (tình huống có ghi repo mẫu thì dựng đúng

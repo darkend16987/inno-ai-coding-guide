@@ -1,0 +1,42 @@
+name: tests
+
+# Chạy MỌI bộ kiểm trong evals/ ở mỗi push lên main và mỗi pull request. Trước đây các bộ này chỉ chạy khi có người
+# nhớ chạy tay, nên một thay đổi làm SKILL.md vượt trần 24.000 byte hay làm gãy link vẫn lọt vào main được.
+# Bộ mới thêm vào evals/ với tên *.test.js được chạy tự động, không cần sửa file này.
+# Chạy trên Ubuntu (checkout LF): một đột biến trong lesson-check.test.js ghim chuỗi có "\n", nên trên Windows với
+# core.autocrlf=true (checkout CRLF) nó đỏ giả — xem evals/README.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Chạy mọi evals/*.test.js
+        run: |
+          shopt -s nullglob
+          files=(evals/*.test.js)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "Không tìm thấy evals/*.test.js nào — quét 0 file là lỗi, không phải xanh."
+            exit 1
+          fi
+          failed=()
+          for f in "${files[@]}"; do
+            echo "::group::$f"
+            if node "$f"; then echo "→ xanh"; else failed+=("$f"); fi
+            echo "::endgroup::"
+          done
+          echo "Đã chạy ${#files[@]} bộ, đỏ ${#failed[@]}."
+          if [ ${#failed[@]} -gt 0 ]; then
+            printf 'ĐỎ: %s\n' "${failed[@]}"
+            exit 1
+          fi
