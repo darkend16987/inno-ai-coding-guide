@@ -3,8 +3,6 @@ name: tests
 # Chạy MỌI bộ kiểm trong evals/ ở mỗi push lên main và mỗi pull request. Trước đây các bộ này chỉ chạy khi có người
 # nhớ chạy tay, nên một thay đổi làm SKILL.md vượt trần 24.000 byte hay làm gãy link vẫn lọt vào main được.
 # Bộ mới thêm vào evals/ với tên *.test.js được chạy tự động, không cần sửa file này.
-# Chạy trên Ubuntu (checkout LF): một đột biến trong lesson-check.test.js ghim chuỗi có "\n", nên trên Windows với
-# core.autocrlf=true (checkout CRLF) nó đỏ giả — xem evals/README.md.
 on:
   push:
     branches: [main]

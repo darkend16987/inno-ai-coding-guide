@@ -262,7 +262,8 @@ const MUTANTS = [
   ["file không phải .md không còn bị từ chối", "throw new Error(\"không phải file .md\");", "return acc;"],
   ["cờ lạ không còn bị từ chối", "if (unknown.length) {", "if (false) {"],
 ];
-const src = fs.readFileSync(SCRIPT, "utf8");
+// Chuẩn hoá về LF: mốc đột biến ghim chuỗi có "\n", mà checkout Windows (core.autocrlf=true) cho ra CRLF.
+const src = fs.readFileSync(SCRIPT, "utf8").replace(/\r\n/g, "\n");
 for (const [name, from, to] of MUTANTS) {
   t(`đột biến: ${name} ⇒ bộ ca phải đỏ`, () => {
     assert.ok(src.includes(from), "đột biến không tìm thấy mã gốc: " + from);
