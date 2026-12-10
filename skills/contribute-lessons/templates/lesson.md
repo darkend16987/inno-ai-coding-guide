@@ -36,9 +36,17 @@ Các khối chú thích kiểu này tự bị bỏ khi kiểm; xoá hay giữ tu
 
 <ĐIỀN: phạm vi đúng của bài học — phiên bản phần mềm, loại dự án, điều kiện mà luật này KHÔNG đúng.>
 
-## 6. Đề xuất đặt vào (tuỳ chọn)
+## 6. Hàng rào và nơi đặt (tuỳ chọn)
 
-<!-- Gợi ý nơi trong skill: ví dụ inno-aec/references/revit.md, hoặc "chưa có chỗ — chủ đề mới". Bỏ trống nếu không biết. -->
+<!--
+Hàng rào: máy có kiểm được luật này không? Chọn bậc ĐẦU TIÊN làm được — lời dặn agent có thể bỏ qua, check thì đỏ mỗi lần:
+  (a) lint rule / script quét mã, thông báo lỗi nói luôn cách sửa — ví dụ "cấm số feet đi qua ranh giới: gọi toMeters()"
+  (b) test tái hiện lỗi
+  (c) hook / script kiểm trước khi chạy (đúng phiên bản phần mềm, đủ biến môi trường…)
+  (d) chỉ lời dặn — ghi vì sao máy không kiểm được (cần mắt người, cần bản quyền phần mềm…)
+Nơi đặt: gợi ý chỗ trong skill, ví dụ inno-aec/references/revit.md, hoặc "chưa có chỗ — chủ đề mới".
+Bỏ trống nếu không biết.
+-->
 
 ## 7. Xác nhận ẩn danh
 

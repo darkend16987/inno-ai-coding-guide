@@ -34,6 +34,10 @@ Một bài thành luật của skill khi **cả bốn** đúng:
    [evals/README.md](../evals/README.md) — thấy agent trượt khi không có luật, sửa nhỏ nhất, chạy lại cả tình huống
    cũ. Sự kiện về phần mềm chủ (API, đơn vị, hành vi theo năm) thì cần **nguồn xác nhận**: tài liệu hãng hoặc chạy lại được.
 
+Khi đưa vào skill: luật máy kiểm được thì viết thành **lệnh dựng hàng rào** (lint rule / script quét mã / test, thông
+báo lỗi nói cách sửa — theo `careful-engineering/references/invariants.md` §2–4), không chỉ một câu dặn agent. Lời dặn
+là tầng yếu nhất: agent đọc rồi vẫn có thể bỏ qua, check thì đỏ mỗi lần.
+
 Chủ đề chưa có skill (ví dụ SketchUp, Rhino): giữ ở `tham-khảo` tới khi có ≥ 3 bài cùng chủ đề, rồi mở file
 `references/<chủ-đề>.md` trong skill phù hợp.
 

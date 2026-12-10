@@ -22,6 +22,10 @@ hai việc cùng lúc: lấy ra phần có giá trị, và giữ phần nhạy c
 3. **Một bài = một bài học có bằng chứng:** chuyện đã xảy ra → nguyên nhân (biết chắc bằng cách nào) → luật
    → cách kiểm. Mức `evidence` là mức mà **nguồn chứng minh**, không phải mức bạn tin. Không có số đo trong nguồn
    thì không ghi số, không bịa. Điều bạn suy ra mà ghi chú không nói thì ghi "(suy ra, chưa kiểm)" hoặc bỏ.
+   **Luật mà máy kiểm được thì đề xuất cả hàng rào**, không chỉ lời dặn: lời dặn agent có thể bỏ qua, còn check
+   thì đỏ mỗi lần. Thứ tự ưu tiên, chọn bậc **đầu tiên** làm được: (a) lint rule / script quét mã với thông báo lỗi
+   nói cách sửa → (b) test tái hiện → (c) hook / script kiểm trước khi chạy → (d) chỉ là lời dặn, kèm lý do máy
+   không kiểm được. Ghi ở mục 6 của mẫu bài.
 4. **Chỉ góp cái mới hoặc cái sửa lại điều đã có.** Đối chiếu với skill đã cài trước (xem
    [references/extract-from-notes.md](references/extract-from-notes.md) §4). Trùng → nói đã có ở file nào, không viết.
    Mâu thuẫn với skill → đó là loại quý nhất: viết, và ghi rõ **ĐÍNH CHÍNH** cho mục nào.

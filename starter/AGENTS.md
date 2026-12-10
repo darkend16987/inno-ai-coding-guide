@@ -98,3 +98,5 @@ node scripts/context-check.js --tier0 CLAUDE.md,AGENTS.md --index-file AGENTS.md
 - <T01 · triệu chứng → cách tránh>  ← MỘT dòng mỗi bẫy, đủ để nhận ra lúc nào phải mở chi tiết. Bẫy cần hơn một dòng
   (bối cảnh, số đo, cách tái hiện) ⇒ viết ở `docs/TRAPS.md` mục `### T01`, dòng này thêm `(→ docs/TRAPS.md T01)`.
   Chỉ thêm dòng đã gây lỗi thật; dòng không còn đúng thì xoá. Sắp sửa vùng một dòng bẫy nói tới ⇒ mở chi tiết trước.
+  Bẫy máy kiểm được ⇒ thêm check (lint rule / test, thông báo lỗi nói cách sửa) **trước**, rồi mới viết dòng này — xem ô
+  *Hàng rào* trong `docs/TRAPS.md`.

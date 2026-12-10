@@ -38,9 +38,12 @@ Sàn mẫu hình chữ nhật 10 m × 10 m tự dựng. Trước khi sửa: tool
 Chỉ với giá trị đọc trực tiếp từ API (độ dài, diện tích, thể tích dạng nội bộ). Dữ liệu đã xuất ra file có khai báo đơn
 vị (IFC, bảng xuất) thì đọc theo khai báo đó, không đổi thêm.
 
-## 6. Đề xuất đặt vào (tuỳ chọn)
+## 6. Hàng rào và nơi đặt (tuỳ chọn)
 
-`inno-aec/references/revit.md` — mục đơn vị; kèm gợi ý "đo tỉ số 10,764 để nhận ra lỗi này".
+Hàng rào (a): script quét mã — ngoài file đọc dữ liệu Revit, không file nào được gọi thẳng API trả độ dài / diện tích;
+vi phạm thì báo "đọc qua hàm đọc dữ liệu Revit (đã đổi sang mét), không gọi API trực tiếp". Test ở mục 4 giữ làm lớp (b).
+
+Nơi đặt: `inno-aec/references/revit.md` — mục đơn vị; kèm gợi ý "đo tỉ số 10,764 để nhận ra lỗi này".
 
 ## 7. Xác nhận ẩn danh
 
